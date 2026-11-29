@@ -15,7 +15,7 @@ work has happened somewhere. It has not.
 |---|---|
 | [Initial threat model](AWBMS-THREAT-MODEL.md) — DFD, trust boundaries, STRIDE `THR-001`…`THR-063`, proposed requirements `PRQ-` | Draft — awaiting human security review |
 | [Privacy analysis](AWBMS-PRIVACY-ANALYSIS.md) — personal-data inventory, classification, retention, DPIA risks `DPR-`, proposed requirements `PPRQ-` | Draft — awaiting privacy/legal review; not legal advice |
-| [Supply-chain policy](supply-chain.md) | Current |
+| [Supply-chain policy](supply-chain.md), including the secret and SAST leg (gitleaks, OpenGrep) | Current |
 
 
 Security *architecture* — controls proposed, not implemented or reviewed — is

@@ -79,6 +79,64 @@ is nothing for them to act on. Each has a trigger.
 | Artifact provenance and signing | No release artifact exists | Same as SBOM |
 | `cargo vet` | The graph (about 140 crates, dominated by `sqlx`, `tokio` and `axum`) will still change as the schema and module work lands, so audits would be redone | The runtime dependency set is stable after Stage-1, and a trusted audit source (for example, imported audits from other projects) is chosen |
 
+## Secret and SAST leg (`keamanan.yml`)
+
+`.github/workflows/keamanan.yml` runs one job, `keamanan / sast-rahasia-dependensi`,
+on every pull request, every push to `main` and on demand. It follows the
+internal cross-portfolio standard for the CI security leg (EKS-21, DL-098) and
+implements issue #73. **CodeQL is not used** and must not be enabled in any
+form (workflow, code-scanning default setup, or CLI).
+
+| Check | How | Pin |
+|---|---|---|
+| Secrets | gitleaks over the commit range (PR: base..head; push: before..after; otherwise the tip commit), `--redact` so values never reach the log | gitleaks 8.30.1, sha256 `551f6fc8...470eb` verified before use |
+| SAST | OpenGrep with copied rules and no registry or network access; fails only on a new `ERROR` outside the baseline | OpenGrep v2.1.0, sha256 of the `linux_x86` and `linux_aarch64` assets in `tools/ci/sast/opengrep-scan.ts` |
+| Rules | `rust/` (10 rules) and `yaml/github-actions/` (9 rules) from opengrep-rules commit `f1d2b562b414783763fd02a6ed2736eaed622efa`, plus repo rules in `tools/ci/sast/rules/lokal/`; fixtures excluded, upstream `LICENSE` and `SUMBER.md` kept | Commit pinned in the script; resync with `sinkron-aturan` |
+| Dependencies | **Not duplicated.** `cargo audit --deny warnings` and `cargo deny check` in `verification.yml` replace the standard's `bun audit` | See "Enforced today" |
+
+The workflow has `permissions: contents: read`, no `paths` filter (a required
+check that is never reported blocks merge forever), no SARIF upload, SHA-pinned
+actions, `persist-credentials: false`, and passes event values through `env`.
+The `yaml/github-actions` rules also scan the workflow files themselves. Bun
+(pinned in the workflow) is only the runtime for the CI script; the repository
+has no `package.json` and no npm dependency.
+
+Local repo rules (`ERROR`, not duplicates of upstream):
+
+| Rule | Forbids |
+|---|---|
+| `lokal.larang-sql-format` | Building sqlx query text with `format!()`; use bound parameters |
+| `lokal.larang-allow-unsafe-code` | `allow(unsafe_code)` attributes that loosen the workspace `unsafe_code = "forbid"` lint; exceptions need an ADR |
+
+### Baseline
+
+`tools/ci/sast/baseline.json` was created at adoption (2026-11-29) and has
+**no entries**: the first scan found no `ERROR`. The baseline can only shrink:
+the tool never adds entries. Adding one is a hand edit with a non-empty
+`alasan`, reviewed in the PR; an entry without a reason makes the tool exit 2.
+`baseline --rapikan` removes stale entries. Do not suppress a finding inline
+without the full rule id and a reason (`// nosemgrep: <rule-id> -- alasan: ...`).
+
+### Run locally
+
+```bash
+bun test tools/ci/sast/
+bun tools/ci/sast/opengrep-scan.ts            # scan; exit 0 pass, 1 new ERROR, 2 tool error (fails closed)
+bun tools/ci/sast/opengrep-scan.ts sinkron-aturan   # resync rules from the pinned commit
+```
+
+On the owner's workstation run these through `ci-lokal --kunci <name> -- <command>`.
+The first scan downloads the OpenGrep binary (about 160 MB) to
+`~/.cache/opengrep/v2.1.0/`; the script verifies its sha256 every time. Bumping
+the OpenGrep version or the rules commit is a reviewed PR that changes the pins
+in the script and the workflow together.
+
+### Making the check required
+
+Adding `keamanan / sast-rahasia-dependensi` to the required checks of the
+`main-baseline` ruleset is an **owner action** after this workflow has merged
+and reported once. Agents do not change rulesets or branch protection.
+
 ## Operating notes
 
 - The scheduled run executes only the `supply-chain` job. The Rust and
