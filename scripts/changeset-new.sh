@@ -22,7 +22,8 @@ SUMMARY=""
 
 VALID_BUMPS="major minor patch"
 VALID_TYPES="added changed deprecated removed fixed security"
-VALID_COMPONENTS="architecture-validation adr governance versioning skills scripts ci contracts workspace"
+# Must match "components" in .changeset/config.json.
+VALID_COMPONENTS="architecture-validation adr governance versioning skills scripts ci contracts workspace docs dependencies"
 
 die() { printf 'changeset-new: %s\n' "$1" >&2; exit 1; }
 
@@ -33,7 +34,8 @@ Usage: scripts/changeset-new.sh --bump <level> --type <type> --component <c> --s
   --bump       major | minor | patch
   --type       added | changed | deprecated | removed | fixed | security
   --component  architecture-validation | adr | governance | versioning |
-               skills | scripts | ci | contracts | workspace
+               skills | scripts | ci | contracts | workspace | docs |
+               dependencies
   --summary    one line, imperative mood, no trailing period
 EOF
 }
