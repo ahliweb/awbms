@@ -1,0 +1,16 @@
+rules:
+  - id: larang-allow-unsafe-code
+    languages: [generic]
+    severity: ERROR
+    message: >-
+      allow(unsafe_code) melonggarkan lint workspace `unsafe_code = "forbid"`. Pengecualian
+      unsafe hanya lewat ADR yang menyetujuinya, bukan lewat atribut lokal.
+    paths:
+      include:
+        - "*.rs"
+    pattern-regex: '#!?\[\s*(?:allow|expect|warn)\s*\([^\]]*\bunsafe_code\b'
+    metadata:
+      alasan: "Kebijakan unsafe-code (arsitektur 26) melarang unsafe di crate workspace kecuali ADR; atribut allow menghindari gerbang kompilator."
+      cwe: "CWE-119: Improper Restriction of Operations within the Bounds of a Memory Buffer"
+      kategori: security
+      pemilik: repo

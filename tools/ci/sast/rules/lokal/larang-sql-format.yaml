@@ -1,0 +1,20 @@
+rules:
+  - id: larang-sql-format
+    languages: [rust]
+    severity: ERROR
+    message: >-
+      Teks SQL sqlx dirangkai dengan format!(): nilai dari luar bisa menyuntik SQL dan
+      melewati predikat tenant. Pakai parameter terikat ($1, $2, ...) lewat .bind(...).
+    pattern-either:
+      - pattern: sqlx::query(&format!(...))
+      - pattern: sqlx::query_as(&format!(...))
+      - pattern: sqlx::query_scalar(&format!(...))
+      - pattern: sqlx::query::<$T>(&format!(...))
+      - pattern: sqlx::query_as::<$T, $U>(&format!(...))
+      - pattern: sqlx::query_scalar::<$T, $U>(&format!(...))
+      - pattern: sqlx::raw_sql(&format!(...))
+    metadata:
+      alasan: "Isolasi tenant AWBMS bertumpu pada predikat aplikasi dan RLS; SQL yang dirangkai dari string membuka injeksi yang menembus keduanya."
+      cwe: "CWE-89: Improper Neutralization of Special Elements used in an SQL Command"
+      kategori: security
+      pemilik: repo
