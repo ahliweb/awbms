@@ -2,7 +2,7 @@
 
 ## Document control
 
-- **Version:** v0.1.0
+- **Version:** v0.1.1
 - **Updated:** 2026-12-02
 - **Status:** RESEARCH / PROPOSED. Not an ADR, verification gate, requirement or implementation approval. No Gate 9 or Gate 15 decision, no installation, no deployment.
 - **Tracker:** [#80](https://github.com/ahliweb/awbms/issues/80)
@@ -21,6 +21,13 @@ Checked against `main` at the snapshot above:
 
 ## Candidate pilot (not run)
 Grill one synthetic domain boundary against legacy frozen contract; record alternative, decision owner and proof gaps; assess PostgreSQL/RLS parity and rollback as planned. Only approved isolated spike, not product feature. No claim of deployment or behavior gate pass.
+
+Pilot rollback: the pilot is a synthetic, read-only spike with no production mutation. Rollback is to stop the pilot run and discard the pilot artifacts and branch; no state needs restoring. Reverting this documentation PR alone does not stop a pilot that has started.
+
+Pilot pass/fail criteria:
+
+- Pass: each run produces a handoff note with the commit SHA and evidence; an independent reviewer finds no skipped gate; the decision owner and proof gaps are recorded for the grilled boundary; no rule, ADR or code changes as a result of the pilot.
+- Fail: evidence is missing, a gate is bypassed, or a claim has no source. On failure the pilot stops and the findings are recorded in the tracker.
 
 ## Evidence and decision status
 - VERIFIED (source content, article read 2026-12-02): Dosen Ngoding describes a loop from requirements interview (grilling) to retrospective; the stack selection step is the article's own addition, not from the video. It executes one ticket per session and runs unblocked tickets in parallel in sub-agents ("task graph" is this note's paraphrase, not the article's term). It also describes fresh-context spec and standards review, risk-based human review, stacked diffs and deterministic feedback.
@@ -102,4 +109,5 @@ Documentation-only: reviewer checks source links, claim labels, confidentiality,
 
 ## Changelog
 
+- v0.1.1 (2026-12-02): added pilot rollback and pass/fail criteria.
 - v0.1.0 (2026-12-02): initial non-binding research and pilot proposal.
