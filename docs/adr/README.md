@@ -53,6 +53,7 @@ project's own argument against maintaining the same statement in two places.
 | [0008](0008-close-od-03-05-06-resolve-assumptions-sign-off-stage-1.md) | Close OD-03, OD-05 and OD-06, resolve the assumption register, and sign off Stage 1 | Accepted |
 | [0009](0009-accept-stage-2-prd-owner-decisions-pd-01-22.md) | Accept the Stage 2 PRD and its owner decisions PD-01 to PD-22 | Accepted; `PD-12` superseded by 0010 |
 | [0010](0010-data-subject-request-deadlines-follow-uu-pdp.md) | Data-subject request deadlines follow UU PDP (supersedes PD-12 of ADR-0009) | Accepted |
+| [0011](0011-rate-limit-failure-posture-per-endpoint-class.md) | Rate-limit failure posture is decided per endpoint class | Accepted |
 
 ## Writing one
 
