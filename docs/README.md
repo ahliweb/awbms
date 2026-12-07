@@ -58,6 +58,12 @@ trusted.
 | [ADR-0010 — Data-subject request deadlines follow UU PDP](adr/0010-data-subject-request-deadlines-follow-uu-pdp.md) | Accepted |
 | [ADR template](adr/TEMPLATE.md) | — |
 
+### Development references
+
+| Document | Status | Purpose |
+|---|---|---|
+| [Official Rust reference guide](development/RUST-OFFICIAL-REFERENCES.md) | Reference guidance | Primary-source catalogue, version-matched documentation, toolchain review, contributor and AI agent workflow |
+
 ### Versioning
 
 | Document | Purpose |

@@ -13,6 +13,14 @@ Writing an unlabelled assertion where a `[C]` belongs is the most common defect
 in this repository, and it is the one that does real damage: a claim that loses
 its label becomes a fact nobody re-checks.
 
+For Rust language, standard-library and toolchain questions, start with the
+[official Rust reference guide](docs/development/RUST-OFFICIAL-REFERENCES.md).
+Use documentation matching the repository's pinned toolchain and locked crate
+versions. Cite primary sources in technical decisions and verify against the
+actual build; this applies to human contributors and AI agents. Accepted AWBMS
+ADRs, product requirements and verification gates remain authoritative for
+repository decisions.
+
 ## The loop
 
 ```bash
