@@ -189,13 +189,24 @@ async fn postgres_enforces_role_attributes_and_tenant_fence() -> Result<(), Box<
             .execute(&mut *tx)
             .await?;
     assert_eq!(changed.rows_affected(), 1);
-    let denied = sqlx::query("UPDATE awbms_authz_probe SET payload = 'denied' WHERE id <> 'a-own'")
-        .execute(&mut *tx)
-        .await?;
+    // `a-internal` is also owned by alice within her region and clearance, so it
+    // stays editable; every other tenant-a row must be untouched.
+    let permitted =
+        sqlx::query("UPDATE awbms_authz_probe SET payload = 'updated' WHERE id = 'a-internal'")
+            .execute(&mut *tx)
+            .await?;
+    assert_eq!(permitted.rows_affected(), 1);
+    let denied = sqlx::query(
+        "UPDATE awbms_authz_probe SET payload = 'denied' \
+         WHERE id NOT IN ('a-own', 'a-internal')",
+    )
+    .execute(&mut *tx)
+    .await?;
     assert_eq!(denied.rows_affected(), 0);
-    let denied = sqlx::query("DELETE FROM awbms_authz_probe WHERE id <> 'a-own'")
-        .execute(&mut *tx)
-        .await?;
+    let denied =
+        sqlx::query("DELETE FROM awbms_authz_probe WHERE id NOT IN ('a-own', 'a-internal')")
+            .execute(&mut *tx)
+            .await?;
     assert_eq!(denied.rows_affected(), 0);
     let inserted = sqlx::query(
         "INSERT INTO awbms_authz_probe VALUES ('tenant-a', 'new', 'alice', 'north', 1, false, 'test')",
