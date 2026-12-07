@@ -159,10 +159,11 @@ async fn postgres_enforces_role_attributes_and_tenant_fence() -> Result<(), Box<
         .connect(&database_url)
         .await?;
 
-    let (superuser, bypass, create_role): (bool, bool, bool) =
-        sqlx::query_as("SELECT rolsuper, rolbypassrls, rolcreaterole FROM pg_roles WHERE rolname = current_user")
-            .fetch_one(&pool)
-            .await?;
+    let (superuser, bypass, create_role): (bool, bool, bool) = sqlx::query_as(
+        "SELECT rolsuper, rolbypassrls, rolcreaterole FROM pg_roles WHERE rolname = current_user",
+    )
+    .fetch_one(&pool)
+    .await?;
     assert!(!superuser && !bypass && !create_role);
     let protected: i64 = sqlx::query_scalar(
         "SELECT count(*) FROM pg_class WHERE oid IN \
@@ -183,15 +184,14 @@ async fn postgres_enforces_role_attributes_and_tenant_fence() -> Result<(), Box<
         visible(&mut tx).await?,
         vec!["a-internal", "a-other", "a-own"]
     );
-    let changed = sqlx::query("UPDATE awbms_authz_probe SET payload = 'updated' WHERE id = 'a-own'")
+    let changed =
+        sqlx::query("UPDATE awbms_authz_probe SET payload = 'updated' WHERE id = 'a-own'")
+            .execute(&mut *tx)
+            .await?;
+    assert_eq!(changed.rows_affected(), 1);
+    let denied = sqlx::query("UPDATE awbms_authz_probe SET payload = 'denied' WHERE id <> 'a-own'")
         .execute(&mut *tx)
         .await?;
-    assert_eq!(changed.rows_affected(), 1);
-    let denied = sqlx::query(
-        "UPDATE awbms_authz_probe SET payload = 'denied' WHERE id <> 'a-own'",
-    )
-    .execute(&mut *tx)
-    .await?;
     assert_eq!(denied.rows_affected(), 0);
     let denied = sqlx::query("DELETE FROM awbms_authz_probe WHERE id <> 'a-own'")
         .execute(&mut *tx)
