@@ -2,8 +2,8 @@
 
 ## Document control
 
-- **Version:** v0.1.0
-- **Updated:** 2026-11-29
+- **Version:** v0.1.1
+- **Updated:** 2026-12-08 (v0.1.1: `RLP-G05` and §13 item 3 point to the owner decision in ADR-0011; no other change)
 - **Status:** RESEARCH / PROPOSED. Not an ADR, verification gate, requirement or implementation approval. No product code, no new dependency, no gate change, no deployment.
 - **Tracker:** [#72](https://github.com/ahliweb/awbms/issues/72) (stays open until a reviewer accepts the matrix; see §14 for which acceptance criteria this note meets).
 - **Evidence snapshot (AWBMS):** branch base `main` commit `0d61ff4a03f51db650a068e6a1f54b0c9ac86114`. Files read at that commit: `Cargo.toml`, `Cargo.lock`, `crates/verification/src/lib.rs`, `crates/verification/tests/rls.rs`, `contracts/legacy/awcms/frozen/static/rate-limits.json`, and the documents cited by path below.
@@ -243,7 +243,7 @@ Benchmarks belong to `VG-09`: identical infrastructure, dataset and workload for
 | `RLP-G02` | No native HTTP runtime beyond `/health` | All behavioural tests (`VG-05` is blocked on it) | After gate 9 |
 | `RLP-G03` | No native error envelope or OpenAPI contract for `429` | §8 | Step 8 contract |
 | `RLP-G04` | No decision on counter storage (PostgreSQL, Redis/Valkey, hybrid) | §6 | ADR (§13), benchmark under `VG-09` |
-| `RLP-G05` | No decision on fail-open versus fail-closed per class | §9 | ADR (§13), owner decision |
+| `RLP-G05` | No decision on fail-open versus fail-closed per class | §9 | **Decided 2026-12-08** by the owner in [ADR-0011](../adr/0011-rate-limit-failure-posture-per-endpoint-class.md): per endpoint class, as in §9 |
 | `RLP-G06` | Legacy route classification (actor-keyed, address-keyed, claimed-key) not tabulated per route | Parity fixture | Derive from the re-frozen corpus |
 | `RLP-G07` | Effective deployment values (Redis present, edge limits, challenge enabled) unknown | Reading legacy behaviour as production behaviour | Owner and operator input; not derivable from source |
 | `RLP-G08` | No clock abstraction or test clock in the native code | `RLP-T06`, `RLP-T07`, `RLP-T09` | Design requirement for the first slice |
@@ -258,7 +258,7 @@ Numbers are assigned when each is written; labels below are provisional.
 
 1. **Admission control model:** pre-auth source and global ceilings, post-auth actor and tenant keys, ordering, hard versus soft versus quota (§5, §7).
 2. **Counter storage and atomicity:** PostgreSQL authoritative versus optional accelerator; single-replica in-process rule; startup validation of replica declaration (§6).
-3. **Failure posture per endpoint class:** fail closed versus open, emergency allowance, alerting (§9). Owner decision.
+3. **Failure posture per endpoint class:** fail closed versus open (§9). Decided in [ADR-0011](../adr/0011-rate-limit-failure-posture-per-endpoint-class.md); emergency allowance and alerting remain for the step 7 specification.
 4. **Client address derivation and edge trust:** trusted hop configuration, origin-only-from-edge enforcement (`PRQ-03`, `PRQ-04`, `OQ-06`).
 5. **Rate-limit response contract:** `429`, `Retry-After`, envelope, neutral responses, deferral of `RateLimit` headers (§8).
 
