@@ -1,8 +1,8 @@
 # AWBMS — AWCMS backend modernization and Rust migration delta
 
-- Document version: v0.2.0
+- Document version: v0.2.1
 - Date: 2026-12-08 (WIB)
-- Status: RESEARCH / PROPOSED; not an ADR, scope approval or gate evidence. v0.2.0 adds the generated pinned delta against tag `v10.12.0` (§9); the keep-pin versus refresh decision is the owner's and is not made here.
+- Status: RESEARCH / PROPOSED; not an ADR, scope approval or gate evidence. v0.2.0 adds the generated pinned delta against tag `v10.12.0` (§9); the keep-pin versus refresh decision is the owner's and is not made here. v0.2.1 records only that the owner decided on 2026-12-08 in [ADR-0012](../adr/0012-keep-vg-01-pin-and-refresh-to-release-tag-before-vg-05.md): keep the pin through Stage 2 and refresh to a release tag before `VG-05`.
 - Tracker: [#89](https://github.com/ahliweb/awbms/issues/89).
 - Lifecycle: step 3 input; steps 4–8 and human Gate 9 remain prerequisites for product code.
 - Evidence: AWBMS main `bf610fa6e4cb2495d633c243c70826f2780e0e6d`; AWCMS main `05b6efb9530effc5ae1e27a6d94453d44628dc38`; AWCMS-Astro main pointer `a197165dc0b8bfe65092d5da2e48c67559859b1c` (pointer only; consumer tree not audited). Read using GitHub repository API/file retrieval, not a local checkout. No commands, application tests or benchmark executed for the §1–§8 observations (v0.1.0). The §9 pinned delta (v0.2.0) was generated with the commands recorded there; still no application test or benchmark executed.
@@ -102,7 +102,7 @@ Performance: same machine/CPU and memory quotas, PostgreSQL version/schema/data 
 
 | Work | Tracker | Exit evidence |
 | --- | --- | --- |
-| pinned delta and owner refresh decision | #89 | generated diff, hashes, affected controls, successor ADR proposal; the generated diff and hashes are in §9 (v0.2.0), the owner decision is still pending |
+| pinned delta and owner refresh decision | #89 | generated diff, hashes, affected controls, successor ADR proposal; the generated diff and hashes are in §9 (v0.2.0); owner decision recorded in [ADR-0012](../adr/0012-keep-vg-01-pin-and-refresh-to-release-tag-before-vg-05.md) |
 | feed threat/privacy delta into review | #63 | updated threat model and human review, no premature sign-off |
 | contract and consumer parity spec | #23 | routes/events/auth matrix, mocks, compatibility plan |
 | ownership and dependency rules | #24 | one table/queue owner, module DAG and exception review |

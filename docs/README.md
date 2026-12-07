@@ -37,7 +37,7 @@ trusted.
 | [Independent intelligence capability research and IP guardrails](research/independent-intelligence-reference-2026-11-28.md) | Research only · proposed · v1.4.0 · 2026-11-29 | `#70`: repository audit at a pinned commit, workload hypotheses and benchmark methodology, per-tag licence register, recommendation register and traceability; original bounded capabilities from open standards; unverifiable references marked; issue stays open |
 | [Native rate limit parity and distributed admission](research/native-rate-limit-parity-2026-11-29.md) | Research only · proposed · v0.1.1 · 2026-12-08 | `#72`: native inventory (no limiter exists), AWCMS limiter behaviour at a pinned commit, reuse/extend/defer parity matrix, admission and failure model, planned synthetic tests; nothing executed |
 | [Agentic engineering loop and Rust readiness evidence](research/agentic-engineering-loop-2026-12-02.md) | Research only · proposed · 2026-12-02 | `#80`: mapping of a grilling-to-retrospective loop onto the existing lifecycle, claim-labelled evidence review, unexecuted pilot proposal; reference status verified 2026-12-02, ISO editions not verified |
-| [AWCMS backend modernization and Rust migration delta](research/awcms-rust-backend-delta-2026-12-08.md) | Research only · proposed · v0.2.0 · 2026-12-08 | #89: pinned source observations, generated pinned delta against AWCMS v10.12.0 and AWCMS-Astro v0.7.2 (class counts, migration, descriptor and OpenAPI delta, per-class review), capability disposition, proposed refresh decision and parity/cutover evidence plan; owner keep-pin versus refresh decision pending; no gate or scope change |
+| [AWCMS backend modernization and Rust migration delta](research/awcms-rust-backend-delta-2026-12-08.md) | Research only · proposed · v0.2.1 · 2026-12-08 | #89: pinned source observations, generated pinned delta against AWCMS v10.12.0 and AWCMS-Astro v0.7.2 (class counts, migration, descriptor and OpenAPI delta, per-class review), capability disposition, proposed refresh decision and parity/cutover evidence plan; owner keep-pin versus refresh decision pending; no gate or scope change |
 | [Hash anchoring vs permissioned ledger](research/hash-anchoring-vs-permissioned-ledger-2026-11-23.md) | Research only · 2026-11-23 | `#37`: signed audit/anchoring vs Fabric/EVM, business trigger and no-go |
 | [Crypto custody, signing and ledger safety boundary](research/crypto-custody-signing-ledger-safety-boundary-2026-11-23.md) | Research only · 2026-11-23 | `#38`: reasons not to launch custody; three-model reconciliation invariants |
 | [Smart School CBT capacity and online payment readiness](research/smart-school-cbt-capacity-online-payment-2026-11-28.md) | Research only · proposed · 2026-11-28 | `#67`: 10k concurrent CBT workload, proposed VG-09 evidence and online-only provider guard; no scope or gate approval |
@@ -53,11 +53,12 @@ trusted.
 | [ADR-0004 — Adopt product development flow v2.0.0](adr/0004-adopt-product-development-flow-v2.md) | Accepted |
 | [ADR-0005 — License AWBMS under MIT and enforce a dependency licence allow-list](adr/0005-licence-mit-and-dependency-licence-allow-list.md) | Accepted |
 | [ADR-0006 — Accept the Master Blueprint dispositions of OD-01, OD-02, OD-04 and OD-09](adr/0006-accept-blueprint-dispositions-od-01-02-04-09.md) | Accepted |
-| [ADR-0007 — Keep the VG-01 legacy baseline pinned for Stage 1](adr/0007-keep-vg-01-legacy-baseline-pinned-for-stage-1.md) | Accepted |
+| [ADR-0007 — Keep the VG-01 legacy baseline pinned for Stage 1](adr/0007-keep-vg-01-legacy-baseline-pinned-for-stage-1.md) | Accepted; revisit outcome in ADR-0012 |
 | [ADR-0008 — Close OD-03, OD-05 and OD-06, resolve the assumption register, and sign off Stage 1](adr/0008-close-od-03-05-06-resolve-assumptions-sign-off-stage-1.md) | Accepted |
 | [ADR-0009 — Accept the Stage 2 PRD and its owner decisions PD-01 to PD-22](adr/0009-accept-stage-2-prd-owner-decisions-pd-01-22.md) | Accepted; `PD-12` superseded by ADR-0010 |
 | [ADR-0010 — Data-subject request deadlines follow UU PDP](adr/0010-data-subject-request-deadlines-follow-uu-pdp.md) | Accepted |
 | [ADR-0011 — Rate-limit failure posture is decided per endpoint class](adr/0011-rate-limit-failure-posture-per-endpoint-class.md) | Accepted |
+| [ADR-0012 — Keep the VG-01 pin through Stage 2 and refresh to a release tag before VG-05](adr/0012-keep-vg-01-pin-and-refresh-to-release-tag-before-vg-05.md) | Accepted |
 | [ADR template](adr/TEMPLATE.md) | — |
 
 ### Development references
