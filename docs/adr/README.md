@@ -49,11 +49,12 @@ project's own argument against maintaining the same statement in two places.
 | [0004](0004-adopt-product-development-flow-v2.md) | Adopt product development flow v2.0.0 | Accepted |
 | [0005](0005-licence-mit-and-dependency-licence-allow-list.md) | License AWBMS under MIT and enforce a dependency licence allow-list | Accepted |
 | [0006](0006-accept-blueprint-dispositions-od-01-02-04-09.md) | Accept the Master Blueprint dispositions of OD-01, OD-02, OD-04 and OD-09 | Accepted |
-| [0007](0007-keep-vg-01-legacy-baseline-pinned-for-stage-1.md) | Keep the VG-01 legacy baseline pinned for Stage 1 | Accepted |
+| [0007](0007-keep-vg-01-legacy-baseline-pinned-for-stage-1.md) | Keep the VG-01 legacy baseline pinned for Stage 1 | Accepted; revisit outcome in 0012 |
 | [0008](0008-close-od-03-05-06-resolve-assumptions-sign-off-stage-1.md) | Close OD-03, OD-05 and OD-06, resolve the assumption register, and sign off Stage 1 | Accepted |
 | [0009](0009-accept-stage-2-prd-owner-decisions-pd-01-22.md) | Accept the Stage 2 PRD and its owner decisions PD-01 to PD-22 | Accepted; `PD-12` superseded by 0010 |
 | [0010](0010-data-subject-request-deadlines-follow-uu-pdp.md) | Data-subject request deadlines follow UU PDP (supersedes PD-12 of ADR-0009) | Accepted |
 | [0011](0011-rate-limit-failure-posture-per-endpoint-class.md) | Rate-limit failure posture is decided per endpoint class | Accepted |
+| [0012](0012-keep-vg-01-pin-and-refresh-to-release-tag-before-vg-05.md) | Keep the VG-01 pin through Stage 2 and refresh to a release tag before VG-05 | Accepted |
 
 ## Writing one
 
