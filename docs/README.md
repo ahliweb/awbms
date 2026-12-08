@@ -27,7 +27,7 @@ trusted.
 
 | Document | Status | Purpose |
 |---|---|---|
-| [AWBMS ERD and data dictionary](data/AWBMS-ERD-DATA-DICTIONARY.md) | DRAFT / PROPOSED · v0.1.1 · 2026-12-08 (directions decided in ADR-0014) | `#104`: 74 proposed tables (`TBL-001`…`TBL-074`) with Mermaid ERDs, composite tenant keys, column dictionary, data classification, retention classes, RLS shape, cross-table rules (ownership, append-only audit, credential isolation, idempotency, roles), traceability and four owner decision groups; decides nothing, no executable DDL |
+| [AWBMS ERD and data dictionary](data/AWBMS-ERD-DATA-DICTIONARY.md) | DRAFT / PROPOSED · v0.2.0 · 2026-12-08 (directions decided in ADR-0014; corrections `F-01`…`F-12`, `F-15` and the host-resolution mechanism per ADR-0015) | `#104`: 76 proposed tables (`TBL-001`…`TBL-076`) with Mermaid ERDs, composite tenant keys, column dictionary, data classification, retention classes, RLS shape, cross-table rules (ownership, append-only audit, credential isolation, idempotency, roles), traceability and four owner decision groups; decides nothing, no executable DDL |
 
 
 
@@ -92,7 +92,7 @@ trusted.
 | [Security documentation index](security/README.md) | Current — see its own gap list |
 | [Initial threat model](security/AWBMS-THREAT-MODEL.md) | Draft — awaiting human security review |
 | [Privacy analysis / DPIA](security/AWBMS-PRIVACY-ANALYSIS.md) | Draft — awaiting privacy/legal review |
-| [Step 6 RBAC, ABAC and RLS authorization matrix](security/AWBMS-AUTHORIZATION-MATRIX.md) | DRAFT / PROPOSED · v0.1.1 · 2026-12-08 — directions decided in ADR-0015 |
+| [Step 6 RBAC, ABAC and RLS authorization matrix](security/AWBMS-AUTHORIZATION-MATRIX.md) | DRAFT / PROPOSED · v0.1.2 · 2026-12-08 — directions decided in ADR-0015; aligned with ERD v0.2.0 |
 | [Security policy and vulnerability reporting](../SECURITY.md) | Current — pre-release, NOT PRODUCTION READY |
 | [Supply-chain policy](security/supply-chain.md) | Current — `cargo-deny`, `cargo audit`, Dependabot, exception policy |
 

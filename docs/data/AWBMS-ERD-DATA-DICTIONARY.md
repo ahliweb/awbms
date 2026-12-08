@@ -2,12 +2,12 @@
 
 | Field | Value |
 |---|---|
-| Document version | v0.1.1 |
+| Document version | v0.2.0 |
 | Date | 2026-12-08 |
-| Status | **DRAFT / PROPOSED — step 5; subject to revision after #63 review.** v0.1.1: the owner chose A1, B1, C1 and D1 of §10 on 2026-12-08, recorded in [ADR-0014](../adr/0014-step-5-data-model-decisions.md); this document itself still decides nothing and individual tables are not approved by being listed. Two §10 references are corrected (`OD-05` is closed; `OQP-13` concerns limiter counters, not group D) |
+| Status | **DRAFT / PROPOSED — step 5; subject to revision after #63 review.** v0.1.1: the owner chose A1, B1, C1 and D1 of §10 on 2026-12-08, recorded in [ADR-0014](../adr/0014-step-5-data-model-decisions.md); this document itself still decides nothing and individual tables are not approved by being listed. Two §10 references are corrected (`OD-05` is closed; `OQP-13` concerns limiter counters, not group D). v0.2.0: applies corrections `F-01`…`F-12` and `F-15` of [§12 of the step 6 authorization matrix](../security/AWBMS-AUTHORIZATION-MATRIX.md#12-points-where-the-step-5-draft-needs-correction), which the owner chose on 2026-12-08 and [ADR-0015](../adr/0015-step-6-authorization-decisions.md) records; ADR-0015 supersedes the mechanism of ADR-0014 group C (host resolution), so §3.9 and §10.3 change; adds `TBL-075` and `TBL-076` (76 tables); `F-13`, `F-14` and `F-16` stay open for step 7 (§10.6). The change map is in [§11](#11-changes-in-v020) |
 | Tracker | [#104](https://github.com/ahliweb/awbms/issues/104) |
 | Lifecycle stage | Step 5 — ERD + Data Dictionary ([ADR-0004](../adr/0004-adopt-product-development-flow-v2.md), [validation §50](../architecture/AWBMS-RUST-ARCHITECTURE-VALIDATION.md#50-mandatory-engineering-lifecycle)) |
-| Inputs | [AWBMS PRD](../product/AWBMS-PRD.md) (`CAP-`, `REQ-`, `PD-`); [Master Blueprint](../architecture/AWBMS-MASTER-BLUEPRINT.md) §8, §12–§15, §19; [Privacy analysis](../security/AWBMS-PRIVACY-ANALYSIS.md) (`PDI-`, §5 classification, §6 retention); [Threat model](../security/AWBMS-THREAT-MODEL.md) (`THR-`, `PRQ-`); [RLS spike](../security/authorization-rls-spike-2026-12-08.md) and `tests/fixtures/vg04_rls.sql`; [step 4 draft](../product/AWBMS-STEP-4-CONSUMER-INTERFACE-VALIDATION.md); ADR-0010 to ADR-0013; frozen AWCMS corpus under `contracts/legacy/awcms/frozen/` (`[C]`, pinned at `v10.1.0`, [ADR-0012](../adr/0012-keep-vg-01-pin-and-refresh-to-release-tag-before-vg-05.md)); [delta research](../research/awcms-rust-backend-delta-2026-12-08.md) §9 (`[C]`, `v10.12.0`) |
+| Inputs | [AWBMS PRD](../product/AWBMS-PRD.md) (`CAP-`, `REQ-`, `PD-`); [Master Blueprint](../architecture/AWBMS-MASTER-BLUEPRINT.md) §8, §12–§15, §19; [Privacy analysis](../security/AWBMS-PRIVACY-ANALYSIS.md) (`PDI-`, §5 classification, §6 retention); [Threat model](../security/AWBMS-THREAT-MODEL.md) (`THR-`, `PRQ-`); [RLS spike](../security/authorization-rls-spike-2026-12-08.md) and `tests/fixtures/vg04_rls.sql`; [step 4 draft](../product/AWBMS-STEP-4-CONSUMER-INTERFACE-VALIDATION.md); ADR-0010 to ADR-0013; [ADR-0014](../adr/0014-step-5-data-model-decisions.md); [ADR-0015](../adr/0015-step-6-authorization-decisions.md); [step 6 authorization matrix](../security/AWBMS-AUTHORIZATION-MATRIX.md) §3.5, §8, §9, §12; frozen AWCMS corpus under `contracts/legacy/awcms/frozen/` (`[C]`, pinned at `v10.1.0`, [ADR-0012](../adr/0012-keep-vg-01-pin-and-refresh-to-release-tag-before-vg-05.md)); [delta research](../research/awcms-rust-backend-delta-2026-12-08.md) §9 (`[C]`, `v10.12.0`) |
 | Decides | **Nothing.** Every table, column, key and policy below is a proposal `[R]`. No ADR, gate, register or requirement is changed |
 | Implementation | **Blocked until gate 9.** This document contains no executable migration and authorises no code |
 
@@ -23,6 +23,7 @@
 8. [Alignment with the later AWCMS security migrations](#8-alignment-with-the-later-awcms-security-migrations)
 9. [Assumptions](#9-assumptions)
 10. [Open items and owner decisions](#10-open-items-and-owner-decisions)
+11. [Changes in v0.2.0](#11-changes-in-v020)
 
 ## 1. Purpose, scope and limits
 
@@ -45,7 +46,7 @@
 - The eight capabilities that remain in AWCMS and the 16 AWCMS descriptors added after the pin ([Blueprint §8.3](../architecture/AWBMS-MASTER-BLUEPRINT.md#83-temporarily-remain-in-awcms); [delta §9.5](../research/awcms-rust-backend-delta-2026-12-08.md#95-review-of-each-delta-class-against-approved-v1-scope)). Their tables are not modelled.
 - Anything about the consumers' screens: `PD-03` is decided in [ADR-0013](../adr/0013-pd-03-v1-slices-are-contract-only.md), so no table exists to serve an AWBMS-owned screen.
 
-**Counts.** 74 tables (`TBL-001` to `TBL-074`): 31 kernel, 19 runtime, 24 content. Of them, 66 are tenant-scoped (`TBL-051` with its host-lookup exception) and 8 are global (allow-listed, [section 3.8](#38-global-tables-and-the-allow-list)).
+**Counts.** 76 tables (`TBL-001` to `TBL-076`): 32 kernel, 19 runtime, 25 content. Of them, 67 are tenant-scoped (`TBL-051` has the host-lookup exception of [section 3.9](#39-two-cross-tenant-read-needs)) and 9 are global (allow-listed, [section 3.8](#38-global-tables-and-the-allow-list)). `TBL-075` and `TBL-076` were added in v0.2.0 at the end of the numbering; no identifier was renumbered.
 
 ## 2. Conventions
 
@@ -109,9 +110,9 @@ The column "Trigger column" names the column from which the period runs, so that
 | `RC-24` | Not-found observations | `seo_not_found_observations.last_seen_at` | `TBL-064` |
 | `RC-25` | Blog content and revisions | deletion by editor (`deleted_at`) | `TBL-055` to `TBL-061` |
 | `RC-26` | Media objects | deletion by editor (`deleted_at`) | `TBL-052` to `TBL-054` |
-| `RC-27` | Site profile, tenant domain | tenant offboarding | `TBL-051`, `TBL-062`, `TBL-063`, `TBL-066`, `TBL-072` |
+| `RC-27` | Site profile, tenant domain | tenant offboarding | `TBL-051`, `TBL-062`, `TBL-063`, `TBL-066`, `TBL-072`, `TBL-075` |
 | `RC-28` | Tenant records | offboarding | `TBL-001` to `TBL-003`, `TBL-027`, `TBL-028`, `TBL-046` |
-| `RC-00` | No ordinary purge: operational reference data that lives as long as its owner row | n/a | catalogue and structural tables |
+| `RC-00` | No ordinary purge: operational reference data that lives as long as its owner row | n/a | catalogue and structural tables; `TBL-076` provisionally (its retention is an open question, [section 10.6](#106-questions-carried-to-step-7-and-deferred-corrections)) |
 
 The `RC-` numbers are not contiguous with the schedule rows because several schedule rows describe data that is **not stored in PostgreSQL** and therefore has no table: operational logs and traces (outside the database, `AD-20`, `REQ-023`), abuse-control counters (storage choice open, research gap `RLP-G04`), migration staging copies, backups and archives, and AWCMS source rows. Their handling is not decided by this document.
 
@@ -134,8 +135,8 @@ Roles are [Blueprint §12](../architecture/AWBMS-MASTER-BLUEPRINT.md#12-database
 | `awbms_owner` (`NOLOGIN`, proposed addition, `[O]`) | Owns every table, function and policy. Not a login role | Owner by definition; subject to `FORCE ROW LEVEL SECURITY` |
 | `awbms_migrator` | Applies migrations by `SET ROLE awbms_owner`; no data access in normal operation | DDL only, through the owner role |
 | `awbms_app` | Request path: the tenant-bound transaction ([Blueprint §12](../architecture/AWBMS-MASTER-BLUEPRINT.md#12-database-and-tenant-architecture)) | Per-table `SELECT`/`INSERT`/`UPDATE`/`DELETE` as listed in the dictionary; **column-level** grants on any table that also holds a credential column |
-| `awbms_worker` | Outbox dispatch, job execution, retention purge, search indexing, email send (`AD-14`, `AD-15`) | Narrower than `awbms_app` and **explicit per workload**; no grant at all on the credential tables ([section 3.5](#35-credential-columns)) |
-| `awbms_operator` | Audited command line: provisioning, ownership transfer, dead-letter replay (`REQ-083`) | Through named functions only; no standing table access (`PRQ-21`, `PPRQ-16`) |
+| `awbms_worker` | Outbox dispatch, job execution, retention purge, search indexing, email send (`AD-14`, `AD-15`) | Narrower than `awbms_app` and **explicit per workload**; on the credential tables only `DELETE` plus a column-listed `SELECT` of non-secret columns, never a grant on an `S` column ([section 3.5](#35-credential-columns)). One `awbms_worker` role carries the union of the workload grants ([ADR-0015](../adr/0015-step-6-authorization-decisions.md), group A) |
+| `awbms_operator` | Audited command line: provisioning, ownership transfer, dead-letter replay (`REQ-083`) | Narrow table and column grants, each used only under a time-boxed individual grant row (`TBL-076`) tested by the policy; **no functions** and no standing access (`PRQ-21`, `PPRQ-16`, `PRQ-14`). Operator identity is an individual PostgreSQL login that is a member of this group role and is checked with `session_user` |
 
 Rules `[R]`:
 
@@ -146,16 +147,16 @@ Rules `[R]`:
 
 ### 3.3 Tenant fence
 
-Every tenant-scoped table (`T`) is `ENABLE ROW LEVEL SECURITY` and `FORCE ROW LEVEL SECURITY`, and carries one `RESTRICTIVE` policy for all commands for `awbms_app` and `awbms_worker` that compares `tenant_id` to the transaction-local setting. Permissive per-command policies (read, create, update, delete by role, scope and ownership) are step 6; they can narrow access further but, being combined with the restrictive fence, can never widen it. This is the pattern proven for one table in CI [F] (`tests/fixtures/vg04_rls.sql`, `probe_tenant_fence`; spike [authorization-rls-spike-2026-12-08.md](../security/authorization-rls-spike-2026-12-08.md)).
+Every tenant-scoped table (`T`) is `ENABLE ROW LEVEL SECURITY` and `FORCE ROW LEVEL SECURITY`, and carries one `RESTRICTIVE` policy for all commands for `awbms_app`, `awbms_worker` and `awbms_operator` that compares `tenant_id` to the transaction-local setting. The one exception is `TBL-051` (`tenant_domains`): its fence is declared for `INSERT`, `UPDATE` and `DELETE` only, so that the host lookup of [section 3.9](#39-two-cross-tenant-read-needs) can run before any tenant context exists. `RESTRICTIVE` policies are combined with `AND`, so a permissive policy can never widen a fence that covers `SELECT`; that is why the exception is by command and not by a second policy [F] (probe of [ADR-0015](../adr/0015-step-6-authorization-decisions.md): a fence for all commands returned zero rows to a lookup made without tenant context). Permissive per-command policies (read, create, update, delete by role, scope and ownership) are step 6; they can narrow access further but, being combined with the restrictive fence, can never widen it. This is the pattern proven for one table in CI [F] (`tests/fixtures/vg04_rls.sql`, `probe_tenant_fence`; spike [authorization-rls-spike-2026-12-08.md](../security/authorization-rls-spike-2026-12-08.md)).
 
-Non-normative illustration (not a migration; the uuid cast and the setting name follow the spike, whose probe used text identifiers):
+Non-normative illustration (not a migration; the setting name follows the spike. The illustration casts the setting to `uuid`, but the spike probe used text identifiers, so its fixture does **not** exercise that cast: the fixture is to be revised to `uuid` before the cast is relied on (matrix vector `AZV-01`, point `F-15`; the revision belongs to the spike fixture and is not made by this document)):
 
 ```sql
 -- non-normative: shape of the fence on one tenant-scoped table
 ALTER TABLE principals ENABLE ROW LEVEL SECURITY;
 ALTER TABLE principals FORCE ROW LEVEL SECURITY;
 CREATE POLICY tenant_fence ON principals AS RESTRICTIVE FOR ALL
-  TO awbms_app, awbms_worker
+  TO awbms_app, awbms_worker, awbms_operator
   USING      (tenant_id = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid)
   WITH CHECK (tenant_id = NULLIF(current_setting('app.current_tenant_id', true), '')::uuid);
 ```
@@ -176,11 +177,11 @@ Every query still carries an explicit `tenant_id` predicate; RLS is the backstop
 
 ### 3.5 Credential columns
 
-`[R]` Credentials, token hashes and ciphertext live **only in dedicated credential tables**, never beside profile or business data, so that "no grant to the worker" is a table-level fact the catalogue check can assert, instead of a column list that a later `ALTER TABLE` can silently outgrow:
+`[R]` Credentials, token hashes and ciphertext live **only in dedicated credential tables**, never beside profile or business data, so that "the worker holds no grant on any secret column" is a fact the catalogue check can assert from column privileges (matrix `CK-06`, `CK-07`; not by table name), and so that a column added later is never reachable by the worker, which holds no table-level `SELECT` on these tables:
 
 | Credential table | `awbms_app` | `awbms_worker` |
 |---|---|---|
-| `TBL-007` `password_credentials`, `TBL-008` `mfa_factors`, `TBL-009` `mfa_recovery_codes`, `TBL-010` `mfa_challenges`, `TBL-011` `sessions`, `TBL-012` `machine_credentials`, `TBL-014` `password_reset_tokens`, `TBL-015` `invitations`, `TBL-017` `auth_providers`, `TBL-070` `newsletter_tokens` | the minimum verbs listed per table; **no `SELECT` of a hash column outside the authentication path** where the path can be given a function-free, column-limited grant | **none**. Where the worker must act (for example to purge expired rows), it deletes through the retention policy of [section 3.7](#37-retention-and-legal-hold) and has no `SELECT` of the secret column |
+| `TBL-007` `password_credentials`, `TBL-008` `mfa_factors`, `TBL-009` `mfa_recovery_codes`, `TBL-010` `mfa_challenges`, `TBL-011` `sessions`, `TBL-012` `machine_credentials`, `TBL-014` `password_reset_tokens`, `TBL-015` `invitations`, `TBL-017` `auth_providers`, `TBL-070` `newsletter_tokens` | the minimum verbs listed per table; **no `SELECT` of a hash column outside the authentication path** where the path can be given a function-free, column-limited grant | **`DELETE` plus a column-listed `SELECT` of non-secret columns only** (`tenant_id`, `id` and `purge_after`, which the retention policy needs); **no grant of any kind on an `S` column**. It deletes through the retention policy of [section 3.7](#37-retention-and-legal-hold), which tests `purge_after` and the hold |
 
 Further rules: every `S` column has a `CHECK` that constrains the stored format and, for password hashes, the cost parameters to declared bounds (`PRQ-12`, `PRQ-32`; `[C]` the legacy corpus found no format `CHECK` on session hashes, `THR-053`); a secret that must be recovered (MFA seed, provider client secret) is authenticated ciphertext under a key referenced by `key_id` and never a plaintext column (`REQ-084`, `PRQ-33`; `[C]` the legacy push `auth_secret`, OIDC `nonce` and `code_verifier` were plaintext candidates and are not modelled); hash comparison is constant-time in the application. A request must assert its tenant before any credential lookup: no credential is looked up by hash alone across tenants (`REQ-014`, [section 9](#9-assumptions)).
 
@@ -194,7 +195,10 @@ Further rules: every `S` column has a `CHECK` that constrains the stored format 
 
 1. **Policy.** `retention_classes` (`TBL-039`) and `data_category_registry` (`TBL-040`) are global reference tables written only by the migrator from the compile-time module descriptors (`AD-08`, `REQ-040`). They bind each `(module, table, column set)` to a data category, a classification, a retention class, a disposal action (`delete`, `anonymise`, `rebuild`), erasure, legal-hold and export behaviour. The period is looked up from the schedule, not stored per row.
 2. **Column.** A table whose purge time depends on an event after row creation, or on a per-tenant setting, carries `purge_after timestamptz NULL` (the trigger column of [section 2.3](#23-retention-classes) plus the period, set by the owner module when the trigger fires). The lifecycle job selects `WHERE purge_after <= now()` through a partial index. A change of period is a recompute job, not a silent edit. Tables whose trigger is the creation time (`audit_events`, `visit_events`) also carry `purge_after` so that every purge uses one mechanism.
-3. **Legal hold is non-bypassable in the database.** Every purgeable table has a `RESTRICTIVE` `DELETE` policy for `awbms_app` and `awbms_worker`: `USING (NOT EXISTS (SELECT 1 FROM legal_holds h WHERE h.tenant_id = tenant_id AND h.released_at IS NULL AND h.covers(this row)))`, in addition to the application-level check. The hold lookup is by subject or by owning-table reference and is an indexed point lookup; the cost of the policy on bulk purges is `[A]` and is a `VG-09` question. This is the "demonstrably non-bypassable" behaviour that `VG-14` asks to see; no code that holds `awbms_worker` can delete a held row, even a defective purge job (`REQ-042`).
+3. **Legal hold is non-bypassable in the database.** Every purgeable table has a `RESTRICTIVE` `DELETE` policy for `awbms_app` and `awbms_worker`: `USING (NOT EXISTS (SELECT 1 FROM legal_holds h WHERE h.tenant_id = tenant_id AND h.released_at IS NULL AND h.covers(this row)))`, in addition to the application-level check. The hold lookup is by subject or by owning-table reference and is an indexed point lookup; the cost of the policy on bulk purges is `[A]` and is a `VG-09` question. This is the "demonstrably non-bypassable" behaviour that `VG-14` asks to see; no code that holds `awbms_worker` can delete a held row, even a defective purge job (`REQ-042`). Three consequences of having no definer function (matrix [§8.6](../security/AWBMS-AUTHORIZATION-MATRIX.md#86-the-hold-policy), points `F-10`) `[R]`:
+   - **Visibility.** The hold lookup runs with the caller's rights, so every actor of the tenant must be able to read `legal_holds` (`TBL-042`), at least the columns `table_name`, `row_id`, `subject_kind`, `subject_ref` and `released_at`. A lookup the caller could not read would return no row and **permit** the delete. The accepted visible fact is that some subject or row is under hold, shown by an opaque reference (ADR-0015, group A).
+   - **Hold by table and row.** A hold by keyed subject cannot be tested row by row (the policy would need the key). A subject hold is therefore **expanded** by the application at placement into holds on `(table_name, row_id)` and refreshed by the retention worker for rows created later. A subject hold that is not expanded does not block a delete in the database `[O]` ([section 10.6](#106-questions-carried-to-step-7-and-deferred-corrections)).
+   - **Natural-key tables.** A table with a composite natural key has no `row_id uuid` to name. `TBL-020`, `TBL-027`, `TBL-034`, `TBL-054`, `TBL-058`, `TBL-062`, `TBL-066` and `TBL-072` are held **through their parent row**.
 4. **Erasure and restore.** An erasure writes `erasure_ledger` (`TBL-044`) in the same transaction as the erasure; after any restore or rollback the ledger and `revocation_ledger` (`TBL-045`) are re-applied before serving traffic (`REQ-044`, `PPRQ-02`, `PRQ-35`). The ledger holds a keyed hash of the subject identifier, never the identifier, and outlives the oldest backup that can contain the erased data (`RC-20`). Whether a copy must also exist **outside** the restorable database is `[O]` ([section 10](#10-open-items-and-owner-decisions), group B).
 5. **Derived copies.** Search documents, analytics roll-ups and event payloads inherit the purge of their source through the registry (`REQ-041`); a derived table that has no `tenant_id` or no registry row is rejected at admission (`PRQ-16`, `VG-14`).
 
@@ -202,25 +206,26 @@ For the two large append-only stores, whether disposal is by row `DELETE` or by 
 
 ### 3.8 Global tables and the allow-list
 
-`[R]` `PRQ-14` asks every table to be either tenant-scoped under forced RLS or on an explicit reviewed allow-list of global tables. The proposed allow-list is exactly these eight, each with the reason it has no `tenant_id`:
+`[R]` `PRQ-14` asks every table to be either tenant-scoped under forced RLS or on an explicit reviewed allow-list of global tables. The proposed allow-list is exactly these nine, each with the reason it has no `tenant_id` (v0.2.0 added `TBL-076`, the operator grants table that matrix §3.5 names `OPT-01`; the allow-list was eight in v0.1.1):
 
 | Table | Reason | Who writes | Who reads |
 |---|---|---|---|
-| `TBL-001` `tenants` | The tenant registry itself: the row `id` *is* the tenant. A policy lets `awbms_app` read only its own row | `awbms_operator` through provisioning functions (`REQ-003`, `REQ-004`) | `awbms_app` (own row), `awbms_worker` (id and status of all tenants, no other column, [section 3.9](#39-two-cross-tenant-read-needs)) |
+| `TBL-001` `tenants` | The tenant registry itself: the row `id` *is* the tenant. A policy lets `awbms_app` read only its own row | `awbms_operator` under a time-boxed grant row of `TBL-076`, by its own narrow grants and policies, no functions (`REQ-003`, `REQ-004`) | `awbms_app` (own row), `awbms_worker` (id and status of all tenants, no other column, [section 3.9](#39-two-cross-tenant-read-needs)) |
 | `TBL-018` `permissions` | The permission catalogue is declared by compile-time module descriptors, identical for every tenant (`REQ-025`) | `awbms_migrator` | `awbms_app`, `awbms_worker` read-only |
 | `TBL-026` `module_catalog` | Mirror of the compile-time registry (`AD-08`) | `awbms_migrator` | read-only |
 | `TBL-031` `schema_migrations` | Migration ledger with checksum and lock (`AD-25`) | `awbms_migrator` | `awbms_migrator` only |
 | `TBL-037` `runtime_ownership` | Which implementation (AWCMS or AWBMS) owns a capability or queue (`REQ-079`, `REQ-082`, `AD-27`) | `awbms_operator` | `awbms_app`, `awbms_worker` read-only |
 | `TBL-039` `retention_classes`, `TBL-040` `data_category_registry` | Policy reference data ([section 3.7](#37-retention-and-legal-hold)) | `awbms_migrator` | read-only |
 | `TBL-071` `recipient_send_guard` | A per-recipient cap across all tenants, proposed by `PRQ-27`; keyed on a keyed hash of the address, no tenant dimension by design | `awbms_app` through a single insert-or-update path | `awbms_app` through the same path |
+| `TBL-076` `operator_access_grants` | Time-boxed, individually attributable grants that let an operator login act on a tenant or on the platform (`PRQ-21`); a grant names a tenant (or none, for platform-scope classes), so the table has no tenant dimension of its own | `awbms_operator` (issue, approve by a different login, revoke) | `awbms_operator` (own rows, and rows awaiting approval by someone else); no grant to `awbms_app` or `awbms_worker` |
 
-The first seven are reference or control data holding no tenant business data. `TBL-071` is the exception that holds pseudonymous personal data (a keyed hash); it is modelled only because `PRQ-27` is a `Must` proposal and the PRD's per-recipient cooldown (`REQ-065`) has no correct cross-tenant version without it. Whether to keep it is group C of [section 10](#10-open-items-and-owner-decisions).
+The first seven, and `TBL-076`, are reference or control data holding no tenant business data. `TBL-071` is the exception that holds pseudonymous personal data (a keyed hash); it is modelled only because `PRQ-27` is a `Must` proposal and the PRD's per-recipient cooldown (`REQ-065`) has no correct cross-tenant version without it. Whether to keep it is group C of [section 10](#10-open-items-and-owner-decisions).
 
 ### 3.9 Two cross-tenant read needs
 
 Two operations must find a tenant **before** a tenant context exists, which a fully fenced table cannot answer. `[R]` Both are designed without definer functions (`PRQ-14`):
 
-1. **Tenant resolution from a host or verified origin** (`REQ-045`, `THR-022`). `tenant_domains` (`TBL-051`) is tenant-scoped, but `awbms_app` has a second, permissive `SELECT` policy `USING (status = 'verified')` and a **column grant limited to** `(hostname, tenant_id, status, verified_at)`. A lookup therefore returns only the tenant of an active verified hostname and nothing else about any tenant. Verification challenges and check times are not in the granted columns. A hostname belongs to exactly one tenant (`UNIQUE (hostname)` over all tenants, `PRQ-15`, `THR-023`). The alternative, a global projection table, is an option in group C.
+1. **Tenant resolution from a host or verified origin** (`REQ-045`, `THR-022`). `[R]` Mechanism as corrected by [ADR-0015](../adr/0015-step-6-authorization-decisions.md) (it supersedes the mechanism recorded in ADR-0014 group C; the direction, no definer function and option C1, is unchanged; points `F-01`, `F-02`). `tenant_domains` (`TBL-051`) is tenant-scoped, but its tenant fence and the active-tenant test are declared for `INSERT`, `UPDATE` and `DELETE` only, because a restrictive policy that covers `SELECT` is combined with `AND` and would deny the lookup that runs before any tenant context exists. `SELECT` has two **permissive** policies: a tenant read inside the tenant context (permission-keyed, step 6), and the host lookup `USING (status = 'verified')` with no tenant predicate. Column privileges belong to a role, not to a policy, and `awbms_app` must read more columns of its own tenant's domains than the lookup needs; a second policy would therefore expose those columns for every tenant's verified domains. `TBL-051` is hence reduced to the **lookup columns** `(hostname, tenant_id, status, verified_at)` (plus the standard columns), and the non-lookup columns (`verification_method`, `verification_challenge`, `last_checked_at`, `is_primary`) live in the fenced child table `tenant_domain_details` (`TBL-075`), which has no lookup policy. The lookup therefore returns only the tenant of an active verified hostname and nothing else about any tenant. A hostname belongs to exactly one tenant (`UNIQUE (hostname)` over all tenants, `PRQ-15`, `THR-023`). An unknown or unverified host returns no row and no existence signal (`REQ-045`). The alternative, a global projection table, is an option in group C.
 2. **Worker discovery of tenants with pending work** (`THR-026`, `PRQ-17`). Work is claimed **per tenant**: the worker reads `(id, status)` of active tenants from `tenants`, then for each opens a tenant-bound transaction and claims from that tenant's `jobs` and `outbox_events` with `FOR UPDATE SKIP LOCKED` ([validation §16](../architecture/AWBMS-RUST-ARCHITECTURE-VALIDATION.md#16-job-architecture)). No role bypasses RLS. The cost is one claim query per tenant per cycle, which is acceptable at the capacity of [PRD §8](../product/AWBMS-PRD.md#8-capacity-assumptions) (at most 25 tenants at S1 and 100 at S2 `[A]`) and is a `VG-09` question; a fairness rule across tenants also answers `PRQ-18`. The alternative is a global work index table, an option in group C.
 
 ### 3.10 Order of effects in a request transaction
@@ -274,6 +279,8 @@ erDiagram
     tenants ||--o{ audit_events : "records"
     tenants ||--o{ authz_decisions : "decisions"
     principals ||--o{ audit_events : "actor ref (opaque, no foreign key)"
+    permissions ||--o{ operator_access_grants : "action class"
+    tenants |o--o{ operator_access_grants : "for tenant (NULL = platform scope)"
 ```
 
 ### 4.3 Runtime: outbox, jobs and idempotency
@@ -313,6 +320,7 @@ erDiagram
 ```mermaid
 erDiagram
     tenants ||--o{ tenant_domains : "resolves from"
+    tenant_domains ||--o| tenant_domain_details : "proof of control"
     media_objects ||--o{ media_upload_intents : "uploaded via"
     tenants ||--|| media_tenant_state : "quota"
     principals ||--o{ media_objects : "uploads"
@@ -361,10 +369,11 @@ Grants are listed only where they differ from the default of [section 3.2](#32-d
 | `TBL-001` | `tenants` | `G` | `tenant_admin` | `RC-28` | The tenant registry; `id` is the tenant |
 | `TBL-002` | `tenant_settings` | `T` | `tenant_admin` | `RC-28` | Key/value settings with a per-key classification |
 | `TBL-003` | `tenant_status_transitions` | `T` | `tenant_admin` | `RC-28` | Append-only lifecycle ledger |
+| `TBL-076` | `operator_access_grants` | `G` | `tenant_admin` | `RC-00` | Time-boxed operator access grants (added in v0.2.0; `OPT-01` in the matrix) |
 
 #### `TBL-001` tenants
 
-No `tenant_id` column: `id` is the tenant identifier everywhere else. A policy lets `awbms_app` read only the row whose `id` equals the transaction's tenant; `awbms_worker` may read `(id, status)` of all rows ([section 3.9](#39-two-cross-tenant-read-needs)); writes only through `awbms_operator` functions.
+No `tenant_id` column: `id` is the tenant identifier everywhere else. A policy lets `awbms_app` read only the row whose `id` equals the transaction's tenant; `awbms_worker` may read `(id, status)` of all rows ([section 3.9](#39-two-cross-tenant-read-needs)); writes only by `awbms_operator` under a grant row of `TBL-076`, with no functions ([section 3.8](#38-global-tables-and-the-allow-list)).
 
 | Column | Type | Null / default | Key / reference | Cl |
 |---|---|---|---|---|
@@ -372,6 +381,7 @@ No `tenant_id` column: `id` is the tenant identifier everywhere else. A policy l
 | `tenant_key` | `text` | `NOT NULL`, `CHECK` lowercase slug | `UNIQUE` | I |
 | `display_name` | `text` | `NOT NULL` | | I |
 | `status` | `text` | `NOT NULL`, `CHECK` in (`provisioning`, `active`, `suspended`, `offboarding`, `deleted`) | | I |
+| `kind` | `text` | `NOT NULL DEFAULT 'customer'`, `CHECK` in (`customer`, `platform`); `platform` marks the reserved platform tenant that holds platform-scope audit rows and never receives customer data (matrix §3.5, ADR-0015 group B). At most one `platform` row is expected; a partial unique index is a step 7 detail `[O]` | | I |
 | `status_changed_at` | `timestamptz` | `NOT NULL` | | I |
 | `deployment_ref` | `text` | `NULL` (set only for a dedicated-deployment exception, `OD-05`) | | I |
 | `offboarding_started_at` | `timestamptz` | `NULL` | | I |
@@ -395,7 +405,7 @@ A setting that can hold a contact field declares `value_class = 'R'` and is then
 
 #### `TBL-003` tenant_status_transitions
 
-Std (S0-ro). Owner `tenant_admin`. Append-only: `awbms_app` has `INSERT`, `SELECT` only.
+Std (S0-ro). Owner `tenant_admin`. Append-only. Status changes are operator-only ([section 3.8](#38-global-tables-and-the-allow-list)), so the writer is `awbms_operator`, which inserts the row in the same transaction as the status change of `TBL-001`; `awbms_app` has `SELECT` only (point `F-07`).
 
 | Column | Type | Null / default | Key / reference | Cl |
 |---|---|---|---|---|
@@ -403,6 +413,26 @@ Std (S0-ro). Owner `tenant_admin`. Append-only: `awbms_app` has `INSERT`, `SELEC
 | `reason_code` | `text` | `NOT NULL`, coded (`PPRQ-21`) | | I |
 | `actor_ref` | `uuid` | `NULL`, opaque, no foreign key | | I |
 | `correlation_id` | `uuid` | `NOT NULL` | | I |
+
+#### `TBL-076` operator_access_grants
+
+Scope `G`; added in v0.2.0. The matrix calls it `OPT-01` ([matrix §3.5](../security/AWBMS-AUTHORIZATION-MATRIX.md#35-platform-operators), [section 8.7](../security/AWBMS-AUTHORIZATION-MATRIX.md#87-operator-policies)); ADR-0015 group B decided the model. Standard columns are `id` and `created_at` only: the table has no `tenant_id` as a fence column, because `tenant_id` below is the tenant the grant targets (the table is on the allow-list of [section 3.8](#38-global-tables-and-the-allow-list)). There is **no** operator identity table: the operator identity is an individual PostgreSQL login that is a member of the group role `awbms_operator`, and this table names that login. Row security is enabled and forced; `awbms_app` and `awbms_worker` hold no grant. Policies are step 6 and step 7 work.
+
+| Column | Type | Null / default | Key / reference | Cl |
+|---|---|---|---|---|
+| `id` | `uuid` | `NOT NULL` | PK | I |
+| `db_login` | `text` | `NOT NULL`; the individual PostgreSQL login that may use the grant, compared by policy with `session_user` (a session cannot change it without superuser rights `[A]`) | | I |
+| `operator_ref` | `uuid` | `NOT NULL`; opaque reference to the person, held outside the database; no name or address (`PPRQ-11`) | | I |
+| `action_class` | `text` | `NOT NULL`; a platform-scope permission key | FK → `permissions (permission_key)` (`TBL-018`) | I |
+| `tenant_id` | `uuid` | `NULL` only for the platform-scope classes (checked by a constraint trigger on `permissions.platform_scope`) | FK → `tenants (id)` (`TBL-001`, single-column: `TBL-001` is global) | I |
+| `justification_code` | `text` | `NOT NULL`, coded; no free text (`PPRQ-21`) | | I |
+| `valid_from`, `valid_until` | `timestamptz` | `NOT NULL`, `CHECK (valid_until > valid_from)`; the maximum window is configuration enforced at issuance, as for sessions (`TBL-011`) | | I |
+| `approved_by_login` | `text` | `NULL`; `CHECK (approved_by_login <> db_login)`; required by the operator policy when the action class has `permissions.high_impact` (`PRQ-21`) | | I |
+| `approved_at` | `timestamptz` | `NULL`, set with `approved_by_login` | | I |
+| `revoked_at` | `timestamptz` | `NULL` | | I |
+| `created_at` | `timestamptz` | `NOT NULL DEFAULT now()` | | I |
+
+Index on `(db_login, valid_until)`. Writer and reader: `awbms_operator` only (own rows, and rows awaiting approval by a different login); the approving `UPDATE` policy requires `session_user` to differ from `db_login` (`SOD-06`). A grant authorises one action class for one tenant (or the platform) inside its window; without a matching grant the operator has no access to any tenant table, because `FORCE ROW LEVEL SECURITY` denies by default. The retention of grant rows is an open question ([section 10.6](#106-questions-carried-to-step-7-and-deferred-corrections)).
 
 ### 5.2 Kernel — identity and credentials (`CAP-02`, `CAP-03`)
 
@@ -568,6 +598,8 @@ Std (S0). Credential table.
 | `revoked_at` | `timestamptz` | `NULL`; denial within the bound of `PD-07` | | I |
 | `revoked_by_principal_id` | `uuid` | `NULL` | → principals | I |
 | `revoke_reason_code` | `text` | `NULL`, coded | | I |
+| `approved_by_principal_id` | `uuid` | `NULL`; the second person who approved issuing a credential that holds a write scope (`SOD-02`). `CHECK (approved_by_principal_id <> created_by_principal_id)`; `NULL` for a read-only credential. That a write-scope credential has an approver is checked by a constraint trigger on `TBL-013`, because the scope is a child row `[R]` | → principals | I |
+| `approved_at` | `timestamptz` | `NULL`, set with `approved_by_principal_id` | | I |
 | `purge_after` | `timestamptz` | `NULL` (`RC-15`) | partial index | I |
 
 The maximum lifetime (`PD-09`) is enforced at issuance, not by a schema constant. A legacy credential is stored with `hash_format = 'awcms-legacy'` and an `expires_at` equal to the per-wave sunset date (`REQ-013`, `THR-015`), so "rejected after the sunset" needs no special code path; `[C]` the legacy token is `awcmsm_` plus 32 random bytes stored as `mc-sha256:` (privacy §3, threat model `THR-016`). The tenant binding is the `tenant_id` column: a request that asserts another tenant never reaches this row (`REQ-014`).
@@ -668,6 +700,7 @@ Scope `G`. Primary key `(permission_key)`. Written by `awbms_migrator` from the 
 | `module_key` | `text` | `NOT NULL` | FK → `module_catalog (module_key)` | I |
 | `privileged` | `boolean` | `NOT NULL DEFAULT false`; requires step-up (`REQ-008`) | | I |
 | `platform_scope` | `boolean` | `NOT NULL DEFAULT false`; a platform-scoped permission cannot be attached to a tenant role ([validation §13](../architecture/AWBMS-RUST-ARCHITECTURE-VALIDATION.md#13-authorization-architecture), enforced by a constraint trigger on `TBL-020`) | | I |
+| `high_impact` | `boolean` | `NOT NULL DEFAULT false`; marks an operation that needs second-person approval, such as the high-impact operator classes of `PRQ-21`. It is reference data: changing the set is a data migration, not a schema change (matrix §3.5, point `F-06`) | | I |
 | `description` | `text` | `NOT NULL` | | I |
 
 #### `TBL-019` roles
@@ -765,6 +798,7 @@ Std (S0).
 | `permission_a`, `permission_b` | `text` | `NOT NULL`, `CHECK (permission_a < permission_b)` | FK → `permissions` | I |
 | `enforce_at` | `text` | `NOT NULL`, `CHECK` in (`assignment`, `action`, `both`) | | I |
 | `status` | `text` | `NOT NULL`, `CHECK` in (`active`, `disabled`) | | I |
+| `is_system` | `boolean` | `NOT NULL DEFAULT false`; `true` for the seeded core catalogue (`SOD-01` to `SOD-08` of matrix section 7). A seeded row cannot be changed, disabled or deleted per tenant; a tenant may add rows but not weaken seeded ones (ADR-0015 group C, point `F-09`) | | I |
 
 ### 5.4 Kernel — modules, audit and platform (`CAP-04`, `CAP-05`)
 
@@ -946,7 +980,7 @@ Claimed with `FOR UPDATE SKIP LOCKED` so exactly one worker holds a job at a tim
 
 #### `TBL-036` job_runs
 
-Std (S0-ro).
+Std (S0-ro, but **not append-only**; point `F-11`). `finished_at`, `outcome` and `error_code` are null when the attempt starts and are written once, when it ends. The proposal is a **single `UPDATE`** of exactly those three columns (the row is written at the start so that an attempt that never finishes is visible); a trigger rejects a second update and any change of another column. There is no `updated_at` column.
 
 | Column | Type | Null / default | Key / reference | Cl |
 |---|---|---|---|---|
@@ -960,7 +994,7 @@ Std (S0-ro).
 
 #### `TBL-037` runtime_ownership
 
-Scope `G`. Written only by `awbms_operator` functions (`REQ-083`).
+Scope `G`. Written only by `awbms_operator` under a grant row of `TBL-076` (action class `OA-05` of the matrix), with no functions (`REQ-083`).
 
 | Column | Type | Null / default | Key / reference | Cl |
 |---|---|---|---|---|
@@ -1039,6 +1073,7 @@ Std (S0).
 | `request_type` | `text` | `NOT NULL`, `CHECK` in (`access_copy`, `correction`, `stop_after_withdrawal`, `restrict`, `erasure`, `portability`, `objection`) | | I |
 | `subject_kind`, `subject_ref` | `text` | `NOT NULL`; opaque id of the principal or subscriber, or keyed hash of an address | | R |
 | `requester_verified_at` | `timestamptz` | `NULL`; verification of control before release (`PPRQ-03`, `PRQ-29`) | | I |
+| `verified_by_principal_id` | `uuid` | `NULL`; who verified the requester, set together with `requester_verified_at`; the executor of the request must differ (`SOD-04`) | → principals | I |
 | `received_at` | `timestamptz` | `NOT NULL` | | I |
 | `due_at` | `timestamptz` | `NOT NULL`; computed from the right by the deadlines of ADR-0010 (72 hours or 14 days; shorter if a legal duty requires, `PPRQ-04`) | | I |
 | `status` | `text` | `NOT NULL`, `CHECK` in (`received`, `verifying`, `in_progress`, `completed`, `refused`, `blocked_by_hold`) | | I |
@@ -1057,9 +1092,10 @@ Std (S0). Creation and release are audited (`REQ-042`).
 | `reason_code` | `text` | `NOT NULL`, coded; no free text (`PPRQ-21`) | | I |
 | `placed_by_principal_id` | `uuid` | `NOT NULL` | → principals | I |
 | `released_at` | `timestamptz` | `NULL` | | I |
+| `released_by_principal_id` | `uuid` | `NULL`; who released the hold, set together with `released_at`; must differ from `placed_by_principal_id` (`SOD-03`) | → principals | I |
 | `purge_after` | `timestamptz` | `NULL` (`RC-21`) | partial index | I |
 
-`CHECK ((subject_ref IS NOT NULL) <> (table_name IS NOT NULL))`. This table is what the restrictive `DELETE` policy of [section 3.7](#37-retention-and-legal-hold) consults.
+`CHECK ((subject_ref IS NOT NULL OR table_name IS NOT NULL) AND ((table_name IS NULL) = (row_id IS NULL)))`. v0.1.1 required exactly one of the two forms; v0.2.0 relaxes it so that a hold expanded from a subject can keep the subject reference beside the `(table_name, row_id)` it was expanded into ([section 3.7](#37-retention-and-legal-hold), point `F-10`). This table is what the restrictive `DELETE` policy of section 3.7 consults, and it is **readable by every actor of the tenant** for the columns `table_name`, `row_id`, `subject_kind`, `subject_ref` and `released_at`, so that the lookup runs with the caller's rights.
 
 #### `TBL-043` lifecycle_runs
 
@@ -1180,7 +1216,7 @@ Only a callback whose signature verifies and whose timestamp is fresh may insert
 
 | TBL | Table | Scope | Owner | RC | Note |
 |---|---|---|---|---|---|
-| `TBL-051` | `tenant_domains` | `T` | `tenant_domain` | `RC-27` | Hostnames with proof of control; host lookup exception |
+| `TBL-051` | `tenant_domains` | `T` | `tenant_domain` | `RC-27` | Hostname, tenant and status only (the lookup columns); host lookup exception |
 | `TBL-052` | `media_objects` | `T` | `media_library` | `RC-26` | Media metadata; content is in the object store |
 | `TBL-053` | `media_upload_intents` | `T` | `media_library` | `RC-26` | Presigned upload bound to key, type, size, expiry |
 | `TBL-054` | `media_tenant_state` | `T` | `media_library` | `RC-26` | Public origin and quota |
@@ -1194,21 +1230,31 @@ Only a callback whose signature verifies and whose timestamp is fresh may insert
 | `TBL-062` | `seo_settings` | `T` | `seo_distribution` | `RC-27` | Tenant discovery settings |
 | `TBL-063` | `seo_redirects` | `T` | `seo_distribution` | `RC-27` | Redirect rules |
 | `TBL-064` | `seo_not_found_observations` | `T` | `seo_distribution` | `RC-24` | Not-found paths with counts |
+| `TBL-075` | `tenant_domain_details` | `T` | `tenant_domain` | `RC-27` | Proof-of-control and other non-lookup columns of a domain (added in v0.2.0); no lookup policy |
 
 #### `TBL-051` tenant_domains
 
-Std (S0). Mechanism of the host lookup is [section 3.9](#39-two-cross-tenant-read-needs); `awbms_app` has a second permissive `SELECT` policy `USING (status = 'verified')` limited by column grant to `(hostname, tenant_id, status, verified_at)`.
+Std (S0). Mechanism of the host lookup is [section 3.9](#39-two-cross-tenant-read-needs). The tenant fence and the active-tenant test are declared for `INSERT`, `UPDATE` and `DELETE` only; `SELECT` has two permissive policies, one of them `USING (status = 'verified')`, which is the host lookup (points `F-01`, `F-02`, [ADR-0015](../adr/0015-step-6-authorization-decisions.md)). v0.2.0 moved `verification_method`, `verification_challenge`, `last_checked_at` and `is_primary` to `TBL-075`, because a column grant belongs to the role and not to a policy: with those columns here, the lookup policy would have exposed them for every tenant's verified domains. Every column left is lookup-safe.
 
 | Column | Type | Null / default | Key / reference | Cl |
 |---|---|---|---|---|
 | `hostname` | `text` | `NOT NULL`, `CHECK` lowercase | `UNIQUE (hostname)` across all tenants | I |
 | `status` | `text` | `NOT NULL`, `CHECK` in (`pending`, `verified`, `failed`, `deactivated`) | | I |
-| `verification_method` | `text` | `NOT NULL`, `CHECK` in (`dns_txt`, `http_file`) | | I |
-| `verification_challenge` | `text` | `NOT NULL`; not granted by the lookup policy | | C |
-| `verified_at`, `last_checked_at` | `timestamptz` | `NULL` | | I |
-| `is_primary` | `boolean` | `NOT NULL DEFAULT false` | | I |
+| `verified_at` | `timestamptz` | `NULL` | | I |
 
-Activation only after proof of control (`REQ-046`); periodic re-verification deactivates a domain whose check fails (`PRQ-15`). A browser origin is `https://` plus a verified hostname `[A]` ([section 9](#9-assumptions)).
+The lookup returns `tenant_id` for a verified hostname and no other column of any tenant beyond the standard `id`, `created_at` and `updated_at`, which the tenant's own read needs and which reveal nothing beyond the existence of a verified host `[A]`. Activation only after proof of control (`REQ-046`); periodic re-verification deactivates a domain whose check fails (`PRQ-15`). A browser origin is `https://` plus a verified hostname `[A]` ([section 9](#9-assumptions)).
+
+#### `TBL-075` tenant_domain_details
+
+Std (S0). Owner `tenant_domain`. Added in v0.2.0 as the fenced child of `TBL-051` that holds the non-lookup columns (point `F-02`). The tenant fence covers **all** commands; there is no lookup policy and `awbms_app` reads it only inside the tenant context. One row per domain.
+
+| Column | Type | Null / default | Key / reference | Cl |
+|---|---|---|---|---|
+| `domain_id` | `uuid` | `NOT NULL` | → tenant_domains; `UNIQUE (tenant_id, domain_id)` | I |
+| `verification_method` | `text` | `NOT NULL`, `CHECK` in (`dns_txt`, `http_file`) | | I |
+| `verification_challenge` | `text` | `NOT NULL` | | C |
+| `last_checked_at` | `timestamptz` | `NULL` | | I |
+| `is_primary` | `boolean` | `NOT NULL DEFAULT false` | | I |
 
 #### `TBL-052` media_objects
 
@@ -1228,7 +1274,7 @@ Std (S0). Registration commits while the object store is unavailable and shows a
 | `deleted_at` | `timestamptz` | `NULL`, trigger of `RC-26` | | I |
 | `purge_after` | `timestamptz` | `NULL` | partial index | I |
 
-The media content may depict identifiable people and is classified `R` in the object store (`PDI-14`); this table's classification is that of metadata only. Unresolved identifiers never appear as rows: the read model returns an explicit unresolved marker (`REQ-052`).
+The media content may depict identifiable people and is classified `R` in the object store (`PDI-14`); this table's classification is that of metadata only. `uploaded_by_principal_id` is `NOT NULL` and references a principal, so a machine credential cannot upload media: the write-capable machine class `MC-W` is limited to scopes that need no ownership until the author of a machine write is decided (point `F-12`, [section 10.6](#106-questions-carried-to-step-7-and-deferred-corrections)). Unresolved identifiers never appear as rows: the read model returns an explicit unresolved marker (`REQ-052`).
 
 #### `TBL-053` media_upload_intents
 
@@ -1275,7 +1321,7 @@ Std (S0). Only `published` rows are returned to a consumer read of the credentia
 | `deleted_at` | `timestamptz` | `NULL`, trigger of `RC-25` | | I |
 | `purge_after` | `timestamptz` | `NULL` | partial index | I |
 
-`P*` here means `C` while draft. Each change writes an audit row (`REQ-055`). Author attribution is a reference to a principal; erasing the person leaves the opaque id.
+`P*` here means `C` while draft. Each change writes an audit row (`REQ-055`). Author attribution is a reference to a principal; erasing the person leaves the opaque id. `author_principal_id` is `NOT NULL`, so a machine credential cannot author a post; the same limit and the same deferred decision apply as for `TBL-052` (point `F-12`, [section 10.6](#106-questions-carried-to-step-7-and-deferred-corrections)).
 
 #### `TBL-056` blog_revisions
 
@@ -1288,6 +1334,8 @@ Std (S0-ro).
 | `snapshot` | `jsonb` | `NOT NULL` | | C |
 | `author_principal_id` | `uuid` | `NOT NULL` | → principals | I |
 | `purge_after` | `timestamptz` | `NULL`, with the post (`RC-25`) | partial index | I |
+
+`author_principal_id` is `NOT NULL`; a machine credential cannot create a revision (point `F-12`, as for `TBL-055`).
 
 #### `TBL-057` blog_terms
 
@@ -1551,7 +1599,7 @@ S0-key: primary key `(tenant_id, day, path, event_type)`.
 | `idempotency_keys` | Redesigned with the actor in the key | `TBL-038` |
 | `data_lifecycle_legal_holds`, `subject_requests`, `data_lifecycle_runs`, `data_lifecycle_cursors` | Modelled; `data_lifecycle_archive_manifests` **not modelled** (archive rules are undefined, group D) | `TBL-041` to `TBL-043` |
 | `email_templates`, `email_messages`, `email_delivery_attempts`, `email_suppression_list` | Modelled; a provider-events table added | `TBL-046` to `TBL-050` |
-| `tenant_domains` | Modelled | `TBL-051` |
+| `tenant_domains` | Modelled; split in v0.2.0 into the lookup columns and a fenced child for the proof-of-control columns | `TBL-051`, `TBL-075` |
 | `news_media_objects`, `media_library_tenant_state` | Modelled; `object_sync_queue` belongs to `sync_storage`, which remains in AWCMS | `TBL-052` to `TBL-054` |
 | `blog_posts`, `blog_revisions`, `blog_terms`, `blog_post_terms`, `blog_menus`, `blog_menu_items`, `blog_widgets` | Modelled (the four consumed read paths) | `TBL-055` to `TBL-061` |
 | `blog_institutions`, `blog_post_institutions`, `blog_pages`, `blog_redirects`, `blog_settings`, `blog_templates`, `blog_theme_settings`, `blog_ads`, `blog_ad_placements`, `blog_internal_tag_link_settings`, `news_portal_*` | **Not modelled**: not on the consumed surface; `PDI-15` lists institutions, so whether they are v1 is group D | none |
@@ -1562,7 +1610,7 @@ S0-key: primary key `(tenant_id, day, path, event_type)`.
 | `visit_events`, `visitor_daily_rollups`, `visitor_sessions` | Modelled except sessions (needs an identifier decision, `PD-15`) | `TBL-073`, `TBL-074` |
 | `comments_*`, `push_*`, `form_drafts`, `workflow_*`, `reporting_*`, `sync_*`, `theming_*`, `idn_*` | **Remain in AWCMS** ([Blueprint §8.3](../architecture/AWBMS-MASTER-BLUEPRINT.md#83-temporarily-remain-in-awcms)) | none |
 | `schema_migrations` | Modelled | `TBL-031` |
-| (no legacy equivalent) | New: `runtime_ownership`, `revocation_ledger`, `erasure_ledger`, `retention_classes`, `data_category_registry`, `recipient_send_guard`, `media_upload_intents`, `access_grant_requests`, `email_provider_events`, `job_runs` | `TBL-037`, `TBL-044`, `TBL-045`, `TBL-039`, `TBL-040`, `TBL-071`, `TBL-053`, `TBL-022`, `TBL-050`, `TBL-036` |
+| (no legacy equivalent) | New: `runtime_ownership`, `revocation_ledger`, `erasure_ledger`, `retention_classes`, `data_category_registry`, `recipient_send_guard`, `media_upload_intents`, `access_grant_requests`, `email_provider_events`, `job_runs`, `operator_access_grants` | `TBL-037`, `TBL-044`, `TBL-045`, `TBL-039`, `TBL-040`, `TBL-071`, `TBL-053`, `TBL-022`, `TBL-050`, `TBL-036`, `TBL-076` |
 
 `[C]` Of the 18 legacy tables without RLS, those in this table's families are the tenant registry, the permission catalogue, module registry rows, plans and entitlements, setup state, `principals`, principal preferences, MFA factors of principals, and regional datasets (`tables-rls.csv`). The proposed allow-list of [section 3.8](#38-global-tables-and-the-allow-list) is smaller, and the identity tables are tenant-scoped under the recommended option; that change is group A of [section 10](#10-open-items-and-owner-decisions).
 
@@ -1589,7 +1637,7 @@ Only identifiers that exist in the cited documents are used (checked by search a
 | `TBL-015` | `CAP-03` | `REQ-017` | `PDI-06` | `THR-012` | `PPRQ-21` |
 | `TBL-016` | `CAP-03` | `REQ-084` | `PDI-05` | `THR-019` | `PRQ-23` |
 | `TBL-017` | `CAP-03` | `REQ-084` | `PDI-05` | `THR-019`, `THR-040` | `PRQ-23`, `PRQ-33` |
-| `TBL-018` | `CAP-03` | `REQ-016`, `REQ-025` | n/a | `THR-028` | `PRQ-14` |
+| `TBL-018` | `CAP-03` | `REQ-016`, `REQ-025` | n/a | `THR-028` | `PRQ-14`, `PRQ-21` |
 | `TBL-019` | `CAP-03` | `REQ-016`, `REQ-017` | `PDI-02` | `THR-029` | `PRQ-19` |
 | `TBL-020` | `CAP-03` | `REQ-016`, `REQ-017` | `PDI-02` | `THR-029` | `PRQ-19` |
 | `TBL-021` | `CAP-03` | `REQ-017`, `REQ-006` | `PDI-02` | `THR-029`, `THR-030` | `PRQ-19` |
@@ -1640,8 +1688,10 @@ Only identifiers that exist in the cited documents are used (checked by search a
 | `TBL-072` | `CAP-15` | `REQ-060` | `PDI-18` | `THR-001` | none |
 | `TBL-073` | `CAP-16` | `REQ-062`, `REQ-063`, `REQ-064` | `PDI-20` | `THR-045` | `PPRQ-09` |
 | `TBL-074` | `CAP-16` | `REQ-062`, `REQ-063` | `PDI-20` | `THR-045` | `PPRQ-09`, `PPRQ-10` |
+| `TBL-075` | `CAP-09` | `REQ-045`, `REQ-046` | `PDI-13` | `THR-022`, `THR-023` | `PRQ-15` |
+| `TBL-076` | `CAP-01` | `REQ-003`, `REQ-004`, `REQ-083` | n/a | `THR-034`, `THR-063` | `PRQ-21`, `PPRQ-16` |
 
-Requirements with **no table** because they are behaviour, not data: `REQ-016` (chokepoint, partly `TBL-018`), `REQ-027` (redaction), `REQ-028` to `REQ-032`, `REQ-047` to `REQ-051` (contract), `REQ-072` to `REQ-077` (service levels), `REQ-080` to `REQ-083` (migration and operator tooling). Per [PRD §12](../product/AWBMS-PRD.md#12-traceability) the `TBL-` column of the matrix there is filled from this section; this draft does not edit the PRD.
+Requirements with **no table** because they are behaviour, not data: `REQ-016` (chokepoint, partly `TBL-018`), `REQ-027` (redaction), `REQ-028` to `REQ-032`, `REQ-047` to `REQ-051` (contract), `REQ-072` to `REQ-077` (service levels), `REQ-080` to `REQ-083` (migration and operator tooling; `REQ-083` is partly served by `TBL-076`). Per [PRD §12](../product/AWBMS-PRD.md#12-traceability) the `TBL-` column of the matrix there is filled from this section; this draft does not edit the PRD.
 
 ## 8. Alignment with the later AWCMS security migrations
 
@@ -1672,6 +1722,8 @@ These are the same invariants that make parity tests derived from `v10.1.0` poss
 | 8 | Hashes of session and machine-credential tokens can be plain SHA-256 (256-bit random tokens); human-chosen or low-entropy inputs (recovery codes, newsletter tokens, addresses) use a keyed hash | Algorithms change; columns do not |
 | 9 | The per-tenant claim loop of [section 3.9](#39-two-cross-tenant-read-needs) meets the dispatch lag of `REQ-034` at 25 to 100 tenants | A global work index (group C option C2) is needed |
 | 10 | Counts and sizes in `PRD §8` hold; no table is partitioned in v1 except possibly the two append-only stores (group B) | Partitioning is added with `VG-09` evidence |
+| 11 | Platform-scope audit rows (operator actions on global tables) live in a reserved platform tenant, a `tenants` row with `kind = 'platform'`, so that the audit store stays single (ADR-0015 group B) | A separate global audit store is needed and enters the allow-list |
+| 12 | Operator identity is an individual PostgreSQL login, and `session_user` cannot be changed by an unprivileged session (matrix assumption 6) | Attribution falls back to a context setting and loses its integrity (matrix `AZV-40`) |
 
 ## 10. Open items and owner decisions
 
@@ -1698,7 +1750,7 @@ These are options with a recommendation `[R]`; the owner decides, through the or
 | Operational complexity | Lower | Higher (global-table governance) |
 | Long-term | Hard to change to A2 later without merging identities | Can narrow to A1 only by splitting |
 
-Operator identities (A3): `PRQ-21` requires individual attribution of operator access. The recommendation is to add a minimal global operator table at step 6, when operator permissions are written; the tables above do not include it. Also unresolved: `awbms_owner` as a separate `NOLOGIN` owner role (an addition to the four roles of Blueprint §12; recommended, because `awbms_migrator` should not own data objects) and the identifier generation scheme (random or time-ordered uuid; recommended time-ordered for index locality, subject to `VG-09`).
+Operator identities (A3): `PRQ-21` requires individual attribution of operator access. Decided in [ADR-0015](../adr/0015-step-6-authorization-decisions.md) group B: no operator identity table, but one global grants table, `operator_access_grants` (`TBL-076`), naming an individual PostgreSQL login checked with `session_user`. Also unresolved: `awbms_owner` as a separate `NOLOGIN` owner role (an addition to the four roles of Blueprint §12; recommended, because `awbms_migrator` should not own data objects) and the identifier generation scheme (random or time-ordered uuid; recommended time-ordered for index locality, subject to `VG-09`).
 
 ### 10.2 Group B — retention mechanism and the audit store
 
@@ -1726,7 +1778,7 @@ Sub-decisions for the same group: (i) whether `audit_events` and `visit_events` 
 
 | Option | Description |
 |---|---|
-| **C1 (recommended)** | Host lookup by column-limited second `SELECT` policy on `tenant_domains`; worker claims per tenant; keep `recipient_send_guard` as the single global personal-data table |
+| **C1 (recommended)** | Host lookup by a second, permissive `SELECT` policy on `tenant_domains`, whose fence covers `INSERT`, `UPDATE`, `DELETE` only and whose non-lookup columns are in a fenced child table (the mechanism as corrected by ADR-0015; ADR-0014 had a column-limited second policy); worker claims per tenant; keep `recipient_send_guard` as the single global personal-data table |
 | C2 | Global projection tables: `domain_routes` (hostname to tenant) and a global work index, both written by the owning module |
 | C3 | Definer functions for host lookup and tenant discovery |
 
@@ -1741,6 +1793,8 @@ Sub-decisions for the same group: (i) whether `audit_events` and `visit_events` 
 | Compatibility | Fine | Fine | Fine |
 | Operational complexity | Lowest | Medium | Medium |
 | Long-term | Revisit if sharding or dedicated deployments become the norm (would reopen the answer recorded when `OD-05` was closed by ADR-0008) | Easier to shard around | Hardest to audit |
+
+v0.2.0: [ADR-0015](../adr/0015-step-6-authorization-decisions.md) supersedes **the mechanism** of the option the owner chose in ADR-0014 (C1) after the probe it records showed the second policy denies the lookup under a fence for all commands and leaks non-lookup columns; the direction (no definer functions, per-tenant worker claims, `recipient_send_guard` kept) is unchanged.
 
 Also in this group: whether `recipient_send_guard` (`PRQ-27`) stays in v1; the alternative is the per-tenant cooldown from `confirmation_sent_at` only, which leaves a victim address mail-bombable through many tenants (`THR-044`).
 
@@ -1769,3 +1823,39 @@ Questions for the owner or counsel that this group depends on, none answered her
 ### 10.5 What this draft does not change
 
 No PRD row, ADR, register, gate, threat-model or privacy-analysis entry is edited. Documents that will need an update **if** the owner approves this draft are listed to the orchestrator in the delivery report, not changed here.
+
+### 10.6 Questions carried to step 7 and deferred corrections
+
+Points of [matrix §12](../security/AWBMS-AUTHORIZATION-MATRIX.md#12-points-where-the-step-5-draft-needs-correction) that the owner did **not** approve for this revision (ADR-0015, "Step 5 draft"), and consequences that the corrections leave open. None is decided here `[O]`.
+
+| # | Open question | Source | To be settled at |
+|---|---|---|---|
+| 1 | A provider callback (`TBL-050`) carries no tenant context either, so a third read happens before the tenant is known. Candidates in the matrix: a per-tenant callback address with an opaque path segment bound to the tenant and verified with the signature, or a worker-side inbox | `F-13` | Step 7 (`#106`) |
+| 2 | The database role that imports AWCMS data (`REQ-078`) is neither one of the five roles nor an operator action class: an `OA-` class, a dedicated role, or the migrator | `F-14` | Step 7 or 8 |
+| 3 | A suspended or offboarding tenant is denied to `awbms_app`; the export window of `PPRQ-17` and the reactivation path need a named worker or operator reader | `F-16` | Step 7 (`#106`) |
+| 4 | Who is the author of a write by a machine credential (`author_principal_id`, `uploaded_by_principal_id` are `NOT NULL` references to principals)? Until a write-capable consumer is needed, `MC-W` is limited to scopes without ownership | `F-12` (approved; the correction is conditional) | When a write-capable consumer is first needed |
+| 5 | A hold placed by subject and not expanded to `(table_name, row_id)` does not block a delete in the database | `F-10` | Step 7 |
+| 6 | Retention of `operator_access_grants` rows (`TBL-076`, `RC-00` provisionally): the privacy schedule has no row for operator grants | `F-05` | Owner and counsel (privacy schedule) |
+| 7 | The spike fixture casts the tenant setting from text identifiers; revise it to `uuid` before the cast of [section 3.3](#33-tenant-fence) is relied on (`AZV-01`). This document does not edit the fixture | `F-15` | Before gate 9 work relies on it |
+| 8 | At most one `tenants` row with `kind = 'platform'`: a partial unique index, and who may create it | `F-05` | Step 7 |
+
+## 11. Changes in v0.2.0
+
+`[R]` The owner chose on 2026-12-08 to apply `F-01`…`F-12` and `F-15` of [matrix §12](../security/AWBMS-AUTHORIZATION-MATRIX.md#12-points-where-the-step-5-draft-needs-correction) (recorded in [ADR-0015](../adr/0015-step-6-authorization-decisions.md)). `F-13`, `F-14` and `F-16` are not applied ([section 10.6](#106-questions-carried-to-step-7-and-deferred-corrections)). No `TBL-` identifier was renumbered; `TBL-075` and `TBL-076` are new.
+
+| Point | What changed | Where |
+|---|---|---|
+| `F-01` | Fence and active-tenant test on `TBL-051` declared for `INSERT`, `UPDATE`, `DELETE` only; two permissive `SELECT` policies; the probe is cited | [3.3](#33-tenant-fence), [3.9](#39-two-cross-tenant-read-needs), `TBL-051`, [10.3](#103-group-c--the-two-cross-tenant-read-paths-and-global-tables) |
+| `F-02` | `verification_method`, `verification_challenge`, `last_checked_at`, `is_primary` moved to the new `TBL-075` `tenant_domain_details`; option C1 kept | [3.9](#39-two-cross-tenant-read-needs), [4.5](#45-content-domains-media-blog-seo-and-search), `TBL-051`, `TBL-075`, [6](#6-legacy-coverage), [7](#7-traceability) |
+| `F-03` | `awbms_operator` has narrow grants and grant-tested policies and **no functions**; "named functions only" removed | [3.2](#32-database-roles-and-grants), [3.8](#38-global-tables-and-the-allow-list), `TBL-001`, `TBL-037` |
+| `F-04` | `awbms_operator` added to the fence roles | [3.3](#33-tenant-fence) |
+| `F-05` | Allow-list is nine: new global `TBL-076` `operator_access_grants` (`OPT-01` in the matrix); `tenants.kind` (`customer`, `platform`) | [3.8](#38-global-tables-and-the-allow-list), [4.2](#42-kernel-access-modules-and-audit), `TBL-001`, `TBL-076`, [9](#9-assumptions) |
+| `F-06` | `permissions.high_impact boolean` | `TBL-018` |
+| `F-07` | The writer of `TBL-003` is `awbms_operator`, in the transaction of the status change; `awbms_app` has `SELECT` only | `TBL-003` |
+| `F-08` | Worker on credential tables: `DELETE` plus `SELECT` of `tenant_id`, `id`, `purge_after` only; no grant on an `S` column | [3.2](#32-database-roles-and-grants), [3.5](#35-credential-columns) |
+| `F-09` | `verified_by_principal_id` (`TBL-041`), `released_by_principal_id` (`TBL-042`), `sod_rules.is_system` (`TBL-025`), approval columns for a write-scope credential (`TBL-012`, for `SOD-02`) | `TBL-012`, `TBL-025`, `TBL-041`, `TBL-042` |
+| `F-10` | Visibility consequence of the hold lookup stated; hold by table and row, expanded from the subject; natural-key tables held through the parent; `TBL-042` readable by every actor of the tenant and its `CHECK` relaxed | [3.7](#37-retention-and-legal-hold), `TBL-042` |
+| `F-11` | `TBL-036` is not append-only: one `UPDATE` of `finished_at`, `outcome`, `error_code` | `TBL-036` |
+| `F-12` | The `NOT NULL` principal references are kept and the limit on `MC-W` is stated; the decision about machine authorship is deferred | `TBL-052`, `TBL-055`, `TBL-056`, [10.6](#106-questions-carried-to-step-7-and-deferred-corrections) |
+| `F-15` | The illustration of the fence states that the spike fixture does not exercise the `uuid` cast and must be revised before the cast is relied on | [3.3](#33-tenant-fence), [10.6](#106-questions-carried-to-step-7-and-deferred-corrections) |
+| (consequence) | Counts 74 to 76 tables, 66 to 67 tenant-scoped, 8 to 9 global; ADR-0015 group C mechanism recorded | Header, [1](#1-purpose-scope-and-limits), [3.8](#38-global-tables-and-the-allow-list), [10](#10-open-items-and-owner-decisions) |
