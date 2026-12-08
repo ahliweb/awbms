@@ -452,40 +452,40 @@ Required scenarios:
 
 ### Roles
 
-Minimum native roles:
+Native roles:
 
+- `awbms_owner` (`NOLOGIN`; owns every table, function and policy; [ADR-0014](../adr/0014-step-5-data-model-decisions.md) group A)
 - `awbms_migrator`
 - `awbms_app`
 - `awbms_worker`
 - `awbms_operator`
+- `awbms_importer` (`NOLOGIN` group role; one individual login per migration wave; `INSERT` only; [ADR-0016](../adr/0016-step-7-algorithm-decisions.md) group C-2)
 
-Application/worker roles SHALL be:
+Application, worker and importer roles SHALL be: non-superuser; `NOBYPASSRLS`; not schema/table owner; no ordinary DDL; minimum DML only (the importer: `INSERT` only, no read of any secret column).
 
-- non-superuser;
-- `NOBYPASSRLS`;
-- not schema/table owner;
-- no ordinary DDL;
-- minimum DML only.
+The list of six roles is revised by [ADR-0017](../adr/0017-revisions-after-steps-5-to-7.md).
 
 ### Tenant request flow
 
 ```text
-BEGIN
+identify (short transaction, tenant-bound, authenticating mode)
+  resolve tenant, authenticate the principal or credential
+  at most one throttled last_seen_at write
+COMMIT
   ↓
-set transaction-local tenant context
+post-authentication admission (limiter counters, outside any business transaction)
   ↓
-authenticate/resolve principal
-  ↓
-authorize
-  ↓
-execute owned-domain SQL with explicit tenant predicate
-  ↓
-write audit
-  ↓
-write outbox when applicable
-  ↓
+BEGIN   (business transaction)
+  set transaction-local tenant context
+  re-check the actor (session still unrevoked, credential still valid)
+  authorize
+  execute owned-domain SQL with explicit tenant predicate
+  write audit
+  write outbox when applicable
 COMMIT
 ```
+
+For an authenticated request the identify step is a separate short transaction; an anonymous request has no identify transaction. The business transaction is the single atomic unit for mutation, audit and outbox. (Revised by [ADR-0017](../adr/0017-revisions-after-steps-5-to-7.md).)
 
 Tenant repositories SHALL use a tenant-bound transaction abstraction rather than unrestricted pool access.
 
@@ -515,8 +515,10 @@ Default human session model:
 - purpose-specific;
 - revocable;
 - expiry bounded;
-- optional network restrictions for high-risk writes;
+- network restrictions required for the session-broker class and optional for high-risk writes;
 - raw secret shown once.
+
+A session-broker credential (class `MC-B`, the single scope `session.broker`) lets a consumer's server hold the end user's AWBMS session and assert the end user's address from inside its network range; AWBMS sets no browser cookie. (Revised by [ADR-0017](../adr/0017-revisions-after-steps-5-to-7.md).)
 
 ### Authorization chokepoint
 

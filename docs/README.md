@@ -9,9 +9,9 @@ trusted.
 
 | Document | Status | Purpose |
 |---|---|---|
-| [AWBMS Rust Architecture Validation](architecture/AWBMS-RUST-ARCHITECTURE-VALIDATION.md) | Approved 2026-11-23 | The binding architecture decisions and their registers. Start at §0. |
+| [AWBMS Rust Architecture Validation](architecture/AWBMS-RUST-ARCHITECTURE-VALIDATION.md) | Approved 2026-11-23; §11.3 and §15 revised by ADR-0017 | The binding architecture decisions and their registers. Start at §0. |
 | [Architecture index](architecture/README.md) | Current | Navigation and reading order for the above. |
-| [Master Blueprint](architecture/AWBMS-MASTER-BLUEPRINT.md) | Stage 1 signed off | Stage 1 formalisation of the validated architecture. |
+| [Master Blueprint](architecture/AWBMS-MASTER-BLUEPRINT.md) | Stage 1 signed off; §12 and §13 revised by ADR-0017 | Stage 1 formalisation of the validated architecture. |
 | [Stage 1 gate register](architecture/AWBMS-STAGE-1-GATES.md) | Authoritative status | Per-gate status, backed by [`gates.json`](architecture/gates.json). |
 | [Pre-production evidence specification](architecture/AWBMS-PRE-PRODUCTION-EVIDENCE.md) | Specification only | CI invariant gates and `VG-05`/`VG-09`/`VG-12` evidence shape. |
 
@@ -19,16 +19,16 @@ trusted.
 
 | Document | Status | Purpose |
 |---|---|---|
-| [AWBMS Stage 2 PRD](product/AWBMS-PRD.md) | Accepted 2026-11-23 (ADR-0009) | Capabilities, `REQ-` requirements with MoSCoW and acceptance scenarios, service tiers, SLO, RTO/RPO, capacity, migration success criteria |
+| [AWBMS Stage 2 PRD](product/AWBMS-PRD.md) | Accepted 2026-11-23 (ADR-0009); `REQ-014`, `REQ-020`, `REQ-022`, `REQ-036` revised and `REQ-086` added by ADR-0017 (86 requirements) | Capabilities, `REQ-` requirements with MoSCoW and acceptance scenarios, service tiers, SLO, RTO/RPO, capacity, migration success criteria |
 | [AWBMS user research](product/AWBMS-USER-RESEARCH.md) | Accepted input — desk research, no interviews | Personas `P-01`…`P-08`, jobs-to-be-done, usage evidence, untested assumptions `UA-` and validation plan |
 | [AWBMS step 4 consumer interface validation](product/AWBMS-STEP-4-CONSUMER-INTERFACE-VALIDATION.md) | DRAFT / PROPOSED · v0.1.2 · 2026-12-08 | `#101`: per-slice `PD-03` proposals (decided in ADR-0013) `[R]` for `CAP-01`…`CAP-16`, real consumers and interfaces `[C]`, privacy and security needs on the interface, validation protocol and owner decision groups; no consumer validation performed, nothing decided |
-| [AWBMS revision proposals 2026-12-08](product/AWBMS-REVISION-PROPOSALS-2026-12-08.md) | PROPOSED · v0.1.0 · 2026-12-08 — awaits an owner decision | `#106`: thirteen proposed revisions `RVP-01`…`RVP-13` of the PRD (`REQ-014`, `REQ-020`, `REQ-022`, `REQ-036`, a new `REQ-086` for `content_author`), the Master Blueprint §12 and §13, the architecture validation §11.3 and §15, and the threat model (`PRQ-09`, `PRQ-13`, `TB-03`), each with the current text, the proposed text, the reason and the impact; nothing is edited or decided |
+| [AWBMS revision proposals 2026-12-08](product/AWBMS-REVISION-PROPOSALS-2026-12-08.md) | `RVP-01`…`RVP-10` and `RVP-12` option 1 decided in ADR-0017 (applied except threat-model items); `RVP-11`…`RVP-13` deferred to the #63 review · v0.1.1 · 2026-12-08 | `#106`: thirteen proposed revisions `RVP-01`…`RVP-13` of the PRD (`REQ-014`, `REQ-020`, `REQ-022`, `REQ-036`, a new `REQ-086` for `content_author`), the Master Blueprint §12 and §13, the architecture validation §11.3 and §15, and the threat model (`PRQ-09`, `PRQ-13`, `TB-03`), each with the current text, the proposed text, the reason and the impact; the decisions are recorded in ADR-0017 |
 
 ### Data (Stage 2, step 5)
 
 | Document | Status | Purpose |
 |---|---|---|
-| [AWBMS ERD and data dictionary](data/AWBMS-ERD-DATA-DICTIONARY.md) | DRAFT / PROPOSED · v0.3.0 · 2026-12-08 (directions decided in ADR-0014; corrections `F-01`…`F-12`, `F-15` and the host-resolution mechanism per ADR-0015; step 7 findings `X-01`…`X-22` and the objects of ADR-0016 applied) | `#104`: 77 proposed tables (`TBL-001`…`TBL-077`, ten global) with Mermaid ERDs, composite tenant keys, column dictionary, data classification, retention classes, RLS shape, cross-table rules (ownership, append-only audit, credential isolation, idempotency, roles), traceability and four owner decision groups; decides nothing, no executable DDL |
+| [AWBMS ERD and data dictionary](data/AWBMS-ERD-DATA-DICTIONARY.md) | DRAFT / PROPOSED · v0.3.1 · 2026-12-08 (directions decided in ADR-0014; corrections `F-01`…`F-12`, `F-15` and the host-resolution mechanism per ADR-0015; step 7 findings `X-01`…`X-22` and the objects of ADR-0016 applied) | `#104`: 77 proposed tables (`TBL-001`…`TBL-077`, ten global) with Mermaid ERDs, composite tenant keys, column dictionary, data classification, retention classes, RLS shape, cross-table rules (ownership, append-only audit, credential isolation, idempotency, roles), traceability and four owner decision groups; decides nothing, no executable DDL |
 
 
 
@@ -36,7 +36,7 @@ trusted.
 
 | Document | Status | Purpose |
 |---|---|---|
-| [AWBMS domain and verification algorithm specification](specs/AWBMS-ALGORITHM-SPECIFICATION.md) | DRAFT / PROPOSED · v0.1.2 · 2026-12-08 (directions decided in ADR-0016; `X-01`…`X-22` applied to the ERD and the matrix) | `#106`: 22 testable algorithms `ALG-01`…`ALG-22` (request pipeline, admission control, tenant resolution, authorisation, audit and outbox, sign-in and sessions, machine credentials, role grants and separation of duties, operator and import grants, idempotency, outbox and jobs, retention and legal hold, restore gate, subject requests, newsletter, custom domains, provider callbacks, tenant lifecycle), parameters, proposed answers to `F-13`, `F-14` and `F-16`, four owner decision groups and findings on earlier drafts; decides nothing, no code |
+| [AWBMS domain and verification algorithm specification](specs/AWBMS-ALGORITHM-SPECIFICATION.md) | DRAFT / PROPOSED · v0.1.3 · 2026-12-08 (directions decided in ADR-0016; `X-01`…`X-22` applied to the ERD and the matrix) | `#106`: 22 testable algorithms `ALG-01`…`ALG-22` (request pipeline, admission control, tenant resolution, authorisation, audit and outbox, sign-in and sessions, machine credentials, role grants and separation of duties, operator and import grants, idempotency, outbox and jobs, retention and legal hold, restore gate, subject requests, newsletter, custom domains, provider callbacks, tenant lifecycle), parameters, proposed answers to `F-13`, `F-14` and `F-16`, four owner decision groups and findings on earlier drafts; decides nothing, no code |
 
 ### Research (non-binding)
 
@@ -78,6 +78,7 @@ trusted.
 | [ADR-0014 — Step 5 data model decisions](adr/0014-step-5-data-model-decisions.md) | Accepted; group C mechanism superseded by ADR-0015 |
 | [ADR-0015 — Step 6 authorization decisions](adr/0015-step-6-authorization-decisions.md) | Accepted |
 | [ADR-0016 — Step 7 algorithm decisions](adr/0016-step-7-algorithm-decisions.md) | Accepted |
+| [ADR-0017 — Revise the PRD, Master Blueprint and architecture validation after steps 5 to 7](adr/0017-revisions-after-steps-5-to-7.md) | Accepted |
 | [ADR template](adr/TEMPLATE.md) | — |
 
 ### Development references

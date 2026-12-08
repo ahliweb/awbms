@@ -59,6 +59,7 @@ project's own argument against maintaining the same statement in two places.
 | [0014](0014-step-5-data-model-decisions.md) | Step 5 data model: tenant-scoped principals, hybrid retention, fenced cross-tenant reads, minimal personal data | Accepted; group C mechanism superseded by 0015 |
 | [0015](0015-step-6-authorization-decisions.md) | Step 6 authorization: tiered database enforcement, attributable operators, core SoD catalogue, templates plus custom roles | Accepted |
 | [0016](0016-step-7-algorithm-decisions.md) | Step 7 algorithms: session broker, PostgreSQL abuse counters, three out-of-band paths, layered subject holds | Accepted |
+| [0017](0017-revisions-after-steps-5-to-7.md) | Revisions after steps 5 to 7: PRD `REQ-014`, `REQ-020`, `REQ-022`, `REQ-036` and new `REQ-086`; Blueprint and validation aligned; threat model deferred to #63 | Accepted |
 
 ## Writing one
 
