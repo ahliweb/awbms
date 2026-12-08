@@ -7,6 +7,7 @@
 | Lifecycle stage | Stage 2 — User Research + PRD (lifecycle v2, step 2; [ADR-0004](../adr/0004-adopt-product-development-flow-v2.md)) |
 | Master Blueprint | [AWBMS Master Blueprint](../architecture/AWBMS-MASTER-BLUEPRINT.md) (Stage 1, signed off) |
 | Architecture validation | [AWBMS Rust Architecture Validation](../architecture/AWBMS-RUST-ARCHITECTURE-VALIDATION.md) (registers in Appendices A–E) |
+| Revisions after acceptance | [ADR-0017](../adr/0017-revisions-after-steps-5-to-7.md) revises `REQ-014`, `REQ-020`, `REQ-022` and `REQ-036` in place and adds `REQ-086` (86 requirements, `REQ-001` to `REQ-086`); each revised row cites it |
 | Stage 1 sign-off | [ADR-0008](../adr/0008-close-od-03-05-06-resolve-assumptions-sign-off-stage-1.md) |
 | User research | [AWBMS User Research](AWBMS-USER-RESEARCH.md) (personas, usage context, jobs-to-be-done) |
 | Implementation | **Blocked until gate 9.** This document specifies; it authorises no code |
@@ -151,7 +152,7 @@ Each group has a requirements table and an acceptance table. Columns: **P** pers
 | `REQ-011` | **Given** an AWCMS session token captured before the identity cutover, **when** presented to AWBMS afterwards, **then** 401 and the user is prompted to sign in again. |
 | `REQ-012` | **Given** a credential issued for tenant `acme` with scope `blog:read` and expiry 90 days, **when** it is used on day 91, **then** it is denied; **when** revoked on day 10, **then** denied within 5 s; the secret is not retrievable after issuance. |
 | `REQ-013` | **Given** an `awcmsm_` credential and the build-time read path, **when** used before the sunset date, **then** accepted; **after** the sunset date, **then** rejected; **negative:** used on an anonymous browser path or on a write path, **then** rejected at any date. |
-| `REQ-014` | **Given** a credential bound to `acme`, **when** a request asserts tenant `beta`, **then** a denial with no content is returned and the mismatch is audited; **when** it asserts `acme`, **then** it proceeds. |
+| `REQ-014` | **Given** a credential bound to `acme`, **when** a request asserts tenant `beta`, **then** a denial with no content is returned and one denial is audited under the asserted tenant `beta`, without naming the credential's own tenant; **when** it asserts `acme`, **then** it proceeds. (Scenario revised by [ADR-0017](../adr/0017-revisions-after-steps-5-to-7.md).) |
 | `REQ-015` | **Given** user `ani` without `profile:read-others`, **when** she requests `budi`'s profile, **then** denied; her own profile update with a 120-character display name succeeds. |
 
 ### 5.3 Authorisation and audit
@@ -162,9 +163,9 @@ Each group has a requirements table and an acceptance table. Columns: **P** pers
 | `REQ-017` | The system SHALL let a tenant administrator grant and revoke roles and business-scope assignments within their own tenant and SHALL NOT provide an unconditional administrator bypass. | P-04 | CAP-03 | Must | MET-05 | `AD-10`, `VG-07` |
 | `REQ-018` | The system SHALL refuse a single principal performing two actions that the separation-of-duties catalogue declares conflicting, such as approving their own privilege grant. | P-04, P-07 | CAP-03 | Must | MET-05 | `AD-10`, `VG-07` |
 | `REQ-019` | The system SHALL deny every operation of a module that is not enabled for the requesting tenant. | P-04 | CAP-04 | Must | MET-05 | `AD-08`, `AD-10` |
-| `REQ-020` | The system SHALL record, in the same atomic outcome as the change, an audit record naming actor, tenant, operation, target, outcome and correlation identifier for every security-relevant or privileged operation. | P-07, P-05 | CAP-05 | Must | MET-06 | `AD-10`, `AD-20` |
+| `REQ-020` | The system SHALL record, in the same atomic outcome as the change, an audit record naming actor, tenant, operation, target, outcome and correlation identifier for every security-relevant or privileged operation that changes state or identifies an actor. Authentication failures that identify no actor are counted under `REQ-022` and are not recorded one by one. | P-07, P-05 | CAP-05 | Must | MET-06 | `AD-10`, `AD-20`; revised by [ADR-0017](../adr/0017-revisions-after-steps-5-to-7.md) |
 | `REQ-021` | The system SHALL prevent any principal, including a tenant administrator, from altering or deleting an audit record within its retention period. | P-07 | CAP-05 | Must | MET-06 | `AD-10` |
-| `REQ-022` | The system SHALL audit every authorisation denial, including attempted cross-tenant access, without recording secrets. | P-07, P-05 | CAP-05 | Must | MET-01, MET-05 | `AD-10`, `AD-20` |
+| `REQ-022` | The system SHALL audit every authorisation denial of an identified actor or of a tenant-bound credential, including attempted cross-tenant access, without recording secrets. A failed sign-in and a request that presents an unknown or malformed token SHALL be counted and alerted; the system SHALL write an audit record for an account lock and unlock, a successful sign-in, a sign-out, the result of a step-up, and every credential and role change. | P-07, P-05 | CAP-05 | Must | MET-01, MET-05 | `AD-10`, `AD-20`; revised by [ADR-0017](../adr/0017-revisions-after-steps-5-to-7.md) |
 | `REQ-023` | The system SHALL keep audit records and operational logs in separate stores with separate access and retention. | P-07 | CAP-05 | Must | MET-06 | `AD-20` |
 | `REQ-024` | The system SHALL let a tenant administrator and the privacy officer search the audit records of their own tenant by actor, time range and operation, with p95 latency of at most 500 ms. | P-04, P-07 | CAP-05 | Should | MET-03 | `OD-06`, `AD-10` |
 | `REQ-025` | The system SHALL admit a module only when it declares owner, dependencies, permissions, routes, owned tables, events, jobs and data categories, and SHALL reject cyclic dependencies and route collisions. | P-05 | CAP-04 | Must | MET-28 | `AD-07`, `AD-08`, `AD-09`, `VG-02` |
@@ -178,7 +179,7 @@ Each group has a requirements table and an acceptance table. Columns: **P** pers
 | `REQ-019` | **Given** module `newsletter` disabled for `acme`, **when** its subscribe route is called with `acme`'s origin, **then** denied; enabling it makes the same call succeed. |
 | `REQ-020` | **Given** a role grant, **when** the transaction is forced to fail after the audit write, **then** neither the grant nor the audit record exists; on success both exist with the same correlation identifier. |
 | `REQ-021` | **Given** audit record `A1` of tenant `acme`, **when** the tenant administrator or the application role attempts to update or delete it, **then** the attempt fails and is itself audited. |
-| `REQ-022` | **Given** `ani` of `acme` requests a `beta` resource, **when** denied, **then** one denial record exists with actor, target tenant and no token. |
+| `REQ-022` | **Given** `ani` of `acme` requests a `beta` resource, **when** denied, **then** one denial record exists with actor, target tenant and no token. **Given** 10,000 failed sign-ins with unknown tokens in one minute, **then** the failure counter and the limiter metrics reflect them and the audit store grows only by the account locks that result. (Scenario added by [ADR-0017](../adr/0017-revisions-after-steps-5-to-7.md).) |
 | `REQ-023` | **Given** a retention change to operational logs, **then** audit retention is unchanged; an operational-log reader role cannot read audit records. |
 | `REQ-024` | **Given** 1,000,000 audit rows in `acme` (assumption), **when** the officer searches actor `ani` over 7 days, **then** results return at p95 ≤ 500 ms and contain no row of `beta`. |
 | `REQ-025` | **Given** a candidate module that depends on itself through two others, **when** admission runs, **then** it is rejected with the cycle named; a duplicate route `GET /api/v1/blog/posts` is rejected. |
@@ -211,7 +212,7 @@ Each group has a requirements table and an acceptance table. Columns: **P** pers
 | `REQ-033` | The system SHALL commit a domain event if and only if the business change it describes commits. | P-05 | CAP-06 | Must | MET-10, MET-09 | `AD-13`, `VG-11` |
 | `REQ-034` | The system SHALL deliver each committed event at least once, deduplicable by a stable identifier, with p95 dispatch lag of at most 30 seconds (owner). | P-05 | CAP-06 | Must | MET-10 | `AD-13`, `VG-11` |
 | `REQ-035` | The system SHALL move an event or job that fails after 8 attempts (owner) to a dead-letter state visible to operators and SHALL allow an audited replay. | P-05 | CAP-06 | Must | MET-11 | `AD-13`, `AD-14` |
-| `REQ-036` | The system SHALL ensure that each job is processed by exactly one worker at a time and is not processed twice after a worker failure. | P-05 | CAP-06 | Must | MET-11 | `AD-14`, `VG-11` |
+| `REQ-036` | The system SHALL ensure that each job is processed by exactly one worker at a time and takes effect once: a job interrupted by a worker failure is retried, its database effects are applied once, and an effect on an external system carries the job identifier as a provider-side idempotency token. | P-05 | CAP-06 | Must | MET-11 | `AD-14`, `VG-11`; revised by [ADR-0017](../adr/0017-revisions-after-steps-5-to-7.md) |
 | `REQ-037` | The system SHALL NOT perform an external provider call while a business transaction is open. | P-05 | CAP-06 | Must | MET-13 | `AD-15`, `VG-05` |
 | `REQ-038` | The system SHALL turn a retried high-risk mutation with the same tenant, principal, key and request content into exactly one committed effect and an identical response. | P-06, P-05 | CAP-06 | Must | MET-09 | `AD-23`, `VG-11` |
 | `REQ-039` | The system SHALL refuse reuse of an idempotency key with different request content and SHALL expire stored keys after 24 hours (owner). | P-06 | CAP-06 | Must | MET-09 | `AD-23`, `VG-11` |
@@ -278,6 +279,7 @@ Each group has a requirements table and an acceptance table. Columns: **P** pers
 | `REQ-055` | The system SHALL let an editor create, edit, publish and unpublish blog posts of their own tenant, and SHALL record each change in the audit log. | P-03 | CAP-11 | Must | MET-27, MET-06 | `AD-10` |
 | `REQ-056` | The system SHALL return only published posts, terms, menus and widgets of the credential-bound tenant to a consumer read, in the shape of the frozen fixture. | P-06, P-01 | CAP-11 | Must | MET-14, MET-26 | `AD-10`, `VG-05` |
 | `REQ-057` | The system SHALL make an unpublished post unavailable to every consumer read within 60 seconds (owner) of unpublishing. | P-03, P-06 | CAP-11 | Must | MET-24 (freshness), MET-14 | `AD-18`, `VG-05` |
+| `REQ-086` | The system SHALL provide a content-author role that lets a principal create and edit their own draft posts and register and edit their own media in their own tenant, and SHALL NOT let that role publish, unpublish, delete or change content that another principal created. | P-03 | CAP-11 | Should | MET-27, MET-06 | `AD-10`, `REQ-055`; added by [ADR-0017](../adr/0017-revisions-after-steps-5-to-7.md) |
 
 | ID | Acceptance scenario |
 |---|---|
@@ -287,6 +289,7 @@ Each group has a requirements table and an acceptance table. Columns: **P** pers
 | `REQ-055` | **Given** editor `ani`, **when** she publishes post `p1`, **then** it becomes readable to consumers and one audit record exists; an editor without `blog:publish` is denied. |
 | `REQ-056` | **Given** 10 published and 3 draft posts in `acme`, **when** a consumer lists posts, **then** exactly 10 are returned; **negative:** a credential of `beta` receives 0 `acme` posts. |
 | `REQ-057` | **Given** `p1` unpublished at T0, **then** at T0+60 s consumer reads and search exclude it. |
+| `REQ-086` | **Given** author `bo` with the content-author role, **when** `bo` creates draft `p2` and edits it, **then** both succeed and are audited; **when** `bo` publishes `p2` or edits `p1` created by `ani`, **then** each is denied and audited; the authorization matrix shows the author's reads limited to own rows. (Added by [ADR-0017](../adr/0017-revisions-after-steps-5-to-7.md).) |
 
 ### 5.9 Search, SEO and site profile
 

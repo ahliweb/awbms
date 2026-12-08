@@ -2,12 +2,12 @@
 
 | Field | Value |
 |---|---|
-| Document version | v0.1.0 |
+| Document version | v0.1.1 |
 | Date | 2026-12-08 |
-| Status | **PROPOSED — awaits an owner decision.** Nothing in this document is accepted, and no document it names has been edited. Each proposal below becomes effective only when the owner decides it through the orchestrator's standard decision dialog (AGENTS.md, item 15) and the target document is revised with its own version and changeset |
+| Status | **RVP-01…10 and RVP-12 option 1 decided in ADR-0017 (applied except threat-model items); RVP-11…13 deferred to #63 review.** Decided by the owner on 2026-12-08 and recorded in [ADR-0017](../adr/0017-revisions-after-steps-5-to-7.md); the proposal text below is the unchanged record of what was proposed |
 | Tracker | [#106](https://github.com/ahliweb/awbms/issues/106) |
 | Origin | The alignment change that applied the findings `X-01`…`X-22` of [§10 of the step 7 algorithm specification](../specs/AWBMS-ALGORITHM-SPECIFICATION.md#10-findings-on-other-documents) to the ERD ([v0.3.0](../data/AWBMS-ERD-DATA-DICTIONARY.md)) and the authorization matrix ([v0.2.0](../security/AWBMS-AUTHORIZATION-MATRIX.md)). [ADR-0016](../adr/0016-step-7-algorithm-decisions.md) records that changes to the PRD and the Master Blueprint are "collected as revision proposals awaiting a separate owner decision"; the proposals for the validation document and the threat model are collected here for the same reason |
-| Decides | **Nothing.** The PRD ([accepted by ADR-0009](../adr/0009-accept-stage-2-prd-owner-decisions-pd-01-22.md)), the [Master Blueprint](../architecture/AWBMS-MASTER-BLUEPRINT.md), the [architecture validation](../architecture/AWBMS-RUST-ARCHITECTURE-VALIDATION.md) and the [threat model](../security/AWBMS-THREAT-MODEL.md) are unchanged |
+| Decides | **Nothing itself.** The decisions are recorded in [ADR-0017](../adr/0017-revisions-after-steps-5-to-7.md); the text below is not edited and still shows the documents as they stood at `main` `05f087b` |
 
 ## Contents
 

@@ -754,21 +754,23 @@ TenantTransaction
 
 Tenant-scoped module repositories should receive the `TenantTransaction` abstraction instead of unrestricted direct database access.
 
-The expected transactional order is:
+For an authenticated request, identification is a separate short transaction before this one; the order below is the business transaction (revised by [ADR-0017](../adr/0017-revisions-after-steps-5-to-7.md)). Within it the order is: set tenant context, re-check the actor, authorise, mutate, audit, outbox, commit.
 
 ```text
-BEGIN
+identify (short transaction, tenant-bound, authenticating mode)
+  resolve tenant, authenticate the principal or credential
+  at most one throttled last_seen_at write
+COMMIT
   ↓
-set tenant context
+post-authentication admission (limiter counters, outside any business transaction)
   ↓
-authorization
-  ↓
-domain mutation/query
-  ↓
-audit
-  ↓
-outbox
-  ↓
+BEGIN   (business transaction)
+  set transaction-local tenant context
+  re-check the actor (session still unrevoked, credential still valid)
+  authorize
+  execute owned-domain SQL with explicit tenant predicate
+  write audit
+  write outbox when applicable
 COMMIT
 ```
 
@@ -919,7 +921,7 @@ This provides atomicity between business state and event publication without int
 Required properties:
 
 - explicit event names and versions;
-- deterministic ordering key where ordering matters;
+- an aggregate key on each event, so that order **within an aggregate** is the insertion order under the aggregate's row lock; job **execution** is unordered, and a consumer that needs order compares the aggregate version carried in the payload and ignores a stale event (revised by [ADR-0017](../adr/0017-revisions-after-steps-5-to-7.md));
 - bounded retry with backoff;
 - dead-letter state;
 - audited replay;
