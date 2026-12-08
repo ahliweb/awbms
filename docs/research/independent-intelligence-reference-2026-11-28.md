@@ -2,10 +2,10 @@
 
 ## Document control
 
-- **Version:** v1.4.0
-- **Updated:** 2026-11-29
+- **Version:** v1.4.1
+- **Updated:** 2026-12-08
 - **Status:** RESEARCH / PROPOSED. Not an ADR, verification gate or requirement. No product code, no approved dependency, no Gate 9 or Gate 15 decision. No claim of production readiness.
-- **Tracker:** [#70](https://github.com/ahliweb/awbms/issues/70) (stays open; see [§17](#17-acceptance-criteria-status) for what still blocks closing it).
+- **Tracker:** [#70](https://github.com/ahliweb/awbms/issues/70) (closed 2026-12-08 by owner decision; see [§17](#17-acceptance-criteria-status)).
 - **Evidence snapshot (pinned):** AWBMS `main` commit `6c373e577542e5c4272c338da11cc78fda3ce3a3` (2026-11-29; `VERSION` 0.4.0). The repository audit of [§9](#9-repository-audit-at-the-pinned-commit) was done against this commit, read-only. The earlier snapshot of v1.3.0 was `264ba70dd57e5318ce0bfac5836edadc930a3177`.
 - **Scope:** documentation only. No dependency, CI, contract or gate change. No benchmark, load test or product test was run for this document; the only check run is the repository documentation gate.
 
@@ -300,9 +300,15 @@ Status of the acceptance criteria of issue #70 against this version. "Met as a d
 | Addendum: review of PR #71, reference validation per version and ownership, docs checks, index, changeset, milestone and Projects coordination | Partly met | PR #71 is merged; licence references re-checked per tag; docs gate, index and changeset done; no issue carries a milestone, and board placement beyond issue #70 appearing in project "AhliWeb Engineering" was not verified; most standards references were not re-verified |
 | Addendum (v1.2.0): reconcile CAP/REQ and ADR, provenance, validated contracts, threat and privacy analysis, tests; Gate 9 before implementation, Gate 15 before release | Reconciliation met; the rest cannot yet be | [§16](#16-traceability-and-backlog-synchronisation); contracts, tests and contributor provenance do not exist and are human or later-lifecycle work |
 
-The issue therefore stays open. Remaining items need owner decisions (adding any capability, retention, targets, counsel review), human work (provenance attestation, security and privacy review) or an AWBMS runtime that does not exist. The pull request for this version refers to the issue and does not close it.
+Remaining items need owner decisions (adding any capability, retention, targets, counsel review), human work (provenance attestation, security and privacy review) or an AWBMS runtime that does not exist.
+
+**Owner decision, 2026-12-08** (standard decision dialog): *"Tunda, tutup #70 (Disarankan)"*. The intelligence capability stays outside the v1 PRD, and issue #70 is closed. Retention (`R-07`), row size and the other deferred items are reconsidered only if a PRD revision admits the capability under a new tracker. The unmet rows above are no longer tracked in #70. This decision does not record any human review of this note.
 
 ## Changelog
+
+### 2026-12-08 - v1.4.1
+
+- Record the owner decision to keep the capability deferred and close #70. Tracker line and §17 closing paragraph updated; no other content change.
 
 ### 2026-11-29 - v1.4.0
 
