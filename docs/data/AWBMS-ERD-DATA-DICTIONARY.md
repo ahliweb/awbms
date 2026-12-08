@@ -2,12 +2,12 @@
 
 | Field | Value |
 |---|---|
-| Document version | v0.3.1 |
+| Document version | v0.4.0 |
 | Date | 2026-12-08 |
-| Status | **DRAFT / PROPOSED — step 5; subject to revision after #63 review.** v0.1.1: the owner chose A1, B1, C1 and D1 of §10 on 2026-12-08, recorded in [ADR-0014](../adr/0014-step-5-data-model-decisions.md); this document itself still decides nothing and individual tables are not approved by being listed. Two §10 references are corrected (`OD-05` is closed; `OQP-13` concerns limiter counters, not group D). v0.2.0: applies corrections `F-01`…`F-12` and `F-15` of [§12 of the step 6 authorization matrix](../security/AWBMS-AUTHORIZATION-MATRIX.md#12-points-where-the-step-5-draft-needs-correction), which the owner chose on 2026-12-08 and [ADR-0015](../adr/0015-step-6-authorization-decisions.md) records; ADR-0015 supersedes the mechanism of ADR-0014 group C (host resolution), so §3.9 and §10.3 change; adds `TBL-075` and `TBL-076` (76 tables); `F-13`, `F-14` and `F-16` stay open for step 7 (§10.6). The change map is in [§11](#11-changes-in-v020). v0.3.0: applies the findings `X-01`…`X-22` of [§10 of the step 7 algorithm specification](../specs/AWBMS-ALGORITHM-SPECIFICATION.md#10-findings-on-other-documents) and the new objects of [ADR-0016](../adr/0016-step-7-algorithm-decisions.md) (the global table `TBL-077` `rate_counters`, the sixth database role `awbms_importer`, the broker credential class `MC-B` and the layered subject hold), which the owner chose to apply in one alignment change on 2026-12-08; adds `TBL-077` (77 tables); `F-13`, `F-14`, `F-16` and item 5 of §10.6 are answered by ADR-0016; this document itself still decides nothing. The change map is in [§12](#12-changes-in-v030). v0.3.1: the open item `X-10` / `SO-12` at `TBL-012` is answered (decided: option 1, [ADR-0017](../adr/0017-revisions-after-steps-5-to-7.md); no networks stored); no table or column changes |
+| Status | **DRAFT / PROPOSED — step 5; subject to revision after #63 review.** v0.1.1: the owner chose A1, B1, C1 and D1 of §10 on 2026-12-08, recorded in [ADR-0014](../adr/0014-step-5-data-model-decisions.md); this document itself still decides nothing and individual tables are not approved by being listed. Two §10 references are corrected (`OD-05` is closed; `OQP-13` concerns limiter counters, not group D). v0.2.0: applies corrections `F-01`…`F-12` and `F-15` of [§12 of the step 6 authorization matrix](../security/AWBMS-AUTHORIZATION-MATRIX.md#12-points-where-the-step-5-draft-needs-correction), which the owner chose on 2026-12-08 and [ADR-0015](../adr/0015-step-6-authorization-decisions.md) records; ADR-0015 supersedes the mechanism of ADR-0014 group C (host resolution), so §3.9 and §10.3 change; adds `TBL-075` and `TBL-076` (76 tables); `F-13`, `F-14` and `F-16` stay open for step 7 (§10.6). The change map is in [§11](#11-changes-in-v020). v0.3.0: applies the findings `X-01`…`X-22` of [§10 of the step 7 algorithm specification](../specs/AWBMS-ALGORITHM-SPECIFICATION.md#10-findings-on-other-documents) and the new objects of [ADR-0016](../adr/0016-step-7-algorithm-decisions.md) (the global table `TBL-077` `rate_counters`, the sixth database role `awbms_importer`, the broker credential class `MC-B` and the layered subject hold), which the owner chose to apply in one alignment change on 2026-12-08; adds `TBL-077` (77 tables); `F-13`, `F-14`, `F-16` and item 5 of §10.6 are answered by ADR-0016; this document itself still decides nothing. The change map is in [§12](#12-changes-in-v030). v0.3.1: the open item `X-10` / `SO-12` at `TBL-012` is answered (decided: option 1, [ADR-0017](../adr/0017-revisions-after-steps-5-to-7.md); no networks stored); no table or column changes. v0.4.0: applies the findings `F8-02`, `F8-03`, `F8-04`, `F8-05` and `F8-08` of [§13 of the step 8 contracts document](../specs/AWBMS-CONTRACTS-STEP-8.md#13-findings-on-other-documents), which the owner chose to apply in one alignment change on 2026-12-08 ([ADR-0018](../adr/0018-step-8-contract-decisions.md)): the stored model now holds every field of the consumed shapes of the 15 consumer paths (columns added to `TBL-012`, `TBL-052`, `TBL-054`, `TBL-055`, `TBL-057`, `TBL-060`, `TBL-061`, `TBL-062`, `TBL-065` and `TBL-072`; value sets widened on `TBL-055`, `TBL-057` and `TBL-065`; `TBL-011` documents the assurance values); no table is added (77 tables); this document still decides nothing. The change map and the trace of each new column to a contract schema property are in [§13](#13-changes-in-v040) |
 | Tracker | [#104](https://github.com/ahliweb/awbms/issues/104) |
 | Lifecycle stage | Step 5 — ERD + Data Dictionary ([ADR-0004](../adr/0004-adopt-product-development-flow-v2.md), [validation §50](../architecture/AWBMS-RUST-ARCHITECTURE-VALIDATION.md#50-mandatory-engineering-lifecycle)) |
-| Inputs | [AWBMS PRD](../product/AWBMS-PRD.md) (`CAP-`, `REQ-`, `PD-`); [Master Blueprint](../architecture/AWBMS-MASTER-BLUEPRINT.md) §8, §12–§15, §19; [Privacy analysis](../security/AWBMS-PRIVACY-ANALYSIS.md) (`PDI-`, §5 classification, §6 retention); [Threat model](../security/AWBMS-THREAT-MODEL.md) (`THR-`, `PRQ-`); [RLS spike](../security/authorization-rls-spike-2026-12-08.md) and `tests/fixtures/vg04_rls.sql`; [step 4 draft](../product/AWBMS-STEP-4-CONSUMER-INTERFACE-VALIDATION.md); ADR-0010 to ADR-0013; [ADR-0014](../adr/0014-step-5-data-model-decisions.md); [ADR-0015](../adr/0015-step-6-authorization-decisions.md); [ADR-0016](../adr/0016-step-7-algorithm-decisions.md); [step 7 algorithm specification](../specs/AWBMS-ALGORITHM-SPECIFICATION.md) §5, §9, §10; [step 6 authorization matrix](../security/AWBMS-AUTHORIZATION-MATRIX.md) §3.5, §8, §9, §12; frozen AWCMS corpus under `contracts/legacy/awcms/frozen/` (`[C]`, pinned at `v10.1.0`, [ADR-0012](../adr/0012-keep-vg-01-pin-and-refresh-to-release-tag-before-vg-05.md)); [delta research](../research/awcms-rust-backend-delta-2026-12-08.md) §9 (`[C]`, `v10.12.0`) |
+| Inputs | [AWBMS PRD](../product/AWBMS-PRD.md) (`CAP-`, `REQ-`, `PD-`); [Master Blueprint](../architecture/AWBMS-MASTER-BLUEPRINT.md) §8, §12–§15, §19; [Privacy analysis](../security/AWBMS-PRIVACY-ANALYSIS.md) (`PDI-`, §5 classification, §6 retention); [Threat model](../security/AWBMS-THREAT-MODEL.md) (`THR-`, `PRQ-`); [RLS spike](../security/authorization-rls-spike-2026-12-08.md) and `tests/fixtures/vg04_rls.sql`; [step 4 draft](../product/AWBMS-STEP-4-CONSUMER-INTERFACE-VALIDATION.md); ADR-0010 to ADR-0013; [ADR-0014](../adr/0014-step-5-data-model-decisions.md); [ADR-0015](../adr/0015-step-6-authorization-decisions.md); [ADR-0016](../adr/0016-step-7-algorithm-decisions.md); [step 7 algorithm specification](../specs/AWBMS-ALGORITHM-SPECIFICATION.md) §5, §9, §10; [step 6 authorization matrix](../security/AWBMS-AUTHORIZATION-MATRIX.md) §3.5, §8, §9, §12; frozen AWCMS corpus under `contracts/legacy/awcms/frozen/` (`[C]`, pinned at `v10.1.0`, [ADR-0012](../adr/0012-keep-vg-01-pin-and-refresh-to-release-tag-before-vg-05.md)); [delta research](../research/awcms-rust-backend-delta-2026-12-08.md) §9 (`[C]`, `v10.12.0`); [step 8 contracts document](../specs/AWBMS-CONTRACTS-STEP-8.md) §13 and the contract file `contracts/awbms/openapi/awbms-api.openapi.yaml` (the source of truth for the consumed shapes, `AD-19`); [ADR-0018](../adr/0018-step-8-contract-decisions.md) |
 | Decides | **Nothing.** Every table, column, key and policy below is a proposal `[R]`. No ADR, gate, register or requirement is changed |
 | Implementation | **Blocked until gate 9.** This document contains no executable migration and authorises no code |
 
@@ -25,6 +25,7 @@
 10. [Open items and owner decisions](#10-open-items-and-owner-decisions)
 11. [Changes in v0.2.0](#11-changes-in-v020)
 12. [Changes in v0.3.0](#12-changes-in-v030)
+13. [Changes in v0.4.0](#13-changes-in-v040)
 
 ## 1. Purpose, scope and limits
 
@@ -47,7 +48,7 @@
 - The eight capabilities that remain in AWCMS and the 16 AWCMS descriptors added after the pin ([Blueprint §8.3](../architecture/AWBMS-MASTER-BLUEPRINT.md#83-temporarily-remain-in-awcms); [delta §9.5](../research/awcms-rust-backend-delta-2026-12-08.md#95-review-of-each-delta-class-against-approved-v1-scope)). Their tables are not modelled.
 - Anything about the consumers' screens: `PD-03` is decided in [ADR-0013](../adr/0013-pd-03-v1-slices-are-contract-only.md), so no table exists to serve an AWBMS-owned screen.
 
-**Counts.** 77 tables (`TBL-001` to `TBL-077`): 32 kernel, 20 runtime, 25 content. Of them, 67 are tenant-scoped (`TBL-051` has the host-lookup exception of [section 3.9](#39-two-cross-tenant-read-needs)) and 10 are global (allow-listed, [section 3.8](#38-global-tables-and-the-allow-list)). `TBL-075` and `TBL-076` were added in v0.2.0 and `TBL-077` in v0.3.0, each at the end of the numbering; no identifier was renumbered. Six database roles ([section 3.2](#32-database-roles-and-grants)).
+**Counts.** 77 tables (`TBL-001` to `TBL-077`): 32 kernel, 20 runtime, 25 content. Of them, 67 are tenant-scoped (`TBL-051` has the host-lookup exception of [section 3.9](#39-two-cross-tenant-read-needs)) and 10 are global (allow-listed, [section 3.8](#38-global-tables-and-the-allow-list)). `TBL-075` and `TBL-076` were added in v0.2.0 and `TBL-077` in v0.3.0, each at the end of the numbering; v0.4.0 adds no table; no identifier was renumbered. Six database roles ([section 3.2](#32-database-roles-and-grants)).
 
 ## 2. Conventions
 
@@ -585,7 +586,7 @@ Std (S0). Credential table. Lookup is always by `(tenant_id, token_hash)` under 
 | `last_seen_at` | `timestamptz` | `NOT NULL` | | R |
 | `idle_expires_at` | `timestamptz` | `NOT NULL` | | I |
 | `absolute_expires_at` | `timestamptz` | `NOT NULL`, `CHECK (absolute_expires_at > issued_at)` | | I |
-| `assurance_level` | `smallint` | `NOT NULL DEFAULT 0`, `CHECK (0..2)` | | I |
+| `assurance_level` | `smallint` | `NOT NULL DEFAULT 0`, `CHECK (0..2)`: `0` restricted (a forced password change only), `1` password, `2` password and a second factor (`ALG-07`); the contract value `SessionIntrospection.assuranceLevel` is `aal0`, `aal1`, `aal2` for 0, 1, 2 (`F8-08`) | | I |
 | `authenticated_at` | `timestamptz` | `NOT NULL` | | I |
 | `step_up_at` | `timestamptz` | `NULL`; the last step-up, read for privileged operations (`REQ-008`) | | I |
 | `revoked_at` | `timestamptz` | `NULL` | | I |
@@ -597,6 +598,8 @@ The numeric lifetimes (idle, absolute, step-up window) are owner decisions `PD-0
 **Column-level `UPDATE` grants of `awbms_app` on this table** (`X-07`, `ALG-07`): `last_seen_at` and `idle_expires_at` (the throttled touch); `token_hash`, `hash_alg`, `assurance_level` and `step_up_at` (in-place rotation at step-up and at every privilege change: the old token dies in the same compare-and-swap statement, the session identifier in audit stays stable and no new `revoke_reason_code` value is needed); `revoked_at` and `revoke_reason_code` (revocation). No other column is updatable.
 
 **Credential epoch** (`X-06`, `ALG-07`): a session is valid only if `authenticated_at` is not earlier than the principal's `password_credentials.password_changed_at`, as defence in depth behind explicit revocation; this uses existing columns and adds none. If the join on the hot path misses `VG-09`, an explicit epoch counter on `principals` and `sessions` is the fallback `[O]`.
+
+**Assurance level and the contract (`F8-08`).** The legacy introspection knows only `aal1` and `aal2`; the contract adds `aal0` as an additive enum value (`SessionIntrospection.assuranceLevel`, assumption `A8-09`). Level `0` is observable: `ALG-06` creates the session of a principal that must change its password at level 0, and the column already allows it, so no column or `CHECK` changes. Whether a level-0 session may call the introspection route is a contract matter (`introspectAuthSession` is the own-resource rule `self`).
 
 #### `TBL-012` machine_credentials
 
@@ -611,6 +614,7 @@ Std (S0). Credential table.
 | `secret_hash` | `bytea` | `NOT NULL` | `UNIQUE (tenant_id, secret_hash)` | S |
 | `hash_format` | `text` | `NOT NULL`, `CHECK` in (`awbms-v1`, `awcms-legacy`) | | I |
 | `allowed_cidrs` | `cidr[]` | `NULL`; optional network restriction for high-risk write credentials; **required** for the broker class `MC-B` (below) | | I |
+| `allowed_write_actions` | `text[]` | `NOT NULL DEFAULT '{}'`, `CHECK (allowed_write_actions <@ ARRAY['create','update'])`; `delete` is never grantable to a machine. Non-empty exactly when the credential holds a write scope, which the constraint trigger on `TBL-013` also checks (`F8-04`; contract `MachineCredential.allowedWriteActions`, `IssueMachineCredentialRequest.allowedWriteActions`) | | I |
 | `expires_at` | `timestamptz` | `NOT NULL`; no non-expiring credential (`REQ-012`) | | I |
 | `created_by_principal_id` | `uuid` | `NOT NULL` | → principals | I |
 | `last_used_at` | `timestamptz` | `NULL` (`PRQ-13`) | | I |
@@ -621,7 +625,9 @@ Std (S0). Credential table.
 | `approved_at` | `timestamptz` | `NULL`, set with `approved_by_principal_id` | | I |
 | `purge_after` | `timestamptz` | `NULL` (`RC-15`) | partial index | I |
 
-The maximum lifetime (`PD-09`) is enforced at issuance, not by a schema constant. A legacy credential is stored with `hash_format = 'awcms-legacy'` and an `expires_at` equal to the per-wave sunset date (`REQ-013`, `THR-015`), so "rejected after the sunset" needs no special code path; `[C]` the legacy token is `awcmsm_` plus 32 random bytes stored as `mc-sha256:` (privacy §3, threat model `THR-016`). The tenant binding is the `tenant_id` column: a request that asserts another tenant never reaches this row (`REQ-014`); the denial is audited under the **asserted** tenant, because a lookup across tenants is forbidden and the credential's own tenant cannot be named (`X-09`, `ALG-09`). No network address is stored, so "use from a new network" (`PRQ-13`) has no stored set of known sources to compare with; the open item `X-10` / `SO-12` of the step 7 specification is **answered** (decided: option 1, [ADR-0017](../adr/0017-revisions-after-steps-5-to-7.md); no networks stored): machine-credential alerts use the request rate only, and use from outside `allowed_cidrs` is refused where that restriction is set.
+The maximum lifetime (`PD-09`) is enforced at issuance, not by a schema constant. A legacy credential is stored with `hash_format = 'awcms-legacy'` and an `expires_at` equal to the per-wave sunset date (`REQ-013`, `THR-015`), so "rejected after the sunset" needs no special code path; `[C]` the legacy token is `awcmsm_`, then 32 hexadecimal characters that are the tenant's UUID, then 43 characters of secret (32 random bytes), stored as `mc-sha256:` (privacy §3, threat model `THR-016`; the frozen source `machine-credential-token.ts`, `F8-02`). A legacy token therefore names its tenant itself, exactly as the tokens of [`ALG-09`](../specs/AWBMS-ALGORITHM-SPECIFICATION.md#alg-09-machine-credentials) do, and `hash_format` needs no separate locator column. The tenant binding is the `tenant_id` column: a request that asserts another tenant never reaches this row (`REQ-014`); the denial is audited under the **asserted** tenant, because a lookup across tenants is forbidden and the credential's own tenant cannot be named (`X-09`, `ALG-09`). No network address is stored, so "use from a new network" (`PRQ-13`) has no stored set of known sources to compare with; the open item `X-10` / `SO-12` of the step 7 specification is **answered** (decided: option 1, [ADR-0017](../adr/0017-revisions-after-steps-5-to-7.md); no networks stored): machine-credential alerts use the request rate only, and use from outside `allowed_cidrs` is refused where that restriction is set.
+
+**Shape of the committed `access/machine-credentials` path (`F8-04`; schemas `MachineCredential` and `IssueMachineCredentialRequest`).** The ERD binds a credential to no end user and none is added: the contract returns `created_by_principal_id` in `tenantUserId` (as it does in `createdByTenantUserId`), and ignores `tenantUserId` on issue; the property is kept only for shape compatibility. `allowedPermissionKeys` is the set of `TBL-013.permission_key`; `allowedIpCidrs` is `allowed_cidrs` rendered as text; `credentialClass` is derived from the scope set (`broker` when the only scope is `session.broker`, `write` when any scope needs `credential.issue-write`, otherwise `read`); `status` is derived from `revoked_at` and `expires_at`; `clientLabel`, `purposeCode`, `prefix`, `approvedAt`, `expiresAt`, `lastUsedAt` and `revokedAt` are the columns of the same names. `token` and `tokenStatus` exist only in the issue response (`ALG-12`). **Shape of a write scope:** a scope is a catalogue key (`TBL-013`) of the write class, and `allowed_write_actions` narrows which of `create` and `update` the credential may perform with it; a machine credential can never delete.
 
 **Broker class `MC-B`** (`X-08`, [ADR-0016](../adr/0016-step-7-algorithm-decisions.md) group A, `ALG-08`): a machine credential whose only scope is `session.broker`, a key of the permission catalogue ([matrix §5.1](../security/AWBMS-AUTHORIZATION-MATRIX.md#51-permission-catalogue-proposed)). The consumer's server holds the end user's AWBMS session token and the browser holds only the consumer's own cookie, so AWBMS sets no browser cookie. Only a request that authenticates as `MC-B` inside its `allowed_cidrs` may assert the end user's address, which AWBMS then uses as an additional source bucket besides a bucket keyed by the broker credential itself. No column marks the class: it is derived from the scope set, and a constraint trigger on `TBL-013` rejects a credential that holds `session.broker` together with any other scope, or without `allowed_cidrs`.
 
@@ -634,7 +640,7 @@ Std (S0-ro).
 | `credential_id` | `uuid` | `NOT NULL` | → machine_credentials | I |
 | `permission_key` | `text` | `NOT NULL` | FK → `permissions (permission_key)`; `UNIQUE (tenant_id, credential_id, permission_key)` | I |
 
-A scope is a declared permission, so a credential cannot hold an undeclared one (`REQ-012`, `REQ-025`). `session.broker` may be the only scope of a credential and requires `allowed_cidrs` on the credential (`X-08`). `[C]` the legacy table stores allowed permission keys inside the credential row (privacy §3); a child table lets the foreign key enforce declaration.
+A scope is a declared permission, so a credential cannot hold an undeclared one (`REQ-012`, `REQ-025`). `session.broker` may be the only scope of a credential and requires `allowed_cidrs` on the credential (`X-08`). A credential that holds a write scope must have a non-empty `allowed_write_actions`, and one that holds none must have it empty (`F8-04`); the same constraint trigger checks both directions. `[C]` the legacy table stores allowed permission keys inside the credential row (privacy §3); a child table lets the foreign key enforce declaration.
 
 #### `TBL-014` password_reset_tokens
 
@@ -1308,6 +1314,7 @@ Std (S0). Registration commits while the object store is unavailable and shows a
 | `status` | `text` | `NOT NULL`, `CHECK` in (`pending`, `available`, `failed`, `quarantined`) | | I |
 | `content_type` | `text` | `NOT NULL`; validated against magic bytes (`PRQ-24`) | | I |
 | `byte_size` | `bigint` | `NOT NULL`, `CHECK (> 0)` | | I |
+| `width`, `height` | `integer` | `NULL`, `CHECK (> 0)`; pixel size of an image, set by the worker after the type is validated, `NULL` for other types (`F8-05`; contract `ResolvedMediaReference.width`, `ResolvedMediaReference.height`) | | I |
 | `checksum_sha256` | `bytea` | `NOT NULL`; verified at upload (`REQ-053`) | | I |
 | `original_filename` | `text` | `NULL`; may name a person | | R |
 | `alt_text` | `text` | `NULL` (FT) | | P* |
@@ -1317,6 +1324,8 @@ Std (S0). Registration commits while the object store is unavailable and shows a
 | `purge_after` | `timestamptz` | `NULL` | partial index | I |
 
 The media content may depict identifiable people and is classified `R` in the object store (`PDI-14`); this table's classification is that of metadata only. `uploaded_by_principal_id` is `NOT NULL` and references a principal, so a machine credential cannot upload media: the write-capable machine class `MC-W` is limited to scopes that need no ownership until the author of a machine write is decided (point `F-12`, [section 10.6](#106-questions-carried-to-step-7-and-deferred-corrections)). Unresolved identifiers never appear as rows: the read model returns an explicit unresolved marker (`REQ-052`).
+
+**Consumed shape `ResolvedMediaReference` (`F8-05`).** `id` is `id`; `mimeType` is `content_type`; `sizeBytes` is `byte_size`; `altText` is `alt_text`; `width` and `height` are the two columns above; `publicUrl` is derived, `public_origin` of `TBL-054` plus `/` plus `object_key`, so no column holds a URL and a change of origin needs no rewrite.
 
 #### `TBL-053` media_upload_intents
 
@@ -1337,11 +1346,11 @@ S0-key: primary key `(tenant_id)`.
 
 | Column | Type | Null / default | Key / reference | Cl |
 |---|---|---|---|---|
-| `public_origin` | `text` | `NOT NULL`; origin exposed to authorised consumers (`REQ-054`) | | P |
+| `public_origin` | `text` | `NULL` until the operator sets it; origin exposed to authorised consumers (`REQ-054`); `NULL` means `configured: false` (`F8-05`; contract `MediaPublicOrigin.configured`, `MediaPublicOrigin.origin`) | | P |
 | `quota_bytes` | `bigint` | `NOT NULL` | | I |
 | `used_bytes` | `bigint` | `NOT NULL DEFAULT 0`, `CHECK (>= 0)` | | I |
 
-Per-tenant quota is `PRQ-18` / `PRQ-24`.
+Per-tenant quota is `PRQ-18` / `PRQ-24`. `MediaPublicOrigin.baseUrl` is derived: `public_origin` plus `/` plus the tenant prefix of `object_key`; `baseUrl` and `origin` are `null` while `public_origin` is `NULL`.
 
 #### `TBL-055` blog_posts
 
@@ -1354,16 +1363,29 @@ Std (S0). Only `published` rows are returned to a consumer read of the credentia
 | `title` | `text` | `NOT NULL` | | P* |
 | `excerpt` | `text` | `NULL` | | P* |
 | `body` | `text` | `NOT NULL`; may name third parties | | P* |
-| `body_format` | `text` | `NOT NULL`, `CHECK` in (`markdown`, `html`); where sanitisation belongs is `OQ-02` | | I |
+| `body_format` | `text` | `NOT NULL`, `CHECK` in (`markdown`, `html`, `structured`); where sanitisation belongs is `OQ-02`. `structured` names `content_json` or `body_portable_text` as the authoring form and `body` is then the empty string (`F8-03`) | | I |
 | `seo_title` | `text` | `NULL`; `[C]` an optional `seoTitle` appears in the newer consumer test (delta §9.4); presence in the frozen API is Unknown `[O]` | | P* |
-| `status` | `text` | `NOT NULL`, `CHECK` in (`draft`, `published`, `archived`) | | I |
+| `content_json` | `jsonb` | `NULL`; the legacy block form, an object with a `blocks` array (`F8-03`; contract `BlogPost.contentJson`, `BlogContentJson`) | | P* |
+| `body_portable_text` | `jsonb` | `NULL`; the Portable Text array (`F8-03`; contract `BlogPost.bodyPortableText`, `PortableTextBody`) | | P* |
+| `content_text` | `text` | `NOT NULL DEFAULT ''`; plain text derived from the authoring form on every write, the source of the search `body_text` (`F8-03`; contract `BlogPost.contentText`) | | P* |
+| `status` | `text` | `NOT NULL`, `CHECK` in (`draft`, `review`, `scheduled`, `published`, `archived`) (`F8-03`; contract `BlogPost.status`) | | I |
+| `visibility` | `text` | `NOT NULL DEFAULT 'public'`, `CHECK` in (`public`, `private`, `unlisted`) (`F8-03`; contract `BlogPost.visibility`) | | I |
+| `version` | `integer` | `NOT NULL DEFAULT 1`, `CHECK (>= 1)`; incremented by every update, the stale-version test of `RESOURCE_CONFLICT` (`F8-03`; contract `BlogPost.version`) | | I |
 | `published_at` | `timestamptz` | `NULL` | | I |
+| `scheduled_at` | `timestamptz` | `NULL`; set exactly when `status = 'scheduled'` (`F8-03`; contract `BlogPost.scheduledAt`) | | I |
+| `unpublish_at` | `timestamptz` | `NULL`; a planned unpublication, `CHECK (unpublish_at IS NULL OR published_at IS NULL OR unpublish_at > published_at)` (`F8-03`; contract `BlogPost.unpublishAt`) | | I |
+| `author_byline` | `text` | `NULL`, `CHECK (char_length(author_byline) <= 120)`; the public attribution line, may name a person (FT, `F8-03`; contract `BlogPost.authorByline`) | | P* |
+| `meta_description` | `text` | `NULL` (`F8-03`; contract `BlogPost.metaDescription`) | | P* |
+| `canonical_url` | `text` | `NULL`; absolute `https` URL, validated at write (`F8-03`; contract `BlogPost.canonicalUrl`) | | P* |
+| `seo_image_media_id` | `uuid` | `NULL` | → media_objects (`F8-03`; contract `BlogPost.seoImageMediaId`) | I |
+| `translation_group_id` | `uuid` | `NULL`; an opaque identifier shared by the translations of one post, with no table of its own; index on `(tenant_id, translation_group_id)` (`F8-03`; contract `BlogPost.translationGroupId`) | | I |
+| `auto_internal_tag_links_disabled` | `boolean` | `NOT NULL DEFAULT false` (`F8-03`; contract `BlogPost.autoInternalTagLinksDisabled`) | | I |
 | `author_principal_id` | `uuid` | `NOT NULL` | → principals | I |
 | `featured_media_id` | `uuid` | `NULL` | → media_objects | I |
 | `deleted_at` | `timestamptz` | `NULL`, trigger of `RC-25` | | I |
 | `purge_after` | `timestamptz` | `NULL` | partial index | I |
 
-`P*` here means `C` while draft. Each change writes an audit row (`REQ-055`). Author attribution is a reference to a principal; erasing the person leaves the opaque id. `author_principal_id` is `NOT NULL`, so a machine credential cannot author a post; the same limit and the same deferred decision apply as for `TBL-052` (point `F-12`, [section 10.6](#106-questions-carried-to-step-7-and-deferred-corrections)).
+`P*` here means `C` while the status is not `published`. Each change writes an audit row (`REQ-055`). **Consumed shape `BlogPost` and `BlogPostSummary` (`F8-03`).** `authorTenantUserId` is `author_principal_id`; `termIds` is the set of `term_id` of `TBL-058`; `featuredMediaId` is `featured_media_id`; `institutionIds` is returned as `[]`, because blog institutions are not modelled (section 6, [10.6](#106-questions-carried-to-step-7-and-deferred-corrections) item 9); the other properties are the columns of the same meaning above. A `scheduled` or `review` post is not `published`, so the consumer read never returns it (`REQ-056`); the job that moves a `scheduled` post to `published` and a post past `unpublish_at` to `archived` is not specified yet ([10.6](#106-questions-carried-to-step-7-and-deferred-corrections) item 11). Author attribution is a reference to a principal; erasing the person leaves the opaque id. `author_principal_id` is `NOT NULL`, so a machine credential cannot author a post; the same limit and the same deferred decision apply as for `TBL-052` (point `F-12`, [section 10.6](#106-questions-carried-to-step-7-and-deferred-corrections)).
 
 #### `TBL-056` blog_revisions
 
@@ -1385,10 +1407,13 @@ Std (S0).
 
 | Column | Type | Null / default | Key / reference | Cl |
 |---|---|---|---|---|
-| `kind` | `text` | `NOT NULL`, `CHECK` in (`category`, `tag`) | | I |
+| `kind` | `text` | `NOT NULL`, `CHECK` in (`category`, `tag`, `channel`, `topic`) (`F8-05`; contract `BlogTerm.taxonomyType`) | | I |
 | `slug` | `text` | `NOT NULL` | `UNIQUE (tenant_id, kind, slug)` | P |
 | `name` | `text` | `NOT NULL` | | P |
 | `parent_id` | `uuid` | `NULL` | → blog_terms | I |
+| `description` | `text` | `NULL` (`F8-05`; contract `BlogTerm.description`) | | P |
+
+`BlogTerm.taxonomyType` is `kind`, `parentId` is `parent_id`, and the consumer's ordering by creation uses `created_at` of the standard columns.
 
 #### `TBL-058` blog_post_terms
 
@@ -1417,8 +1442,13 @@ Std (S0).
 | `menu_id` | `uuid` | `NOT NULL` | → blog_menus | I |
 | `parent_id` | `uuid` | `NULL` | → blog_menu_items | I |
 | `label` | `text` | `NOT NULL` | | P |
-| `target_url` | `text` | `NOT NULL`; validated scheme | | P |
+| `link_type` | `text` | `NOT NULL DEFAULT 'url'`, `CHECK` in (`post`, `page`, `url`) (`F8-05`; contract `BlogMenuItem.linkType`) | | I |
+| `target_post_id` | `uuid` | `NULL`; set exactly when `link_type = 'post'` (`F8-05`; contract `BlogMenuItem.targetId`) | → blog_posts | I |
+| `target_page_id` | `uuid` | `NULL`; set exactly when `link_type = 'page'`; **no foreign key**, because pages are not modelled (section 6, [10.6](#106-questions-carried-to-step-7-and-deferred-corrections) item 10) (`F8-05`; contract `BlogMenuItem.targetId`) | | I |
+| `target_url` | `text` | `NULL`; set exactly when `link_type = 'url'`; validated scheme (`F8-05`; contract `BlogMenuItem.url`) | | P |
 | `sort_order` | `integer` | `NOT NULL DEFAULT 0` | | I |
+
+`BlogMenuItem.targetId` is `target_post_id` or `target_page_id` according to `link_type`, and `null` for `url`; `BlogMenuItem.parentItemId` is `parent_id`. `CHECK` ties each of the three target columns to its `link_type`. For `BlogMenu`, `key` is `menu_key`; `itemsTruncated` and the item cap are the read model's; `deletedAt` is returned as `null`, because a menu is deleted outright (`BlogMenu.deletedAt`).
 
 #### `TBL-061` blog_widgets
 
@@ -1427,10 +1457,14 @@ Std (S0).
 | Column | Type | Null / default | Key / reference | Cl |
 |---|---|---|---|---|
 | `widget_key` | `text` | `NOT NULL` | `UNIQUE (tenant_id, widget_key)` | I |
-| `area` | `text` | `NOT NULL` | | I |
-| `config` | `jsonb` | `NOT NULL`; editor markup is a stored-content risk (`THR-047`, `OQ-02`) | | P* |
+| `area` | `text` | `NOT NULL`, `CHECK` in (`header`, `sidebar`, `footer`, `content_before`, `content_after`) (`F8-05`; contract `BlogWidget.position`) | | I |
+| `title` | `text` | `NOT NULL` (`F8-05`; contract `BlogWidget.title`) | | P* |
+| `body_text` | `text` | `NOT NULL DEFAULT ''`; plain text, never markup, the consumer escapes it (`THR-047`, `OQ-02`) (`F8-05`; contract `BlogWidget.bodyText`) | | P* |
+| `config` | `jsonb` | `NOT NULL`; other settings of the widget; editor markup is a stored-content risk (`THR-047`, `OQ-02`) | | P* |
 | `sort_order` | `integer` | `NOT NULL DEFAULT 0` | | I |
 | `status` | `text` | `NOT NULL`, `CHECK` in (`active`, `disabled`) | | I |
+
+`BlogWidget.position` is `area`; `BlogWidget.isActive` is `status = 'active'` and has no column; `sortOrder` is `sort_order`. The consumer read returns active widgets only (finding `F8-06`; the legacy read returns inactive ones and the consumer filters them `[C]`), so `isActive` is `true` on every consumed row.
 
 #### `TBL-062` seo_settings
 
@@ -1441,6 +1475,8 @@ S0-key: primary key `(tenant_id)`.
 | `robots_policy` | `text` | `NOT NULL` | | P |
 | `default_meta` | `jsonb` | `NOT NULL DEFAULT '{}'` | | P |
 | `sitemap_enabled` | `boolean` | `NOT NULL DEFAULT true` | | I |
+| `organization_logo_media_id` | `uuid` | `NULL` | → media_objects (`F8-05`; contract `ComposedSiteIdentity.organizationLogoMediaId`) | I |
+| `default_social_media_id` | `uuid` | `NULL` | → media_objects (`F8-05`; contract `ComposedSiteIdentity.defaultSocialMediaId`) | I |
 
 #### `TBL-063` seo_redirects
 
@@ -1486,15 +1522,16 @@ Std (S0). All of this is a derived copy: rebuilt, not restored (PRD §7), remove
 
 | Column | Type | Null / default | Key / reference | Cl |
 |---|---|---|---|---|
-| `source_type` | `text` | `NOT NULL`, `CHECK` in (`blog_post`) | | I |
-| `source_id` | `uuid` | `NOT NULL` | → blog_posts (for `blog_post`) | I |
+| `source_type` | `text` | `NOT NULL`, `CHECK (source_type ~ '^[a-z][a-z0-9_]{1,31}$')`; a coded name, so that a further resource type is an additive change (`AD-27`); `blog_post` is the only type produced in v1 (`F8-05`; contract `SiteSearchResultItem.resourceType`) | | I |
+| `source_id` | `uuid` | `NOT NULL` | → blog_posts (for `blog_post`; no foreign key for a type without a table) (contract `SiteSearchResultItem.resourceId`) | I |
+| `url_path` | `text` | `NOT NULL`; path of the public page, fixed when the document is indexed (`F8-05`; contract `SiteSearchResultItem.url`, `SiteSearchSuggestionItem.url`) | | P |
 | `locale` | `text` | `NOT NULL` | | I |
 | `title`, `body_text` | `text` | `NOT NULL` | | P |
 | `search_vector` | `tsvector` | `NULL`; **only if `OD-07` keeps search in PostgreSQL** | GIN index | P |
 | `published_at` | `timestamptz` | `NOT NULL` | | I |
 | `index_run_id` | `uuid` | `NULL` | → search_index_runs | I |
 
-`UNIQUE (tenant_id, source_type, source_id, locale)`. A draft is never inserted (`THR-046`).
+`UNIQUE (tenant_id, source_type, source_id, locale)`. A draft is never inserted (`THR-046`). **Consumed shapes (`F8-05`).** `SiteSearchResultItem` and `SiteSearchSuggestionItem`: `title` and `locale` are columns; `snippet` is cut from `body_text` at query time and `rank` is computed by the query, so neither is stored; `facets.terms` are counted from `TBL-058` for a `blog_post` source and `facets.resourceTypes` from `source_type`.
 
 #### `TBL-066` search_settings
 
@@ -1586,13 +1623,20 @@ S0-key: primary key `(tenant_id)` (one profile per tenant, [section 9](#9-assump
 
 | Column | Type | Null / default | Key / reference | Cl |
 |---|---|---|---|---|
-| `organisation_name` | `text` | `NOT NULL` | | P* |
+| `site_name` | `text` | `NULL` (`F8-05`; contract `ComposedSiteIdentity.siteName`) | | P* |
+| `organisation_name` | `text` | `NOT NULL` (contract `ComposedSiteIdentity.organizationName`) | | P* |
+| `tagline` | `text` | `NULL`, `CHECK (char_length(tagline) <= 200)` (`F8-05`; contract `ComposedSiteIdentity.tagline`) | | P* |
+| `copyright_notice` | `text` | `NULL`, `CHECK (char_length(copyright_notice) <= 300)` (`F8-05`; contract `ComposedSiteIdentity.copyrightNotice`) | | P* |
 | `description` | `text` | `NULL` | | P* |
 | `contact_email`, `contact_phone` | `text` | `NULL` | | P* (`R` if the organisation is an individual) |
-| `address` | `text` | `NULL` | | P* (`R` if the organisation is an individual) |
-| `social_links` | `jsonb` | `NOT NULL DEFAULT '{}'` | | P* |
-| `logo_media_id` | `uuid` | `NULL` | → media_objects | I |
+| `whatsapp_number` | `text` | `NULL`, `CHECK (char_length(whatsapp_number) <= 50)` (`F8-05`; contract `ComposedSiteIdentity.whatsappNumber`) | | P* (`R` if the organisation is an individual) |
+| `address` | `text` | `NULL` (contract `ComposedSiteIdentity.editorialAddress`) | | P* (`R` if the organisation is an individual) |
+| `social_links` | `jsonb` | `NOT NULL DEFAULT '[]'`, `CHECK (jsonb_typeof(social_links) = 'array')`; each element has `platform` (at most 40 characters) and an absolute `http` or `https` `url` (at most 500), the shape of `SocialProfileLink` (`F8-05`; v0.3.1 declared an object default) | | P* |
+| `logo_media_id` | `uuid` | `NULL` | → media_objects (contract `ComposedSiteIdentity.logoMediaId`) | I |
+| `favicon_media_id` | `uuid` | `NULL` | → media_objects (`F8-05`; contract `ComposedSiteIdentity.faviconMediaId`) | I |
 | `updated_by_principal_id` | `uuid` | `NULL` | → principals | I |
+
+`ComposedSiteIdentity` merges this table with the discovery half (`TBL-062`), which is why the composed read needs both `site-profile.read` and `seo.read` (assumption `A8-03`): `siteName`, `organizationName`, `tagline`, `copyrightNotice`, `logoMediaId`, `faviconMediaId`, `editorialAddress`, `contactEmail`, `contactPhone`, `whatsappNumber` and `socialLinks` come from here, `updatedAt` is `updated_at`, and `organizationLogoMediaId` and `defaultSocialMediaId` come from `TBL-062`.
 
 #### `TBL-073` visit_events
 
@@ -1644,8 +1688,8 @@ S0-key: primary key `(tenant_id, day, path, event_type)`.
 | `email_templates`, `email_messages`, `email_delivery_attempts`, `email_suppression_list` | Modelled; a provider-events table added | `TBL-046` to `TBL-050` |
 | `tenant_domains` | Modelled; split in v0.2.0 into the lookup columns and a fenced child for the proof-of-control columns | `TBL-051`, `TBL-075` |
 | `news_media_objects`, `media_library_tenant_state` | Modelled; `object_sync_queue` belongs to `sync_storage`, which remains in AWCMS | `TBL-052` to `TBL-054` |
-| `blog_posts`, `blog_revisions`, `blog_terms`, `blog_post_terms`, `blog_menus`, `blog_menu_items`, `blog_widgets` | Modelled (the four consumed read paths) | `TBL-055` to `TBL-061` |
-| `blog_institutions`, `blog_post_institutions`, `blog_pages`, `blog_redirects`, `blog_settings`, `blog_templates`, `blog_theme_settings`, `blog_ads`, `blog_ad_placements`, `blog_internal_tag_link_settings`, `news_portal_*` | **Not modelled**: not on the consumed surface; `PDI-15` lists institutions, so whether they are v1 is group D | none |
+| `blog_posts`, `blog_revisions`, `blog_terms`, `blog_post_terms`, `blog_menus`, `blog_menu_items`, `blog_widgets` | Modelled (the four consumed read paths; extended in v0.4.0 so that every field of the consumed shapes is stored, `F8-03`, `F8-05`) | `TBL-055` to `TBL-061` |
+| `blog_institutions`, `blog_post_institutions`, `blog_pages`, `blog_redirects`, `blog_settings`, `blog_templates`, `blog_theme_settings`, `blog_ads`, `blog_ad_placements`, `blog_internal_tag_link_settings`, `news_portal_*` | **Not modelled**: not on the consumed surface; `PDI-15` lists institutions, so whether they are v1 is group D; the consumed `institutionIds` is returned as an empty list meanwhile (`F8-03`, [10.6](#106-questions-carried-to-step-7-and-deferred-corrections) item 9) | none |
 | `seo_tenant_settings`, `seo_redirect_settings`, `seo_redirects`, `seo_not_found_observations`, `edge_cache_purges` | Modelled except `edge_cache_purges` (a purge is an outbox consumer, `PRQ-02`) | `TBL-062` to `TBL-064` |
 | `site_search_documents`, `site_search_settings`, `site_search_index_runs`, `site_search_index_failures`, `site_search_query_log` | Modelled; failures folded into runs | `TBL-065` to `TBL-068` |
 | `newsletter_subscribers` | Modelled and split; the consent address hash is dropped | `TBL-069`, `TBL-070` |
@@ -1673,9 +1717,9 @@ Only identifiers that exist in the cited documents are used (checked by search a
 | `TBL-008` | `CAP-03` | `REQ-008`, `REQ-084` | `PDI-03` | `THR-012`, `THR-054` | `PRQ-10`, `PRQ-33` |
 | `TBL-009` | `CAP-03` | `REQ-008` | `PDI-03` | `THR-012` | `PRQ-10` |
 | `TBL-010` | `CAP-03` | `REQ-008` | `PDI-04` | `THR-012` | `PRQ-10` |
-| `TBL-011` | `CAP-03` | `REQ-005` to `REQ-007`, `REQ-011` | `PDI-04` | `THR-011`, `THR-030` | `PRQ-09` |
-| `TBL-012` | `CAP-03` | `REQ-012` to `REQ-014` | `PDI-07` | `THR-015` to `THR-018` | `PRQ-13` |
-| `TBL-013` | `CAP-03` | `REQ-012`, `REQ-025` | `PDI-07` | `THR-017` | `PRQ-13` |
+| `TBL-011` | `CAP-03` | `REQ-005` to `REQ-007`, `REQ-011`, `REQ-051` | `PDI-04` | `THR-011`, `THR-030` | `PRQ-09` |
+| `TBL-012` | `CAP-03` | `REQ-012` to `REQ-014`, `REQ-051` | `PDI-07` | `THR-015` to `THR-018` | `PRQ-13` |
+| `TBL-013` | `CAP-03` | `REQ-012`, `REQ-025`, `REQ-051` | `PDI-07` | `THR-017` | `PRQ-13` |
 | `TBL-014` | `CAP-03` | `REQ-006` | `PDI-06` | `THR-012` | `PRQ-10` |
 | `TBL-015` | `CAP-03` | `REQ-017` | `PDI-06` | `THR-012` | `PPRQ-21` |
 | `TBL-016` | `CAP-03` | `REQ-084` | `PDI-05` | `THR-019` | `PRQ-23` |
@@ -1714,28 +1758,29 @@ Only identifiers that exist in the cited documents are used (checked by search a
 | `TBL-049` | `CAP-08` | `REQ-069`, `REQ-071` | `PDI-12`, `PDI-19` | `THR-042` | `PPRQ-07` |
 | `TBL-050` | `CAP-08` | `REQ-071` | `PDI-12` | `THR-042` | `PRQ-25` |
 | `TBL-051` | `CAP-09` | `REQ-045`, `REQ-046` | `PDI-13` | `THR-022`, `THR-023` | `PRQ-15` |
-| `TBL-052` | `CAP-10` | `REQ-052`, `REQ-053` | `PDI-14` | `THR-041` | `PRQ-24`, `PPRQ-18` |
+| `TBL-052` | `CAP-10` | `REQ-047`, `REQ-052`, `REQ-053` | `PDI-14` | `THR-041` | `PRQ-24`, `PPRQ-18` |
 | `TBL-053` | `CAP-10` | `REQ-053` | `PDI-14` | `THR-041` | `PRQ-24` |
-| `TBL-054` | `CAP-10` | `REQ-054` | `PDI-14` | `THR-027` | `PRQ-18` |
-| `TBL-055` | `CAP-11` | `REQ-055` to `REQ-057` | `PDI-15` | `THR-002`, `THR-047` | `PRQ-02` |
+| `TBL-054` | `CAP-10` | `REQ-047`, `REQ-054` | `PDI-14` | `THR-027` | `PRQ-18` |
+| `TBL-055` | `CAP-11` | `REQ-047`, `REQ-055` to `REQ-057` | `PDI-15` | `THR-002`, `THR-047` | `PRQ-02` |
 | `TBL-056` | `CAP-11` | `REQ-055` | `PDI-15` | `THR-047` | none |
-| `TBL-057` to `TBL-061` | `CAP-11` | `REQ-056` | `PDI-15` | `THR-047` | none |
-| `TBL-062`, `TBL-063` | `CAP-12` | `REQ-061` | `PDI-16` | `THR-001` | `PRQ-01` |
+| `TBL-057` to `TBL-061` | `CAP-11` | `REQ-047`, `REQ-056` | `PDI-15` | `THR-047` | none |
+| `TBL-062` | `CAP-12` | `REQ-047`, `REQ-060`, `REQ-061` | `PDI-16` | `THR-001` | `PRQ-01` |
+| `TBL-063` | `CAP-12` | `REQ-061` | `PDI-16` | `THR-001` | `PRQ-01` |
 | `TBL-064` | `CAP-12` | `REQ-061` | `PDI-16` | `THR-045` | `PPRQ-19` |
-| `TBL-065` | `CAP-13` | `REQ-057`, `REQ-058`, `REQ-059` | `PDI-17` | `THR-025`, `THR-046` | `PRQ-16`, `PRQ-28` |
+| `TBL-065` | `CAP-13` | `REQ-047`, `REQ-057`, `REQ-058`, `REQ-059` | `PDI-17` | `THR-025`, `THR-046` | `PRQ-16`, `PRQ-28` |
 | `TBL-066`, `TBL-067` | `CAP-13` | `REQ-058`, `REQ-059` | `PDI-17` | `THR-046` | `PRQ-28` |
 | `TBL-068` | `CAP-13` | `REQ-027` | `PDI-17` | `THR-046` | `PPRQ-19` |
 | `TBL-069` | `CAP-14` | `REQ-065` to `REQ-069` | `PDI-19` | `THR-043`, `THR-044` | `PPRQ-06`, `PPRQ-07` |
 | `TBL-070` | `CAP-14` | `REQ-067`, `REQ-069` | `PDI-19` | `THR-043` | `PRQ-26` |
 | `TBL-071` | `CAP-14` | `REQ-065`, `REQ-066` | `PDI-21` | `THR-044` | `PRQ-27`, `PPRQ-08` |
-| `TBL-072` | `CAP-15` | `REQ-060` | `PDI-18` | `THR-001` | none |
+| `TBL-072` | `CAP-15` | `REQ-047`, `REQ-060` | `PDI-18` | `THR-001` | none |
 | `TBL-073` | `CAP-16` | `REQ-062`, `REQ-063`, `REQ-064` | `PDI-20` | `THR-045` | `PPRQ-09` |
 | `TBL-074` | `CAP-16` | `REQ-062`, `REQ-063` | `PDI-20` | `THR-045` | `PPRQ-09`, `PPRQ-10` |
 | `TBL-075` | `CAP-09` | `REQ-045`, `REQ-046` | `PDI-13` | `THR-022`, `THR-023` | `PRQ-15` |
 | `TBL-076` | `CAP-01` | `REQ-003`, `REQ-004`, `REQ-083` | n/a | `THR-034`, `THR-063` | `PRQ-21`, `PPRQ-16` |
 | `TBL-077` | `CAP-01` to `CAP-16` | `REQ-009`, `REQ-063`, `REQ-064`, `REQ-066` | `PDI-21` | `THR-005`, `THR-007`, `THR-008`, `THR-027`, `THR-044` | `PRQ-07`, `PRQ-18`, `PRQ-27`, `PPRQ-08` |
 
-Requirements with **no table** because they are behaviour, not data: `REQ-016` (chokepoint, partly `TBL-018`), `REQ-027` (redaction), `REQ-028` to `REQ-032`, `REQ-047` to `REQ-051` (contract), `REQ-072` to `REQ-077` (service levels), `REQ-080` to `REQ-083` (migration and operator tooling; `REQ-083` is partly served by `TBL-076`). Per [PRD §12](../product/AWBMS-PRD.md#12-traceability) the `TBL-` column of the matrix there is filled from this section; this draft does not edit the PRD.
+Requirements with **no table** because they are behaviour, not data: `REQ-016` (chokepoint, partly `TBL-018`), `REQ-027` (redaction), `REQ-028` to `REQ-032`, `REQ-048` to `REQ-050` (contract) and `REQ-047`, `REQ-051` for the behaviour of the consumed paths (their stored fields are traced in the rows above since v0.4.0), `REQ-072` to `REQ-077` (service levels), `REQ-080` to `REQ-083` (migration and operator tooling; `REQ-083` is partly served by `TBL-076`). Per [PRD §12](../product/AWBMS-PRD.md#12-traceability) the `TBL-` column of the matrix there is filled from this section; this draft does not edit the PRD.
 
 ## 8. Alignment with the later AWCMS security migrations
 
@@ -1769,6 +1814,8 @@ These are the same invariants that make parity tests derived from `v10.1.0` poss
 | 11 | Platform-scope audit rows (operator actions on global tables) live in a reserved platform tenant, a `tenants` row with `kind = 'platform'`, so that the audit store stays single (ADR-0015 group B) | A separate global audit store is needed and enters the allow-list |
 | 12 | Operator identity is an individual PostgreSQL login, and `session_user` cannot be changed by an unprivileged session (matrix assumption 6) | Attribution falls back to a context setting and loses its integrity (matrix `AZV-40`) |
 | 13 | An unlogged `rate_counters` is acceptable: counters are lost on a crash, and short windows bound that loss (step 7 specification `SA-06`) | A logged table with its write cost, or another store (`VG-09`) |
+| 14 | The consumed `ComposedSiteIdentity.organizationName` is `site_profiles.organisation_name`, and only the two media references of the discovery half are new columns of `TBL-062` (`F8-05`) | `TBL-062` gains its own organisation name and the composed read merges two names |
+| 15 | `PortableTextNode`, `BlogContentBlock` and the other nested shapes are stored as `jsonb` and validated by the contract schema at write, not by columns (`F8-03`) | A relational block table is added (a larger change, not needed by any gate) |
 
 ## 10. Open items and owner decisions
 
@@ -1877,12 +1924,16 @@ Points of [matrix §12](../security/AWBMS-AUTHORIZATION-MATRIX.md#12-points-wher
 |---|---|---|---|
 | 1 | **Answered in v0.3.0.** A provider callback (`TBL-050`) carries no tenant context either; [ADR-0016](../adr/0016-step-7-algorithm-decisions.md) group C-1 chose a stateless per-tenant callback path segment protected by a MAC (`ALG-20`): no table and no third cross-tenant read ([section 3.9](#39-two-cross-tenant-read-needs)) | `F-13` | Closed by ADR-0016 |
 | 2 | **Answered in v0.3.0.** The database role that imports AWCMS data (`REQ-078`): [ADR-0016](../adr/0016-step-7-algorithm-decisions.md) group C-2 chose a dedicated sixth role `awbms_importer` with a per-wave login, `INSERT` only, under the tenant fence and an `OA-09` grant ([section 3.2](#32-database-roles-and-grants), `ALG-22`) | `F-14` | Closed by ADR-0016 |
-| 3 | **Answered in v0.3.0.** The reader of an offboarding tenant for the `PPRQ-17` export: [ADR-0016](../adr/0016-step-7-algorithm-decisions.md) group C-3 chose the worker, tenant-bound and exempt from `FS` by design, with the export grants of the registry; administrators receive a single-use link; no operator reads content ([section 3.2](#32-database-roles-and-grants), `ALG-21`) | `F-16` | Closed by ADR-0016 |
+| 3 | **Answered in v0.3.0.** The reader of an offboarding tenant for the `PPRQ-17` export: [ADR-0016](../adr/0016-step-7-algorithm-decisions.md) group C-3 chose the worker, tenant-bound and exempt from `FS` by design, with the export grants of the registry; administrators receive a single-use link; no operator reads content ([section 3.2](#32-database-roles-and-grants), `ALG-21`). v0.4.0: the link is a pre-signed object-store URL and no AWBMS route serves it (`F8-13`) | `F-16` | Closed by ADR-0016 |
 | 4 | Who is the author of a write by a machine credential (`author_principal_id`, `uploaded_by_principal_id` are `NOT NULL` references to principals)? Until a write-capable consumer is needed, `MC-W` is limited to scopes without ownership | `F-12` (approved; the correction is conditional) | When a write-capable consumer is first needed |
 | 5 | **Answered in v0.3.0.** A hold placed by subject and not expanded does not block a delete in the database: [ADR-0016](../adr/0016-step-7-algorithm-decisions.md) group D chose the layered guard with an expansion job, a refresh job and a purge that refuses a stale expansion ([section 3.7](#37-retention-and-legal-hold), `ALG-15`) | `F-10` | Closed by ADR-0016 |
 | 6 | Retention of `operator_access_grants` rows (`TBL-076`, `RC-00` provisionally): the privacy schedule has no row for operator grants | `F-05` | Owner and counsel (privacy schedule) |
 | 7 | The spike fixture casts the tenant setting from text identifiers; revise it to `uuid` before the cast of [section 3.3](#33-tenant-fence) is relied on (`AZV-01`). This document does not edit the fixture | `F-15` | Before gate 9 work relies on it |
 | 8 | At most one `tenants` row with `kind = 'platform'`: a partial unique index, and who may create it | `F-05` | Step 7 |
+| 9 | Blog institutions: the consumed `BlogPost.institutionIds` is returned as `[]` because `blog_institutions` and `blog_post_institutions` are not modelled; whether they are v1 is group D (`PDI-15`) `[O]` | `F8-03` | Owner, group D |
+| 10 | Menu items of `link_type = 'page'` carry `target_page_id` with no foreign key, because pages (`blog_pages`) are not modelled `[O]` | `F8-05` | Owner, group D |
+| 11 | The job that moves a `scheduled` post to `published` and a post past `unpublish_at` to `archived` is not specified by step 7; it must emit the publication events of the AsyncAPI file (`blog.post.published`, `blog.post.unpublished`, `F8-12`) and honour `REQ-057` `[O]` | `F8-03` | Step 9, with the content slice |
+| 12 | Whether a `published` post of `visibility` `private` or `unlisted` is returned to a consumer read: the `PUB` predicate of the matrix tests status and liveness only, and `visibility` is returned as data `[O]` | `F8-03` | Owner, with the consumer inventory (`SC-2`) |
 
 ## 11. Changes in v0.2.0
 
@@ -1936,3 +1987,63 @@ Points of [matrix §12](../security/AWBMS-AUTHORIZATION-MATRIX.md#12-points-wher
 | ADR-0016 group D | Applied | Layered subject hold: `lifecycle_runs.run_kind` gains `hold_expand`, `hold_refresh` and a `legal_hold_id` column | [3.7](#37-retention-and-legal-hold), `TBL-042`, `TBL-043` |
 | ADR-0016 groups C-1, C-3 | Applied | The provider callback is not a cross-tenant read (no table); the worker reads an offboarding tenant for the export | [3.2](#32-database-roles-and-grants), [3.9](#39-two-cross-tenant-read-needs), [10.6](#106-questions-carried-to-step-7-and-deferred-corrections) |
 | (consequence) | Applied | Counts 76 to 77 tables, 19 to 20 runtime, 9 to 10 global, 5 to 6 database roles; items 1, 2, 3 and 5 of §10.6 marked answered; `awbms_owner` and the identifier scheme marked as decided by ADR-0014 in §3.2 and §10.1 | Header, [1](#1-purpose-scope-and-limits), [10.1](#101-group-a--identity-model), [10.6](#106-questions-carried-to-step-7-and-deferred-corrections) |
+
+## 13. Changes in v0.4.0
+
+`[R]` The owner chose on 2026-12-08 to apply the findings `F8-01`…`F8-14` of [§13 of the step 8 contracts document](../specs/AWBMS-CONTRACTS-STEP-8.md#13-findings-on-other-documents) in one alignment change ([ADR-0018](../adr/0018-step-8-contract-decisions.md)). The contract files under `contracts/awbms/` are the source of truth for the consumed shapes (`AD-19`); the ERD was changed to hold them, and no contract file was changed. No `TBL-` identifier was renumbered and **no table was added**: every missing field fits a column of an existing table. Changes to the PRD (`F8-06`, `F8-07`, `F8-09`) are not made here; they are collected in the [revision proposals](../product/AWBMS-REVISION-PROPOSALS-2026-12-08.md) (`RVP-14`…`RVP-16`).
+
+| Finding | Status | What changed | Where |
+|---|---|---|---|
+| `F8-01` | No ERD change | Concerns validation §21 (layout of the contract files) | validation §21.1, §21.2 |
+| `F8-02` | Applied as a correction | The legacy machine token carries the tenant UUID; the `hash_format` text of `TBL-012` says so and no column is added | `TBL-012` |
+| `F8-03` | Applied | `blog_posts` gains `content_json`, `body_portable_text`, `content_text`, `visibility`, `version`, `scheduled_at`, `unpublish_at`, `author_byline`, `meta_description`, `canonical_url`, `seo_image_media_id`, `translation_group_id`, `auto_internal_tag_links_disabled`; `status` gains `review` and `scheduled`; `body_format` gains `structured`; term links are `TBL-058`; institution links are returned as `[]` (open, [10.6](#106-questions-carried-to-step-7-and-deferred-corrections) item 9) | `TBL-055`, [6](#6-legacy-coverage), [10.6](#106-questions-carried-to-step-7-and-deferred-corrections) |
+| `F8-04` | Applied | `tenantUserId` is `created_by_principal_id` (no column); `machine_credentials.allowed_write_actions` added with its constraint; the shape of a write scope stated | `TBL-012`, `TBL-013` |
+| `F8-05` | Applied | `media_objects.width`, `height`; `media_tenant_state.public_origin` nullable; `blog_terms.kind` gains `channel`, `topic`, plus `description`; `blog_menu_items.link_type`, `target_post_id`, `target_page_id`, nullable `target_url`; `blog_widgets.title`, `body_text`, `area` closed set; `site_profiles` gains `site_name`, `tagline`, `copyright_notice`, `whatsapp_number`, `favicon_media_id` and an array default for `social_links`; `seo_settings.organization_logo_media_id`, `default_social_media_id`; `search_documents.source_type` widened to a coded name, `url_path` added | `TBL-052`, `TBL-054`, `TBL-057`, `TBL-060`, `TBL-061`, `TBL-062`, `TBL-065`, `TBL-072` |
+| `F8-06` | No ERD change | PRD `REQ-056`; the consumed widgets are active ones only, which `status` already supports | `RVP-14`, `TBL-061` |
+| `F8-07` | No ERD change | PRD `REQ-045`; `tenantCode` is not stored (`TBL-073` has no tenant column beyond the standard one) | `RVP-15` |
+| `F8-08` | Applied as a note | The meanings of `assurance_level` 0, 1, 2 and their contract names; `0` is observable | `TBL-011` |
+| `F8-09` | No ERD change | PRD `REQ-047` | `RVP-16` |
+| `F8-10` | No ERD change | `TBL-022` already has `rejected` and `reason_code`; the step is added to `ALG-10` | specification `ALG-10` |
+| `F8-11` | No ERD change | The anonymous routes use `TBL-041` and `TBL-070` (`subject_verify`) as before | specification `ALG-17` |
+| `F8-12` | No ERD change | The event catalogue is the AsyncAPI file; `TBL-032` is unchanged | specification section 4.7 |
+| `F8-13` | Applied as a note | The export link is a pre-signed object-store URL, no AWBMS route | [10.6](#106-questions-carried-to-step-7-and-deferred-corrections) item 3 |
+| `F8-14` | No ERD change | A statement about the migration plan | none |
+| (consequence) | Applied | Counts unchanged: 77 tables, 67 tenant-scoped, 10 global; open items 9 to 12 added to §10.6; assumptions 14 and 15 added | Header, [9](#9-assumptions), [10.6](#106-questions-carried-to-step-7-and-deferred-corrections) |
+
+### 13.1 Trace of each new column to the contract
+
+`[F]` Each row names the OpenAPI schema and property (file `contracts/awbms/openapi/awbms-api.openapi.yaml`, `components.schemas`) that the column serves. A property that has no column is listed after the table.
+
+| Column | Contract schema and property |
+|---|---|
+| `machine_credentials.allowed_write_actions` | `MachineCredential.allowedWriteActions`; `IssueMachineCredentialRequest.allowedWriteActions` |
+| `media_objects.width`, `media_objects.height` | `ResolvedMediaReference.width`, `ResolvedMediaReference.height` |
+| `media_tenant_state.public_origin` (now nullable) | `MediaPublicOrigin.configured`, `MediaPublicOrigin.origin` |
+| `blog_posts.content_json` | `BlogPost.contentJson` (`BlogContentJson`, `BlogContentBlock`) |
+| `blog_posts.body_portable_text` | `BlogPost.bodyPortableText` (`PortableTextBody`, `PortableTextNode`) |
+| `blog_posts.content_text` | `BlogPost.contentText` |
+| `blog_posts.status` (widened) | `BlogPost.status`, `BlogPostSummary.status` |
+| `blog_posts.visibility` | `BlogPost.visibility`, `BlogPostSummary.visibility` |
+| `blog_posts.version` | `BlogPost.version` |
+| `blog_posts.scheduled_at`, `blog_posts.unpublish_at` | `BlogPost.scheduledAt`, `BlogPost.unpublishAt` |
+| `blog_posts.author_byline` | `BlogPost.authorByline` |
+| `blog_posts.meta_description` | `BlogPost.metaDescription` |
+| `blog_posts.canonical_url` | `BlogPost.canonicalUrl` |
+| `blog_posts.seo_image_media_id` | `BlogPost.seoImageMediaId` |
+| `blog_posts.translation_group_id` | `BlogPost.translationGroupId` |
+| `blog_posts.auto_internal_tag_links_disabled` | `BlogPost.autoInternalTagLinksDisabled` |
+| `blog_terms.kind` (widened), `blog_terms.description` | `BlogTerm.taxonomyType`, `BlogTerm.description` |
+| `blog_menu_items.link_type` | `BlogMenuItem.linkType` |
+| `blog_menu_items.target_post_id`, `blog_menu_items.target_page_id` | `BlogMenuItem.targetId` |
+| `blog_menu_items.target_url` (now nullable) | `BlogMenuItem.url` |
+| `blog_widgets.area` (closed set) | `BlogWidget.position` |
+| `blog_widgets.title`, `blog_widgets.body_text` | `BlogWidget.title`, `BlogWidget.bodyText` |
+| `site_profiles.site_name` | `ComposedSiteIdentity.siteName` |
+| `site_profiles.tagline`, `site_profiles.copyright_notice` | `ComposedSiteIdentity.tagline`, `ComposedSiteIdentity.copyrightNotice` |
+| `site_profiles.whatsapp_number` | `ComposedSiteIdentity.whatsappNumber` |
+| `site_profiles.favicon_media_id` | `ComposedSiteIdentity.faviconMediaId` |
+| `site_profiles.social_links` (array default) | `ComposedSiteIdentity.socialLinks`, `SocialProfileLink` |
+| `seo_settings.organization_logo_media_id`, `seo_settings.default_social_media_id` | `ComposedSiteIdentity.organizationLogoMediaId`, `ComposedSiteIdentity.defaultSocialMediaId` |
+| `search_documents.source_type` (widened), `search_documents.url_path` | `SiteSearchResultItem.resourceType`, `SiteSearchResultItem.url`, `SiteSearchSuggestionItem.resourceType`, `SiteSearchSuggestionItem.url` |
+
+Properties with no column, and why: `BlogPost.institutionIds` (fixed `[]`, institutions not modelled); `BlogPost.termIds` (from `TBL-058`); `BlogPost.authorTenantUserId` and `MachineCredential.tenantUserId`, `MachineCredential.createdByTenantUserId` (the principal references already stored); `BlogMenu.deletedAt` (always `null`); `BlogWidget.isActive` (from `status`); `ResolvedMediaReference.publicUrl` and `MediaPublicOrigin.baseUrl` (derived from `public_origin` and `object_key`); `SiteSearchResultItem.snippet` and `rank` (computed by the query); `SessionIntrospection.assuranceLevel` (from `assurance_level`); `MachineCredential.credentialClass`, `status` and `IssuedMachineCredential.tokenStatus` (derived or response-only); `CollectVisitBeaconRequest.tenantCode` (ignored; the tenant comes from the verified origin).
