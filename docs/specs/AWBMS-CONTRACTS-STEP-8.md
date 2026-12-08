@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Document version | v0.1.0 |
+| Document version | v0.1.1 |
 | Date | 2026-12-08 |
-| Status | **DRAFT / PROPOSED — step 8; awaits owner approval; subject to revision after #63 review.** This document and the two contract files decide nothing. Where they rely on an accepted decision they cite the ADR; every other statement is a proposal `[R]`, an assumption `[A]` or an open item `[O]` |
+| Status | **DRAFT / PROPOSED — step 8; awaits owner approval; subject to revision after #63 review.** This document and the two contract files decide nothing. Where they rely on an accepted decision they cite the ADR; every other statement is a proposal `[R]`, an assumption `[A]` or an open item `[O]`. v0.1.1: the owner chose A2, B1, C1 and D1 of §14 on 2026-12-08, recorded in [ADR-0018](../adr/0018-step-8-contract-decisions.md); this document still decides nothing by itself |
 | Tracker | [#107](https://github.com/ahliweb/awbms/issues/107) |
 | Lifecycle stage | Step 8 — OpenAPI / AsyncAPI contract and mock ([ADR-0004](../adr/0004-adopt-product-development-flow-v2.md), [validation §50](../architecture/AWBMS-RUST-ARCHITECTURE-VALIDATION.md#50-mandatory-engineering-lifecycle)) |
 | Contract files | [`contracts/awbms/openapi/awbms-api.openapi.yaml`](../../contracts/awbms/openapi/awbms-api.openapi.yaml) (OpenAPI 3.1); [`contracts/awbms/asyncapi/awbms-events.asyncapi.yaml`](../../contracts/awbms/asyncapi/awbms-events.asyncapi.yaml) (AsyncAPI 3.0) |
