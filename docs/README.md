@@ -21,7 +21,7 @@ trusted.
 |---|---|---|
 | [AWBMS Stage 2 PRD](product/AWBMS-PRD.md) | Accepted 2026-11-23 (ADR-0009) | Capabilities, `REQ-` requirements with MoSCoW and acceptance scenarios, service tiers, SLO, RTO/RPO, capacity, migration success criteria |
 | [AWBMS user research](product/AWBMS-USER-RESEARCH.md) | Accepted input — desk research, no interviews | Personas `P-01`…`P-08`, jobs-to-be-done, usage evidence, untested assumptions `UA-` and validation plan |
-| [AWBMS step 4 consumer interface validation](product/AWBMS-STEP-4-CONSUMER-INTERFACE-VALIDATION.md) | DRAFT / PROPOSED · v0.1.0 · 2026-12-08 | `#101`: per-slice `PD-03` proposals `[R]` for `CAP-01`…`CAP-16`, real consumers and interfaces `[C]`, privacy and security needs on the interface, validation protocol and owner decision groups; no consumer validation performed, nothing decided |
+| [AWBMS step 4 consumer interface validation](product/AWBMS-STEP-4-CONSUMER-INTERFACE-VALIDATION.md) | DRAFT / PROPOSED · v0.1.1 · 2026-12-08 | `#101`: per-slice `PD-03` proposals (decided in ADR-0013) `[R]` for `CAP-01`…`CAP-16`, real consumers and interfaces `[C]`, privacy and security needs on the interface, validation protocol and owner decision groups; no consumer validation performed, nothing decided |
 
 
 ### Research (non-binding)
@@ -60,6 +60,7 @@ trusted.
 | [ADR-0010 — Data-subject request deadlines follow UU PDP](adr/0010-data-subject-request-deadlines-follow-uu-pdp.md) | Accepted |
 | [ADR-0011 — Rate-limit failure posture is decided per endpoint class](adr/0011-rate-limit-failure-posture-per-endpoint-class.md) | Accepted |
 | [ADR-0012 — Keep the VG-01 pin through Stage 2 and refresh to a release tag before VG-05](adr/0012-keep-vg-01-pin-and-refresh-to-release-tag-before-vg-05.md) | Accepted |
+| [ADR-0013 — PD-03: v1 slices are contract-only, with no AWBMS-owned screen](adr/0013-pd-03-v1-slices-are-contract-only.md) | Accepted |
 | [ADR template](adr/TEMPLATE.md) | — |
 
 ### Development references

@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Document version | v0.1.0 |
+| Document version | v0.1.1 |
 | Date | 2026-12-08 |
-| Status | **DRAFT / PROPOSED — step 4 input; `PD-03` per slice awaits owner decision; real consumer validation not yet performed** |
+| Status | **DRAFT / PROPOSED — step 4 input; real consumer validation not yet performed.** v0.1.1: the owner decided `PD-03` on 2026-12-08 in [ADR-0013](../adr/0013-pd-03-v1-slices-are-contract-only.md) (A1, B1, C1, D1, all as recommended); the proposals below are kept as the record the decision was taken on, and the `OD-03` references are corrected to note that `OD-03` is closed |
 | Tracker | [#101](https://github.com/ahliweb/awbms/issues/101) |
 | Lifecycle stage | Step 4 — UX/UI visualisation + validated prototype, applied to a headless backend ([ADR-0004](../adr/0004-adopt-product-development-flow-v2.md), validation §50) |
 | Inputs | [AWBMS PRD](AWBMS-PRD.md) §3, §4, §11, §13 (`PD-03`); [AWBMS user research](AWBMS-USER-RESEARCH.md); [Privacy analysis](../security/AWBMS-PRIVACY-ANALYSIS.md); [Threat model](../security/AWBMS-THREAT-MODEL.md); the frozen AWCMS corpus under `contracts/legacy/awcms/frozen/static/` (`astro-consumer.json`, `routes.json`, `modules.json`); [AWCMS delta research](../research/awcms-rust-backend-delta-2026-12-08.md) §9; [ADR-0012](../adr/0012-keep-vg-01-pin-and-refresh-to-release-tag-before-vg-05.md) |
@@ -125,7 +125,7 @@ Items that cannot be validated by an interface walk-through and are listed so th
 
 | Option | Consequence |
 |---|---|
-| **A1 — contract-only; the existing admin surface carries staff screens (recommended `[R]`)** | No AWBMS frontend, smaller attack and operations surface, accessibility and UX remain the consumer's. Depends on a recorded commitment of the admin's maintainers (`SC-6`); the admin's paths are outside the compatibility guarantee, so extending the guarantee to them is an `OD-03` matter this document does not decide. Public-site SEO is unaffected, since pages are rendered by the consumer |
+| **A1 — contract-only; the existing admin surface carries staff screens (recommended `[R]`)** | No AWBMS frontend, smaller attack and operations surface, accessibility and UX remain the consumer's. Depends on a recorded commitment of the admin's maintainers (`SC-6`); the admin's paths are outside the compatibility guarantee, so extending the guarantee to them needs a new decision (`OD-03` is closed) that this document does not take. Public-site SEO is unaffected, since pages are rendered by the consumer |
 | A2 — AWBMS-owned minimal editor and settings screens | Removes the dependency on another team, but adds a frontend, its accessibility and security work and a second authoring UI during coexistence; contradicts the PRD default (§11) with no evidence yet that it is needed |
 | A3 — leave `PD-03` open for this group until `SC-3` and `SC-6` are done | No commitment now; blocks the step 4 conclusion and, through it, gate 9 for these slices |
 
@@ -165,7 +165,7 @@ How the proposal relates to the defect `[R]`:
 
 - **No AWBMS screen, no AWBMS-introduced instance of the defect.** If the owner chooses A1, B1, C1, AWBMS defines no screen, so none can lack a data source in its own contract.
 - **Consumer screens are not exempt from the intent of the rule.** A consumer screen that calls an AWBMS path with no row in the reviewed contract would be the same defect in substance. `REQ-050` already requires every implemented route to appear in the reviewed contract and none to be absent from it; the step 4 output is the list of what each consumer actually calls (`SC-1`, `SC-3`, `SC-4`, `SC-5`), so that step 8 can check coverage. That list does not yet exist for the admin surface.
-- **Compatibility boundary.** Only the 13 consumed and 2 committed paths carry a guarantee (`OD-03`). If admin screens are to call AWBMS (A1, B1, C1), their paths need a deliberate decision about whether they enter that boundary; otherwise a contract change can break a screen without any rule failing. This draft does not make that decision (section 8).
+- **Compatibility boundary.** Only the 13 consumed and 2 committed paths carry a guarantee (the boundary set when `OD-03` was closed by [ADR-0008](../adr/0008-close-od-03-05-06-resolve-assumptions-sign-off-stage-1.md)); extending it needs a new decision. If admin screens are to call AWBMS (A1, B1, C1), their paths need a deliberate decision about whether they enter that boundary; otherwise a contract change can break a screen without any rule failing. This draft does not make that decision (section 8).
 - **If the owner chooses A2, B2, B3, C2 or D2,** each resulting screen needs a `UI-` row and a contract data source for every field before gate 9, and a validated prototype under step 4 as the lifecycle defines it. None exists.
 - **Step 4 evidence for gate 9.** The evidence that discharges "step 4 done" for a slice is the validation record of [section 5](#5-validation-protocol) with a named consumer and date; the existence of this document is not that evidence. As #101 notes, only gates 9 and 15 block, so step 4 may overlap the review of #63.
 
@@ -173,7 +173,7 @@ How the proposal relates to the defect `[R]`:
 
 - **Whether the existing AWCMS admin maintainers will re-point at AWBMS, and from which wave.** No source records it (`SC-6`).
 - **How a human session crosses from a consumer to AWBMS.** The legacy corpus has session-handoff and BFF-client routes (`auth/session-handoff/*`, `bff_clients`) `[C]`; whether AWBMS replaces, keeps or drops them is a step 6, 7 and 8 matter. It decides whether Group B1 is workable without an AWBMS-owned sign-in page.
-- **Whether admin paths enter the compatibility boundary** (`OD-03`, [PRD §2](AWBMS-PRD.md#2-v1-release-boundary)). Not decided here.
+- **Whether admin paths enter the compatibility boundary** (`OD-03` is closed; extending its boundary needs a new decision; [PRD §2](AWBMS-PRD.md#2-v1-release-boundary)). Not decided here.
 - **The shape of the operator command line** (`REQ-083`, Should).
 - **Inbound provider webhooks.** The frozen corpus has no inbound email-provider route; `CAP-08`'s provider interface is anticipated by `THR-042` only.
 - **Whether `auth/profile` is a consumed path of AWCMS-Astro.** The delta research finds the string in the consumer sources; `astro-consumer.json` lists it in neither the consumed nor the committed set. Resolve in `SC-1`.
