@@ -41,7 +41,7 @@ in the architecture validation:
 | Missing | Required by | Blocked on |
 |---|---|---|
 | Human review of the threat model and privacy analysis | §50 step 3 | a security reviewer and counsel |
-| RBAC + ABAC + RLS matrix | §50 step 6 | ERD, §50 step 5 |
+| RBAC + ABAC + RLS matrix | §50 step 6 | drafting (`#105`) on the step 5 ERD draft and ADR-0014 |
 | Security test corpus | §46 | implementation |
 | Executable authorization parity harness (vectors are frozen as prose in `contracts/legacy/awcms/authorization/`) | §2.2 | `VG-01`, `VG-05` |
 | Incident response process (vulnerability disclosure is in [`SECURITY.md`](../../SECURITY.md)) | — | an owner |

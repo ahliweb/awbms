@@ -27,7 +27,7 @@ trusted.
 
 | Document | Status | Purpose |
 |---|---|---|
-| [AWBMS ERD and data dictionary](data/AWBMS-ERD-DATA-DICTIONARY.md) | DRAFT / PROPOSED · v0.1.0 · 2026-12-08 | `#104`: 74 proposed tables (`TBL-001`…`TBL-074`) with Mermaid ERDs, composite tenant keys, column dictionary, data classification, retention classes, RLS shape, cross-table rules (ownership, append-only audit, credential isolation, idempotency, roles), traceability and four owner decision groups; decides nothing, no executable DDL |
+| [AWBMS ERD and data dictionary](data/AWBMS-ERD-DATA-DICTIONARY.md) | DRAFT / PROPOSED · v0.1.1 · 2026-12-08 (directions decided in ADR-0014) | `#104`: 74 proposed tables (`TBL-001`…`TBL-074`) with Mermaid ERDs, composite tenant keys, column dictionary, data classification, retention classes, RLS shape, cross-table rules (ownership, append-only audit, credential isolation, idempotency, roles), traceability and four owner decision groups; decides nothing, no executable DDL |
 
 
 
@@ -68,6 +68,7 @@ trusted.
 | [ADR-0011 — Rate-limit failure posture is decided per endpoint class](adr/0011-rate-limit-failure-posture-per-endpoint-class.md) | Accepted |
 | [ADR-0012 — Keep the VG-01 pin through Stage 2 and refresh to a release tag before VG-05](adr/0012-keep-vg-01-pin-and-refresh-to-release-tag-before-vg-05.md) | Accepted |
 | [ADR-0013 — PD-03: v1 slices are contract-only, with no AWBMS-owned screen](adr/0013-pd-03-v1-slices-are-contract-only.md) | Accepted |
+| [ADR-0014 — Step 5 data model decisions](adr/0014-step-5-data-model-decisions.md) | Accepted |
 | [ADR template](adr/TEMPLATE.md) | — |
 
 ### Development references
@@ -128,7 +129,7 @@ These are absences, recorded so that nobody mistakes them for oversights.
 | Gap | Blocked on | Tracked as |
 |---|---|---|
 | No AWCMS parity corpus: request/response body fixtures and an executing authorization-vector harness | an AWBMS HTTP runtime (after gate 9) | `VG-05` |
-| No threat model, privacy analysis, ERD, RBAC/ABAC matrix, or SLOs | Master Blueprint, §50 steps 2–3 and 5–8 | §49.2, `OD-06` |
+| No reviewed threat model or privacy analysis (drafts await human review), no accepted ERD (draft, directions in ADR-0014), no RBAC/ABAC matrix, algorithm specification or contracts | §50 steps 3 and 5–8 | `#63`, `#104`–`#107` |
 | No AWBMS application module — the workspace holds only `crates/verification` | Blueprint sign-off, §51 step 10 | `VG-02` |
 | No performance baseline for AWBMS or AWCMS (acceptance policy decided: no-regression, ADR-0006) | benchmark corpus, §23.1 | `VG-09`, `OD-06` |
 

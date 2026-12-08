@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Document version | v0.1.0 |
+| Document version | v0.1.1 |
 | Date | 2026-12-08 |
-| Status | **DRAFT / PROPOSED — step 5; awaits owner approval; subject to revision after #63 review.** Decides nothing |
+| Status | **DRAFT / PROPOSED — step 5; subject to revision after #63 review.** v0.1.1: the owner chose A1, B1, C1 and D1 of §10 on 2026-12-08, recorded in [ADR-0014](../adr/0014-step-5-data-model-decisions.md); this document itself still decides nothing and individual tables are not approved by being listed. Two §10 references are corrected (`OD-05` is closed; `OQP-13` concerns limiter counters, not group D) |
 | Tracker | [#104](https://github.com/ahliweb/awbms/issues/104) |
 | Lifecycle stage | Step 5 — ERD + Data Dictionary ([ADR-0004](../adr/0004-adopt-product-development-flow-v2.md), [validation §50](../architecture/AWBMS-RUST-ARCHITECTURE-VALIDATION.md#50-mandatory-engineering-lifecycle)) |
 | Inputs | [AWBMS PRD](../product/AWBMS-PRD.md) (`CAP-`, `REQ-`, `PD-`); [Master Blueprint](../architecture/AWBMS-MASTER-BLUEPRINT.md) §8, §12–§15, §19; [Privacy analysis](../security/AWBMS-PRIVACY-ANALYSIS.md) (`PDI-`, §5 classification, §6 retention); [Threat model](../security/AWBMS-THREAT-MODEL.md) (`THR-`, `PRQ-`); [RLS spike](../security/authorization-rls-spike-2026-12-08.md) and `tests/fixtures/vg04_rls.sql`; [step 4 draft](../product/AWBMS-STEP-4-CONSUMER-INTERFACE-VALIDATION.md); ADR-0010 to ADR-0013; frozen AWCMS corpus under `contracts/legacy/awcms/frozen/` (`[C]`, pinned at `v10.1.0`, [ADR-0012](../adr/0012-keep-vg-01-pin-and-refresh-to-release-tag-before-vg-05.md)); [delta research](../research/awcms-rust-backend-delta-2026-12-08.md) §9 (`[C]`, `v10.12.0`) |
@@ -1740,7 +1740,7 @@ Sub-decisions for the same group: (i) whether `audit_events` and `visit_events` 
 | Accessibility, SEO, UI/UX | n/a | n/a | n/a |
 | Compatibility | Fine | Fine | Fine |
 | Operational complexity | Lowest | Medium | Medium |
-| Long-term | Revisit if S3 sharding arrives (`OD-05`) | Easier to shard around | Hardest to audit |
+| Long-term | Revisit if sharding or dedicated deployments become the norm (would reopen the answer recorded when `OD-05` was closed by ADR-0008) | Easier to shard around | Hardest to audit |
 
 Also in this group: whether `recipient_send_guard` (`PRQ-27`) stays in v1; the alternative is the per-tenant cooldown from `confirmation_sent_at` only, which leaves a victim address mail-bombable through many tenants (`THR-044`).
 
@@ -1755,7 +1755,7 @@ Also in this group: whether `recipient_send_guard` (`PRQ-27`) stays in v1; the a
 | Criterion | D1 | D2 | D3 |
 |---|---|---|---|
 | Pros and cons | Least personal data; model may need a field added later | Parity; more personal data | Smallest model; later rework |
-| Security / privacy | Best (`PPRQ-06`, `PPRQ-09`, `REQ-063`) | Pseudonymous data persists (`OQP-06`, `OQP-13`) | Same as D1 |
+| Security / privacy | Best (`PPRQ-06`, `PPRQ-09`, `REQ-063`) | Pseudonymous data persists (consent hash needs `OQP-06`; a visitor key conflicts with `PPRQ-09`, `REQ-063`) | Same as D1 |
 | Performance | n/a | n/a | n/a |
 | Maintainability | Fewer columns to protect | More | Fewest |
 | Scalability | n/a | n/a | n/a |
