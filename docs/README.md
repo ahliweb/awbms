@@ -35,7 +35,7 @@ trusted.
 
 | Document | Status | Purpose |
 |---|---|---|
-| [AWBMS domain and verification algorithm specification](specs/AWBMS-ALGORITHM-SPECIFICATION.md) | DRAFT / PROPOSED · v0.1.0 · 2026-12-08 | `#106`: 22 testable algorithms `ALG-01`…`ALG-22` (request pipeline, admission control, tenant resolution, authorisation, audit and outbox, sign-in and sessions, machine credentials, role grants and separation of duties, operator and import grants, idempotency, outbox and jobs, retention and legal hold, restore gate, subject requests, newsletter, custom domains, provider callbacks, tenant lifecycle), parameters, proposed answers to `F-13`, `F-14` and `F-16`, four owner decision groups and findings on earlier drafts; decides nothing, no code |
+| [AWBMS domain and verification algorithm specification](specs/AWBMS-ALGORITHM-SPECIFICATION.md) | DRAFT / PROPOSED · v0.1.1 · 2026-12-08 (directions decided in ADR-0016) | `#106`: 22 testable algorithms `ALG-01`…`ALG-22` (request pipeline, admission control, tenant resolution, authorisation, audit and outbox, sign-in and sessions, machine credentials, role grants and separation of duties, operator and import grants, idempotency, outbox and jobs, retention and legal hold, restore gate, subject requests, newsletter, custom domains, provider callbacks, tenant lifecycle), parameters, proposed answers to `F-13`, `F-14` and `F-16`, four owner decision groups and findings on earlier drafts; decides nothing, no code |
 
 ### Research (non-binding)
 
@@ -76,6 +76,7 @@ trusted.
 | [ADR-0013 — PD-03: v1 slices are contract-only, with no AWBMS-owned screen](adr/0013-pd-03-v1-slices-are-contract-only.md) | Accepted |
 | [ADR-0014 — Step 5 data model decisions](adr/0014-step-5-data-model-decisions.md) | Accepted; group C mechanism superseded by ADR-0015 |
 | [ADR-0015 — Step 6 authorization decisions](adr/0015-step-6-authorization-decisions.md) | Accepted |
+| [ADR-0016 — Step 7 algorithm decisions](adr/0016-step-7-algorithm-decisions.md) | Accepted |
 | [ADR template](adr/TEMPLATE.md) | — |
 
 ### Development references

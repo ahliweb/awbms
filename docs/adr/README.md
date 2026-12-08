@@ -58,6 +58,7 @@ project's own argument against maintaining the same statement in two places.
 | [0013](0013-pd-03-v1-slices-are-contract-only.md) | PD-03: v1 slices are contract-only, with no AWBMS-owned screen | Accepted |
 | [0014](0014-step-5-data-model-decisions.md) | Step 5 data model: tenant-scoped principals, hybrid retention, fenced cross-tenant reads, minimal personal data | Accepted; group C mechanism superseded by 0015 |
 | [0015](0015-step-6-authorization-decisions.md) | Step 6 authorization: tiered database enforcement, attributable operators, core SoD catalogue, templates plus custom roles | Accepted |
+| [0016](0016-step-7-algorithm-decisions.md) | Step 7 algorithms: session broker, PostgreSQL abuse counters, three out-of-band paths, layered subject holds | Accepted |
 
 ## Writing one
 
