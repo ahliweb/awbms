@@ -2,12 +2,12 @@
 
 | Field | Value |
 |---|---|
-| Document version | v0.1.1 |
+| Document version | v0.2.0 |
 | Date | 2026-12-08 |
-| Status | **RVP-01…10 and RVP-12 option 1 decided in ADR-0017 (applied except threat-model items); RVP-11…13 deferred to #63 review.** Decided by the owner on 2026-12-08 and recorded in [ADR-0017](../adr/0017-revisions-after-steps-5-to-7.md); the proposal text below is the unchanged record of what was proposed |
+| Status | **RVP-01…10 and RVP-12 option 1 decided in ADR-0017 (applied except threat-model items); RVP-11…13 deferred to #63 review.** Decided by the owner on 2026-12-08 and recorded in [ADR-0017](../adr/0017-revisions-after-steps-5-to-7.md); the proposal text below is the unchanged record of what was proposed. v0.2.0: adds `RVP-14`…`RVP-16`, the PRD changes that follow from the findings `F8-06`, `F8-07` and `F8-09` of the step 8 contracts document; they are **proposals awaiting an owner decision** (not decided by [ADR-0018](../adr/0018-step-8-contract-decisions.md), which only routes them here), and `RVP-01`…`RVP-13` are unchanged |
 | Tracker | [#106](https://github.com/ahliweb/awbms/issues/106) |
-| Origin | The alignment change that applied the findings `X-01`…`X-22` of [§10 of the step 7 algorithm specification](../specs/AWBMS-ALGORITHM-SPECIFICATION.md#10-findings-on-other-documents) to the ERD ([v0.3.0](../data/AWBMS-ERD-DATA-DICTIONARY.md)) and the authorization matrix ([v0.2.0](../security/AWBMS-AUTHORIZATION-MATRIX.md)). [ADR-0016](../adr/0016-step-7-algorithm-decisions.md) records that changes to the PRD and the Master Blueprint are "collected as revision proposals awaiting a separate owner decision"; the proposals for the validation document and the threat model are collected here for the same reason |
-| Decides | **Nothing itself.** The decisions are recorded in [ADR-0017](../adr/0017-revisions-after-steps-5-to-7.md); the text below is not edited and still shows the documents as they stood at `main` `05f087b` |
+| Origin | v0.2.0 adds the PRD proposals of the alignment change that applied the findings `F8-01`…`F8-14` of [§13 of the step 8 contracts document](../specs/AWBMS-CONTRACTS-STEP-8.md#13-findings-on-other-documents) to the ERD, the algorithm specification, the matrix and the validation (the PRD findings are `F8-06`, `F8-07`, `F8-09`). Version 0.1.x: the alignment change that applied the findings `X-01`…`X-22` of [§10 of the step 7 algorithm specification](../specs/AWBMS-ALGORITHM-SPECIFICATION.md#10-findings-on-other-documents) to the ERD ([v0.3.0](../data/AWBMS-ERD-DATA-DICTIONARY.md)) and the authorization matrix ([v0.2.0](../security/AWBMS-AUTHORIZATION-MATRIX.md)). [ADR-0016](../adr/0016-step-7-algorithm-decisions.md) records that changes to the PRD and the Master Blueprint are "collected as revision proposals awaiting a separate owner decision"; the proposals for the validation document and the threat model are collected here for the same reason |
+| Decides | **Nothing itself.** The decisions are recorded in [ADR-0017](../adr/0017-revisions-after-steps-5-to-7.md); the text of `RVP-01`…`RVP-13` is not edited and still shows the documents as they stood at `main` `05f087b`; `RVP-14`…`RVP-16` quote the PRD as it stands at `main` `64e99fb`; the decision on `RVP-14`…`RVP-16` is open |
 
 ## Contents
 
@@ -34,6 +34,9 @@ An identifier written `RVP-` belongs to this document only. It is deliberately d
 | `RVP-03` | PRD | `REQ-014` acceptance scenario | `X-09` | Clarify wording |
 | `RVP-04` | PRD | `REQ-036` | `X-15` | Reword |
 | `RVP-05` | PRD | new `REQ-086` (`content_author`) | [ADR-0015](../adr/0015-step-6-authorization-decisions.md) group D | New requirement |
+| `RVP-14` | PRD | `REQ-056` (widgets) | `F8-06` | Reword, owner choice |
+| `RVP-15` | PRD | `REQ-045` (tenant selected only by the origin) | `F8-07` | Clarify scope, owner choice |
+| `RVP-16` | PRD | `REQ-047` (execution classes) | `F8-09` | Reword |
 | `RVP-06` | Master Blueprint | §12 Tenant request flow | `X-01` | Reword |
 | `RVP-07` | Master Blueprint | §12 Roles | `X-21`, [ADR-0014](../adr/0014-step-5-data-model-decisions.md) group A, [ADR-0016](../adr/0016-step-7-algorithm-decisions.md) group C-2 | Add roles |
 | `RVP-08` | Master Blueprint | §13 Machine credentials | `X-08`, ADR-0016 group A | Add a class |
@@ -43,7 +46,7 @@ An identifier written `RVP-` belongs to this document only. It is deliberately d
 | `RVP-12` | Threat model | `PRQ-13` | `X-10` | Reword, owner choice |
 | `RVP-13` | Threat model | `TB-03` | `X-21` | Update a count |
 
-Reading order for the owner: `RVP-05` and `RVP-12` need a choice of substance (a priority, and a stored column or not); the others restate what the accepted ADRs and the aligned ERD and matrix already say.
+Reading order for the owner: `RVP-05` and `RVP-12` need a choice of substance (a priority, and a stored column or not); the others restate what the accepted ADRs and the aligned ERD and matrix already say. `RVP-14` and `RVP-15` (added in v0.2.0) each have options and need a choice; `RVP-16` is a correction of a count that the frozen fixture contradicts.
 
 ## 3. PRD proposals
 
@@ -136,6 +139,62 @@ and an acceptance scenario:
 **Reason.** ADR-0015 group D (kept by the owner on 2026-12-08, "Pertahankan"), matrix [`TR-03`](../security/AWBMS-AUTHORIZATION-MATRIX.md#32-tenant-roles-seeded-templates) and assumption 13. The matrix cells `RB-43`…`RB-46` for the `AU` column already describe the behaviour.
 
 **Impact.** The priority `Should` is a proposal: the PRD names one editor persona and no requirement evidences a split, so `Must` would overstate the evidence; the owner chooses. `MET-27` and `MET-06` are reused, not extended. [User research](AWBMS-USER-RESEARCH.md) `P-03` is "partially evidenced" and has no role data (an assumption `UA-` may be added). The PRD traceability table of §12 gains one row.
+
+### `RVP-14` — `REQ-056`, "published" widgets (`F8-06`)
+
+**Target.** PRD `REQ-056`.
+
+**Current text.**
+
+> The system SHALL return only published posts, terms, menus and widgets of the credential-bound tenant to a consumer read, in the shape of the frozen fixture.
+
+**Proposed text, option 1 (recommended; the contract and the ERD already behave this way).**
+
+> The system SHALL return only published posts and the terms, menus and active widgets of the credential-bound tenant to a consumer read, in the shape of the frozen fixture.
+
+**Option 2 (no change to the requirement).** Keep the text and read "published" as "active" for a widget, recorded in the contract note of `blogListWidgets` and in the parity plan. The behaviour is the same as option 1; the requirement stays ambiguous for a reader who looks for a widget state called "published".
+
+**Option 3 (follow the legacy read).** Return every widget, including inactive ones, and let the consumer filter them, as the legacy read does `[C]`. This is shape-identical to the legacy response and the consumer already filters, but an inactive widget (content an editor switched off) leaves the tenant's control, which `REQ-056` is written to prevent.
+
+**Reason.** `F8-06`: a widget has no "published" state; it has `status` `active` or `disabled` (`TBL-061`), and the legacy widgets read returns inactive widgets while the consumer filters them `[C]`. The step 8 contract (`blogListWidgets`, schema `BlogWidget.isActive`) returns active widgets only, which is shape-compatible: `isActive` is `true` on every row.
+
+**Impact.** Matrix registry row `TBL-061` already limits `M` to `status = 'active'` (v0.2.1). The acceptance scenario of `REQ-056` ("10 published and 3 draft posts") concerns posts and is unchanged; a scenario for widgets ("*Given* 2 active and 1 disabled widget, a consumer lists widgets, *then* 2 are returned") is added with option 1. `VG-05` parity records the difference from the legacy response as an explained difference. **This is a choice of substance for the owner.**
+
+### `RVP-15` — `REQ-045`, the tenant code of a legacy beacon (`F8-07`)
+
+**Target.** PRD `REQ-045`, and its acceptance scenario.
+
+**Current text.**
+
+> The system SHALL resolve the tenant of a browser request from its verified origin or host and SHALL return no tenant data when the origin is unknown or unverified.
+
+**Proposed text, option 1 (recommended; the contract already behaves this way).**
+
+> The system SHALL resolve the tenant of a browser request from its verified origin or host and SHALL return no tenant data when the origin is unknown or unverified. A tenant identifier or code carried in the body or query of a request SHALL NOT select the tenant; where a legacy-compatible request carries one (the `tenantCode` of `analytics/collect`), it is accepted for shape compatibility, and a value that differs from the tenant of the verified origin gets the neutral response and no event is recorded.
+
+**Option 2 (no change to the requirement).** Keep the text. `REQ-045` already says the tenant is resolved from the origin, so a body field that is ignored is within it; the difference from the legacy behaviour (the legacy beacon resolves the tenant from `tenantCode` `[C]`) is recorded only in the contract and in the parity plan.
+
+**Option 3 (honour the legacy resolution).** Resolve the tenant of the telemetry route from `tenantCode`. Rejected in the contract: it contradicts `REQ-045` and `THR-022` (a visitor of one site could write telemetry into another tenant).
+
+**Reason.** `F8-07`: the legacy `analytics/collect` body carries `tenantCode` and the legacy service resolves the tenant from it `[C]`, while `REQ-045` requires resolution from the verified origin. The contract schema `CollectVisitBeaconRequest.tenantCode` keeps the field (the consumer fixture sends it) and ignores it for resolution.
+
+**Impact.** No table changes (`TBL-073` stores no tenant code). A negative scenario is proposed for `REQ-045`: *Given* a beacon from `https://acme.example` whose body names tenant `beta`, *then* the response is the neutral acknowledgement and no event exists for either tenant. `VG-05` records the difference from the legacy behaviour as an explained difference. `REQ-064` (telemetry allow-list) is unaffected. **This is a choice for the owner.**
+
+### `RVP-16` — `REQ-047`, execution classes (`F8-09`)
+
+**Target.** PRD `REQ-047`; and the Stage 3 exit criterion "five execution classes keep their distinct security behaviour" of [PRD §9](../product/AWBMS-PRD.md#9-migration-success-criteria-and-v1-acceptance) if the owner wants the two to agree.
+
+**Current text.**
+
+> The system SHALL serve each of the 13 AWCMS-Astro consumed paths with request and response behaviour that shows no unexplained difference from the frozen consumer fixture, in all five execution classes.
+
+**Proposed text.**
+
+> The system SHALL serve each of the 13 AWCMS-Astro consumed paths with request and response behaviour that shows no unexplained difference from the frozen consumer fixture, in the four execution classes of those paths, and SHALL specify the two committed future paths in the class `future-consumer-contract`.
+
+**Reason.** `F8-09`: the frozen `astro-consumer.json` places the 13 consumed paths in **four** classes (7 `build-time-machine-authenticated-read`, 2 `browser-anonymous-cross-origin-read`, 3 `browser-anonymous-cross-origin-security-sensitive-write`, 1 `browser-anonymous-cross-origin-telemetry-write`) and the 2 committed paths in a fifth, `future-consumer-contract`. "All five execution classes" is true only if the committed class is counted, and then it is not a class of the 13.
+
+**Impact.** The acceptance scenario of `REQ-047` already names the anonymous and build-time classes and is unchanged. The Stage 3 exit criterion says "five execution classes keep their distinct security behaviour", which is correct if the committed class is counted and can stay as it is. [Step 4 §2](../product/AWBMS-STEP-4-CONSUMER-INTERFACE-VALIDATION.md#2-what-the-evidence-shows-about-consumers) already states the four-plus-committed split. No table, gate or measure changes.
 
 ## 4. Master Blueprint proposals
 
@@ -352,4 +411,5 @@ and one sentence after the diagram: "For an authenticated request the identify s
 - **ADR-0011 and `EC-A`.** [`X-02`](../specs/AWBMS-ALGORITHM-SPECIFICATION.md#10-findings-on-other-documents) asks for an amendment of ADR-0011 for the authenticated class `EC-A`. [ADR-0016](../adr/0016-step-7-algorithm-decisions.md) group B already records the decision ("the authenticated-quota class fails open with a per-actor, per-process limit"; "the class table of ADR-0011 is unchanged") and states that it refines ADR-0011. An ADR is not edited, so no proposal is made.
 - **Privacy analysis.** The retention schedule row "Abuse-control counters" already says "No longer than the limiter window", which `RC-29` of the ERD follows; `OQP-13` stays open.
 - **Gates, registers and the Stage 1 documents.** No gate or register row changes.
+- **Findings `F8-01`…`F8-14` other than the three above.** They were applied to the ERD, the algorithm specification, the authorization matrix and the architecture validation in the same change (`F8-14`, a statement for the migration plan, is not a document change); `F8-10`…`F8-13` need no PRD wording.
 - **PRD traceability.** The `TBL-` column of [PRD §12](../product/AWBMS-PRD.md#12-traceability) is to be filled from [ERD §7](../data/AWBMS-ERD-DATA-DICTIONARY.md#7-traceability) when the PRD is next revised; the ERD has 77 tables.

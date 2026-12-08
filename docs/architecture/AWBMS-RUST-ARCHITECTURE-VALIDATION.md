@@ -588,8 +588,9 @@ awbms/
 ├── migrations/
 │
 ├── contracts/
-│   ├── openapi/
-│   ├── asyncapi/
+│   ├── awbms/
+│   │   ├── openapi/
+│   │   └── asyncapi/
 │   └── legacy/
 │       └── awcms/
 │
@@ -1095,8 +1096,10 @@ AWBMS should remain **contract-first**.
 Use reviewed YAML/JSON contracts under:
 
 ```text
-contracts/openapi/
+contracts/awbms/openapi/
 ```
+
+The AWBMS contracts live under `contracts/awbms/`, beside (not inside) the frozen `contracts/legacy/` corpus; the layout was decided in [ADR-0018](../adr/0018-step-8-contract-decisions.md) group B (the first draft is [`awbms-api.openapi.yaml`](../../contracts/awbms/openapi/awbms-api.openapi.yaml)). The additive-superset compatibility guarantee covers only the 15 consumer paths (the `OD-03` boundary); other paths change by contract version and changeset.
 
 Recommended initial target: OpenAPI 3.1.x unless a documented compatibility need requires a different frozen contract.
 
@@ -1120,7 +1123,7 @@ Conformance between the specified and implemented route sets is gate `VG-08`; it
 Use:
 
 ```text
-contracts/asyncapi/
+contracts/awbms/asyncapi/
 ```
 
 for event channels/messages and compatibility contracts.

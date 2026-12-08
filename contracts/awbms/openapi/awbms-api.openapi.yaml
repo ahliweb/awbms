@@ -961,10 +961,11 @@ paths:
                 success: true
                 data:
                   id: 20ab0b16-8839-59db-9502-a15853889be0
-                  name: astro-build-read
+                  name: astro-content-sync
                   tenantUserId: 5b58349a-f24f-5dc5-b9c5-86dbbb0f9394
                   allowedPermissionKeys:
                   - blog_content:published.read
+                  - blog_content:post.edit-any
                   allowedWriteActions:
                   - update
                   allowedIpCidrs:
@@ -977,7 +978,7 @@ paths:
                   status: active
                   credentialClass: write
                   clientLabel: astro-build
-                  purposeCode: consumer-read
+                  purposeCode: content-sync
                   prefix: awbmsm_0
                   approvedAt: '2026-12-08T09:15:00Z'
                 meta:
@@ -11057,8 +11058,8 @@ components:
             maxLength: 120
           - type: 'null'
       description: Full view (view=full). Field names, types and nullability are the legacy shape [C] so the consumer
-        fixture stays satisfied; the AWBMS data model (ERD v0.3.1) does not yet store several of these fields (see
-        the step 8 companion, finding F8-03).
+        fixture stays satisfied; the AWBMS data model stores these fields from ERD v0.4.0 (step 8 companion,
+        finding F8-03).
     BlogTerm:
       type: object
       properties:
@@ -11549,8 +11550,8 @@ components:
           - type: string
             format: uuid
           - type: 'null'
-          description: Legacy field. The ERD v0.3.1 binds a credential to no user, so AWBMS returns the issuing
-            principal here until the owner decides (finding F8-04).
+          description: Legacy field. AWBMS binds a credential to no end user (ERD v0.4.0), so it returns the issuing
+            principal here (finding F8-04).
         allowedPermissionKeys:
           type: array
           items:

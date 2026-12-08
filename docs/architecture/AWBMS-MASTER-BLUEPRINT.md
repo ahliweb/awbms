@@ -658,8 +658,8 @@ Ordinary external provider calls SHALL execute after business commit through out
 
 ### Contract sources
 
-- `contracts/openapi/`
-- `contracts/asyncapi/`
+- `contracts/awbms/openapi/` and `contracts/awbms/asyncapi/` (layout per [ADR-0018](../adr/0018-step-8-contract-decisions.md) group B1)
+- `contracts/awbms/mock/` (generated example fixture for the replay mock, ADR-0018 group A2)
 - `contracts/legacy/awcms/`
 
 ### AWCMS fixture provenance

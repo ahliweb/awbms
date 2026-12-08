@@ -944,7 +944,8 @@
                 "198.51.100.0/24"
               ],
               "allowedPermissionKeys": [
-                "blog_content:published.read"
+                "blog_content:published.read",
+                "blog_content:post.edit-any"
               ],
               "allowedWriteActions": [
                 "update"
@@ -957,9 +958,9 @@
               "expiresAt": "2027-03-08T00:00:00Z",
               "id": "20ab0b16-8839-59db-9502-a15853889be0",
               "lastUsedAt": null,
-              "name": "astro-build-read",
+              "name": "astro-content-sync",
               "prefix": "awbmsm_0",
-              "purposeCode": "consumer-read",
+              "purposeCode": "content-sync",
               "revokedAt": null,
               "status": "active",
               "tenantUserId": "5b58349a-f24f-5dc5-b9c5-86dbbb0f9394"
