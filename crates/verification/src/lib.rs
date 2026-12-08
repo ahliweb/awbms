@@ -8,6 +8,8 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
+pub mod contract_mock;
+
 use std::{future::Future, time::Duration};
 
 use axum::{Router, http::HeaderName, http::StatusCode, routing::get};

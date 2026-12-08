@@ -473,6 +473,26 @@ EOF
   [ "$GATES_DONE" = 1 ] || fail "gate register validator did not complete (python error above)"
 fi
 
+# ------------------------------------------------- 11 contract mock fixture
+group "Contract mock fixture (ADR-0018 group A2)"
+
+# The example-replay mock reads a committed JSON fixture generated from the
+# OpenAPI examples. A stale fixture, or a missing python3/PyYAML, fails the
+# gate: the check is never skipped.
+EXTRACT_SCRIPT="scripts/contracts-extract-examples.py"
+if ! command -v python3 >/dev/null 2>&1; then
+  fail "python3 is required to verify the contract mock fixture"
+elif ! python3 -I -c 'import yaml' >/dev/null 2>&1; then
+  fail "python3 PyYAML is required to verify the contract mock fixture (python3-yaml)"
+elif [ ! -f "$EXTRACT_SCRIPT" ]; then
+  fail "$EXTRACT_SCRIPT is missing"
+elif EXTRACT_OUT="$(python3 -I "$EXTRACT_SCRIPT" --check 2>&1)"; then
+  pass "contracts/awbms/mock/examples.json is in sync with the OpenAPI examples"
+else
+  fail "contract mock fixture is out of sync"
+  note "$EXTRACT_OUT"
+fi
+
 # ------------------------------------------------------------------ summary
 printf '\n'
 if [ "$FAILURES" -eq 0 ]; then
