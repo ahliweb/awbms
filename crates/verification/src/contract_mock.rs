@@ -169,7 +169,12 @@ async fn replay(State(fixture): State<Arc<Fixture>>, request: Request<Body>) -> 
         },
     };
     let status = StatusCode::from_u16(example.status).unwrap_or(StatusCode::INTERNAL_SERVER_ERROR);
-    json_response(status, &example.body, &example.content_type, Some(&example.name))
+    json_response(
+        status,
+        &example.body,
+        &example.content_type,
+        Some(&example.name),
+    )
 }
 
 /// Build the example-replay mock router from the fixture JSON text.

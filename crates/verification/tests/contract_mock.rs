@@ -64,11 +64,7 @@ fn mock() -> Router {
     contract_mock_router(FIXTURE).expect("fixture is valid")
 }
 
-async fn call(
-    method: &str,
-    uri: &str,
-    prefer: Option<&str>,
-) -> (StatusCode, HeaderMap, Value) {
+async fn call(method: &str, uri: &str, prefer: Option<&str>) -> (StatusCode, HeaderMap, Value) {
     let mut request = Request::builder().method(method).uri(uri);
     if let Some(prefer) = prefer {
         request = request.header("prefer", prefer);
@@ -89,7 +85,11 @@ async fn call(
 /// The envelope rule shared by every example: `success` follows the status;
 /// a success carries `data`; an error carries `error.code` and `error.message`.
 fn assert_envelope(status: u16, body: &Value, what: &str) {
-    assert_eq!(body["success"], Value::Bool(status < 400), "{what}: success");
+    assert_eq!(
+        body["success"],
+        Value::Bool(status < 400),
+        "{what}: success"
+    );
     if status < 400 {
         assert!(body.get("data").is_some(), "{what}: success without data");
     } else {
@@ -119,11 +119,20 @@ fn consumer_set_is_the_15_frozen_paths_with_a_success_example_each() {
         assert!(has_success, "{path}: no 2xx example in the fixture");
     }
     for (_, path, _) in SUCCESS_OPERATIONS {
-        assert!(paths.iter().any(|p| p == path), "{path}: not a consumer path");
+        assert!(
+            paths.iter().any(|p| p == path),
+            "{path}: not a consumer path"
+        );
     }
-    let listed: std::collections::BTreeSet<_> =
-        SUCCESS_OPERATIONS.iter().map(|(_, path, _)| *path).collect();
-    assert_eq!(listed.len(), 15, "every consumer path has a success operation");
+    let listed: std::collections::BTreeSet<_> = SUCCESS_OPERATIONS
+        .iter()
+        .map(|(_, path, _)| *path)
+        .collect();
+    assert_eq!(
+        listed.len(),
+        15,
+        "every consumer path has a success operation"
+    );
 }
 
 #[tokio::test]
@@ -139,9 +148,13 @@ async fn default_example_is_replayed_for_every_consumer_operation() {
         let what = format!("{method} {path}");
         assert_eq!(got_status.as_u16(), status, "{what}: status");
         assert_eq!(first["status"].as_u64(), Some(u64::from(status)), "{what}");
-        assert_eq!(body, first["body"], "{what}: body equals the contract example");
         assert_eq!(
-            headers[header::CONTENT_TYPE], "application/json",
+            body, first["body"],
+            "{what}: body equals the contract example"
+        );
+        assert_eq!(
+            headers[header::CONTENT_TYPE],
+            "application/json",
             "{what}: content type"
         );
         assert_envelope(status, &body, &what);
@@ -159,9 +172,12 @@ async fn every_named_example_on_the_consumer_paths_is_selectable() {
                 let status = u16::try_from(example["status"].as_u64().expect("status"))
                     .expect("status fits u16");
                 let what = format!("{method} {path} example={name}");
-                let (got_status, headers, body) =
-                    call(method, &path, Some(&format!("return=representation, example={name}")))
-                        .await;
+                let (got_status, headers, body) = call(
+                    method,
+                    &path,
+                    Some(&format!("return=representation, example={name}")),
+                )
+                .await;
                 assert_eq!(got_status.as_u16(), status, "{what}: status");
                 assert_eq!(body, example["body"], "{what}: body");
                 assert_eq!(headers["x-mock-example"], name, "{what}: reported name");
@@ -194,7 +210,8 @@ async fn unknown_routes_answer_the_api_error_envelope() {
 
 #[tokio::test]
 async fn unknown_example_name_answers_validation_failed() {
-    let (status, _, body) = call("GET", "/api/v1/blog/menus", Some("example=no_such_example")).await;
+    let (status, _, body) =
+        call("GET", "/api/v1/blog/menus", Some("example=no_such_example")).await;
     assert_eq!(status, StatusCode::BAD_REQUEST);
     assert_eq!(body["error"]["code"], "VALIDATION_FAILED");
     assert_envelope(400, &body, "unknown example");
@@ -224,6 +241,9 @@ async fn path_templates_match_parameter_segments() {
     concrete.push_str(rest);
     let (status, _, body) = call("GET", &concrete, None).await;
     let first = &operation["examples"][0];
-    assert_eq!(u64::from(status.as_u16()), first["status"].as_u64().expect("status"));
+    assert_eq!(
+        u64::from(status.as_u16()),
+        first["status"].as_u64().expect("status")
+    );
     assert_eq!(body, first["body"], "{template} replayed for {concrete}");
 }
