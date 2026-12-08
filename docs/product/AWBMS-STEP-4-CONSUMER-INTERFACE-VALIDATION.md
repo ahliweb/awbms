@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Document version | v0.1.1 |
+| Document version | v0.1.2 |
 | Date | 2026-12-08 |
-| Status | **DRAFT / PROPOSED — step 4 input; real consumer validation not yet performed.** v0.1.1: the owner decided `PD-03` on 2026-12-08 in [ADR-0013](../adr/0013-pd-03-v1-slices-are-contract-only.md) (A1, B1, C1, D1, all as recommended); the proposals below are kept as the record the decision was taken on, and the `OD-03` references are corrected to note that `OD-03` is closed |
+| Status | **DRAFT / PROPOSED — step 4 input; consumer validation SC-1…SC-5 not yet performed (SC-6 done).** v0.1.1: the owner decided `PD-03` on 2026-12-08 in [ADR-0013](../adr/0013-pd-03-v1-slices-are-contract-only.md) (A1, B1, C1, D1, all as recommended); the proposals below are kept as the record the decision was taken on, and the `OD-03` references are corrected to note that `OD-03` is closed. v0.1.2 records `SC-6` as performed (section 5) |
 | Tracker | [#101](https://github.com/ahliweb/awbms/issues/101) |
 | Lifecycle stage | Step 4 — UX/UI visualisation + validated prototype, applied to a headless backend ([ADR-0004](../adr/0004-adopt-product-development-flow-v2.md), validation §50) |
 | Inputs | [AWBMS PRD](AWBMS-PRD.md) §3, §4, §11, §13 (`PD-03`); [AWBMS user research](AWBMS-USER-RESEARCH.md); [Privacy analysis](../security/AWBMS-PRIVACY-ANALYSIS.md); [Threat model](../security/AWBMS-THREAT-MODEL.md); the frozen AWCMS corpus under `contracts/legacy/awcms/frozen/static/` (`astro-consumer.json`, `routes.json`, `modules.json`); [AWCMS delta research](../research/awcms-rust-backend-delta-2026-12-08.md) §9; [ADR-0012](../adr/0012-keep-vg-01-pin-and-refresh-to-release-tag-before-vg-05.md) |
@@ -113,6 +113,8 @@ Items that cannot be validated by an interface walk-through and are listed so th
 | `SC-5` | C | **Operator walk-through.** Provision a tenant, suspend and reactivate it, inspect and replay a dead-lettered item, review a suppression entry; the operator states whether a command line (`REQ-083`) is enough | The platform operator(s) of the current deployment | The `CAP-01`, `CAP-04`, `CAP-06`, `CAP-08` rows; the 5-minute provisioning target (`REQ-003`) | The operator performs or describes each task on the existing tooling; each missing capability is a recorded gap; the operator states whether a CLI, an existing admin page or neither is acceptable |
 | `SC-6` | A, B | **Consumer commitment.** Obtain a recorded statement from each consumer that will call AWBMS: which slices, from which wave, and whether it accepts the contract mock as its development target | Maintainer of each consumer | Section 3 and section 6 | A written, dated statement per consumer, or a recorded refusal. **A refusal or no answer is a finding**, handled by decision group D of [section 6](#6-owner-decisions-required) |
 
+**Validation status (v0.1.2).** `SC-6` was performed on 2026-12-08: the repository owner, as maintainer of the AWCMS admin surface and AWCMS-Astro, recorded in [#101](https://github.com/ahliweb/awbms/issues/101) a commitment covering every v1 slice under ADR-0013, the wave order of the Master Blueprint §8.4, and the contract mock as the development target. `SC-1` to `SC-5` remain **not performed**.
+
 **Screen usability testing is `N/A` for every slice.** No AWBMS screen exists and none is proposed; usability tests of the consumer's own screens belong to the consumer's repository. This is recorded here so that step 4 does not look skipped.
 
 **What would change a proposal `[R]`.** A session that shows a task cannot be done in the existing admin or by a command line, or a consumer that declines to call AWBMS, converts that slice's `PD-03` value to `screen needed`. That conversion is the owner's, through a new ADR, not an edit of this document.
@@ -171,7 +173,7 @@ How the proposal relates to the defect `[R]`:
 
 ## 8. Not determined by this draft
 
-- **Whether the existing AWCMS admin maintainers will re-point at AWBMS, and from which wave.** No source records it (`SC-6`).
+- ~~Whether the existing AWCMS admin maintainers will re-point at AWBMS, and from which wave.~~ Resolved in v0.1.2: the owner's `SC-6` commitment in #101 (Blueprint §8.4 wave order).
 - **How a human session crosses from a consumer to AWBMS.** The legacy corpus has session-handoff and BFF-client routes (`auth/session-handoff/*`, `bff_clients`) `[C]`; whether AWBMS replaces, keeps or drops them is a step 6, 7 and 8 matter. It decides whether Group B1 is workable without an AWBMS-owned sign-in page.
 - **Whether admin paths enter the compatibility boundary** (`OD-03` is closed; extending its boundary needs a new decision; [PRD §2](AWBMS-PRD.md#2-v1-release-boundary)). Not decided here.
 - **The shape of the operator command line** (`REQ-083`, Should).
