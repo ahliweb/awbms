@@ -37,6 +37,14 @@ trusted.
 | Document | Status | Purpose |
 |---|---|---|
 | [AWBMS domain and verification algorithm specification](specs/AWBMS-ALGORITHM-SPECIFICATION.md) | DRAFT / PROPOSED · v0.1.3 · 2026-12-08 (directions decided in ADR-0016; `X-01`…`X-22` applied to the ERD and the matrix) | `#106`: 22 testable algorithms `ALG-01`…`ALG-22` (request pipeline, admission control, tenant resolution, authorisation, audit and outbox, sign-in and sessions, machine credentials, role grants and separation of duties, operator and import grants, idempotency, outbox and jobs, retention and legal hold, restore gate, subject requests, newsletter, custom domains, provider callbacks, tenant lifecycle), parameters, proposed answers to `F-13`, `F-14` and `F-16`, four owner decision groups and findings on earlier drafts; decides nothing, no code |
+| [AWBMS step 8 contracts: OpenAPI, AsyncAPI, mock and consumer obligations](specs/AWBMS-CONTRACTS-STEP-8.md) | DRAFT / PROPOSED · v0.1.0 · 2026-12-08 | `#107`: coverage per capability and wave (`complete` and `outline`), mapping of the algorithm outcomes to HTTP status and the stable `ApiError` taxonomy, idempotency, limits and tenant carriers, compatibility policy for the 15 consumer paths, consumer obligations of ADR-0013 group B, mock and `SC-2` plan, operator command line (`REQ-083`), events, findings `F8-01`…`F8-14` and four owner decision groups; decides nothing, no code |
+
+### Contracts (Stage 2, step 8)
+
+| File | Status | Purpose |
+|---|---|---|
+| [`contracts/awbms/openapi/awbms-api.openapi.yaml`](../contracts/awbms/openapi/awbms-api.openapi.yaml) | DRAFT / PROPOSED · v0.1.0-draft · 2026-12-08 | `#107`: OpenAPI 3.1 contract of the AWBMS HTTP API; the 15 AWCMS-Astro consumer paths and wave 1 are complete with synthetic examples, wave 2 and the rest of wave 3 are outline; permission, admission class, idempotency, trace and consumer obligations on every operation |
+| [`contracts/awbms/asyncapi/awbms-events.asyncapi.yaml`](../contracts/awbms/asyncapi/awbms-events.asyncapi.yaml) | DRAFT / PROPOSED · v0.1.0-draft · 2026-12-08 | `#107`: AsyncAPI 3.0 contract of the transactional-outbox events (envelope, privacy class, producers and consumers, at-least-once and deduplication semantics) |
 
 ### Research (non-binding)
 

@@ -1,0 +1,1993 @@
+# AWBMS event contract (AsyncAPI 3.0) - DRAFT / PROPOSED, step 8, tracker #107.
+# Companion: docs/specs/AWBMS-CONTRACTS-STEP-8.md. Decides nothing; awaits owner approval.
+# Internal transactional-outbox events; example data is synthetic.
+asyncapi: 3.0.0
+info:
+  title: AWBMS domain events
+  version: 0.1.0-draft
+  summary: Draft event contract of the AWBMS transactional outbox (step 8). Proposed; decides nothing.
+  description: |-
+    DRAFT / PROPOSED (step 8, tracker #107). Events are written to the transactional outbox in the business transaction (REQ-033) and delivered at least once to declared in-process consumers by the worker (REQ-034, ALG-13). They are internal: there is no external broker, subscription endpoint or webhook in v1, so this file declares no server.
+
+    Semantics: (1) at-least-once delivery, deduplicated by the stable envelope id per consumer; (2) ordering is guaranteed only through dispatch order per tenant (seq) and fan-out insertion order per aggregate; execution order is not guaranteed, so a consumer that needs order compares aggregateVersion in the payload and ignores a stale event; (3) a failed delivery is retried 8 times with full-jitter backoff (PRM-10) and then dead-lettered, visible to operators, replayable only by an audited operator command; (4) a payload never carries a secret, an address or free text: a one-time secret travels sealed (privacy class C) and a person is an opaque reference; (5) payload at most 64 KiB (PRM-22), validated at write.
+
+    Audit-only events (not outbox): identity.sign-in.succeeded, identity.principal.locked, identity.principal.unlocked, identity.second-factor.succeeded, identity.password.reset, identity.password.changed, identity.invitation.accepted, operator.grant.requested, operator.grant.approved, operator.grant.revoked, lifecycle.purge.run, lifecycle.recompute.run. They are rows of audit_events and are not published here.
+
+    All example data is synthetic.
+  license:
+    name: MIT
+    identifier: MIT
+  x-awbms-document:
+    step: 8
+    tracker: https://github.com/ahliweb/awbms/issues/107
+    companion: docs/specs/AWBMS-CONTRACTS-STEP-8.md
+    status: DRAFT / PROPOSED
+defaultContentType: application/json
+channels:
+  identityResetRequested:
+    address: awbms.identity.reset.requested
+    description: A password reset was requested for an active principal. The email worker builds the message after
+      commit; the link uses the tenant primary verified domain (PRQ-10).
+    messages:
+      IdentityResetRequested:
+        $ref: '#/components/messages/IdentityResetRequested'
+    x-awbms-origin: documented
+    x-awbms-module: identity_access
+    x-awbms-schema-version: 1
+    x-awbms-privacy-class: C
+    x-awbms-aggregate-type: principal
+    x-awbms-producer-alg:
+    - ALG-06
+    - ALG-05
+    x-awbms-trace:
+      req:
+      - REQ-070
+      - REQ-033
+      alg:
+      - ALG-06
+      - ALG-05
+  identityInvitationIssued:
+    address: awbms.identity.invitation.issued
+    description: An invitation was issued (principal invite, or the initial administrator at provisioning). The
+      token is sealed.
+    messages:
+      IdentityInvitationIssued:
+        $ref: '#/components/messages/IdentityInvitationIssued'
+    x-awbms-origin: documented
+    x-awbms-module: identity_access
+    x-awbms-schema-version: 1
+    x-awbms-privacy-class: C
+    x-awbms-aggregate-type: invitation
+    x-awbms-producer-alg:
+    - ALG-06
+    - ALG-05
+    x-awbms-trace:
+      req:
+      - REQ-003
+      - REQ-070
+      alg:
+      - ALG-06
+      - ALG-05
+  identityRoleGranted:
+    address: awbms.identity.role.granted
+    description: A role assignment became effective, after approval or directly for a role without privileged keys.
+    messages:
+      IdentityRoleGranted:
+        $ref: '#/components/messages/IdentityRoleGranted'
+    x-awbms-origin: documented
+    x-awbms-module: identity_access
+    x-awbms-schema-version: 1
+    x-awbms-privacy-class: I
+    x-awbms-aggregate-type: principal
+    x-awbms-producer-alg:
+    - ALG-10
+    - ALG-05
+    x-awbms-trace:
+      req:
+      - REQ-017
+      - REQ-018
+      alg:
+      - ALG-10
+      - ALG-05
+  identityApproverMissing:
+    address: awbms.identity.approver.missing
+    description: A privileged role grant was requested while no second holder of role.approve exists; raises an
+      onboarding task (ADR-0015 group C).
+    messages:
+      IdentityApproverMissing:
+        $ref: '#/components/messages/IdentityApproverMissing'
+    x-awbms-origin: documented
+    x-awbms-module: identity_access
+    x-awbms-schema-version: 1
+    x-awbms-privacy-class: I
+    x-awbms-aggregate-type: role
+    x-awbms-producer-alg:
+    - ALG-10
+    x-awbms-trace:
+      req:
+      - REQ-018
+      alg:
+      - ALG-10
+  tenantStatusChanged:
+    address: awbms.tenant.status.changed
+    description: The tenant status changed by an operator command (provision, suspend, reactivate, offboard). Drives
+      the edge cache purge (PRQ-02).
+    messages:
+      TenantStatusChanged:
+        $ref: '#/components/messages/TenantStatusChanged'
+    x-awbms-origin: documented
+    x-awbms-module: tenant_admin
+    x-awbms-schema-version: 1
+    x-awbms-privacy-class: I
+    x-awbms-aggregate-type: tenant
+    x-awbms-producer-alg:
+    - ALG-21
+    - ALG-11
+    x-awbms-trace:
+      req:
+      - REQ-003
+      - REQ-004
+      alg:
+      - ALG-21
+      - ALG-11
+  tenantOffboardingStarted:
+    address: awbms.tenant.offboarding.started
+    description: Offboarding began. Enqueues the export job that sends tenant administrators a single-use link;
+      the operator never reads content (PPRQ-16).
+    messages:
+      TenantOffboardingStarted:
+        $ref: '#/components/messages/TenantOffboardingStarted'
+    x-awbms-origin: documented
+    x-awbms-module: tenant_admin
+    x-awbms-schema-version: 1
+    x-awbms-privacy-class: I
+    x-awbms-aggregate-type: tenant
+    x-awbms-producer-alg:
+    - ALG-21
+    x-awbms-trace:
+      req:
+      - REQ-041
+      alg:
+      - ALG-21
+  tenantDomainVerified:
+    address: awbms.tenant.domain.verified
+    description: A custom domain proved control and became verified.
+    messages:
+      TenantDomainVerified:
+        $ref: '#/components/messages/TenantDomainVerified'
+    x-awbms-origin: documented
+    x-awbms-module: tenant_domain
+    x-awbms-schema-version: 1
+    x-awbms-privacy-class: I
+    x-awbms-aggregate-type: domain
+    x-awbms-producer-alg:
+    - ALG-19
+    x-awbms-trace:
+      req:
+      - REQ-046
+      alg:
+      - ALG-19
+  tenantDomainDeactivated:
+    address: awbms.tenant.domain.deactivated
+    description: A domain was deactivated, including by re-verification exhaustion. ALG-19 says an outbox event
+      is written but names none; this name is proposed.
+    messages:
+      TenantDomainDeactivated:
+        $ref: '#/components/messages/TenantDomainDeactivated'
+    x-awbms-origin: proposed
+    x-awbms-module: tenant_domain
+    x-awbms-schema-version: 1
+    x-awbms-privacy-class: I
+    x-awbms-aggregate-type: domain
+    x-awbms-producer-alg:
+    - ALG-19
+    x-awbms-trace:
+      req:
+      - REQ-046
+      alg:
+      - ALG-19
+  lifecycleRequestReceived:
+    address: awbms.lifecycle.request.received
+    description: A data-subject request was recorded. The subject is an opaque reference held in the table, never
+      in the payload (PPRQ-03).
+    messages:
+      LifecycleRequestReceived:
+        $ref: '#/components/messages/LifecycleRequestReceived'
+    x-awbms-origin: documented
+    x-awbms-module: data_lifecycle
+    x-awbms-schema-version: 1
+    x-awbms-privacy-class: I
+    x-awbms-aggregate-type: subject_request
+    x-awbms-producer-alg:
+    - ALG-17
+    x-awbms-trace:
+      req:
+      - REQ-043
+      - REQ-085
+      alg:
+      - ALG-17
+  lifecycleHoldPlaced:
+    address: awbms.lifecycle.hold.placed
+    description: A legal hold was placed; the expansion and refresh job follows (ADR-0016 group D).
+    messages:
+      LifecycleHoldPlaced:
+        $ref: '#/components/messages/LifecycleHoldPlaced'
+    x-awbms-origin: documented
+    x-awbms-module: data_lifecycle
+    x-awbms-schema-version: 1
+    x-awbms-privacy-class: I
+    x-awbms-aggregate-type: legal_hold
+    x-awbms-producer-alg:
+    - ALG-15
+    x-awbms-trace:
+      req:
+      - REQ-042
+      alg:
+      - ALG-15
+  lifecycleErasureCompleted:
+    address: awbms.lifecycle.erasure.completed
+    description: An erasure finished; counts only.
+    messages:
+      LifecycleErasureCompleted:
+        $ref: '#/components/messages/LifecycleErasureCompleted'
+    x-awbms-origin: documented
+    x-awbms-module: data_lifecycle
+    x-awbms-schema-version: 1
+    x-awbms-privacy-class: I
+    x-awbms-aggregate-type: subject_request
+    x-awbms-producer-alg:
+    - ALG-15
+    - ALG-17
+    x-awbms-trace:
+      req:
+      - REQ-043
+      alg:
+      - ALG-15
+      - ALG-17
+  newsletterConfirmationRequested:
+    address: awbms.newsletter.confirmation.requested
+    description: A confirmation message must be sent. The address is read by the worker from the subscriber row,
+      not carried here.
+    messages:
+      NewsletterConfirmationRequested:
+        $ref: '#/components/messages/NewsletterConfirmationRequested'
+    x-awbms-origin: documented
+    x-awbms-module: newsletter
+    x-awbms-schema-version: 1
+    x-awbms-privacy-class: C
+    x-awbms-aggregate-type: subscriber
+    x-awbms-producer-alg:
+    - ALG-18
+    x-awbms-trace:
+      req:
+      - REQ-065
+      - REQ-070
+      alg:
+      - ALG-18
+  newsletterSubscriberConfirmed:
+    address: awbms.newsletter.subscriber.confirmed
+    description: Double opt-in completed (consent_at written).
+    messages:
+      NewsletterSubscriberConfirmed:
+        $ref: '#/components/messages/NewsletterSubscriberConfirmed'
+    x-awbms-origin: documented
+    x-awbms-module: newsletter
+    x-awbms-schema-version: 1
+    x-awbms-privacy-class: I
+    x-awbms-aggregate-type: subscriber
+    x-awbms-producer-alg:
+    - ALG-18
+    x-awbms-trace:
+      req:
+      - REQ-065
+      - REQ-069
+      alg:
+      - ALG-18
+  newsletterSubscriberUnsubscribed:
+    address: awbms.newsletter.subscriber.unsubscribed
+    description: Unsubscribed; mailing stops within 60 seconds (PRM-15).
+    messages:
+      NewsletterSubscriberUnsubscribed:
+        $ref: '#/components/messages/NewsletterSubscriberUnsubscribed'
+    x-awbms-origin: documented
+    x-awbms-module: newsletter
+    x-awbms-schema-version: 1
+    x-awbms-privacy-class: I
+    x-awbms-aggregate-type: subscriber
+    x-awbms-producer-alg:
+    - ALG-18
+    x-awbms-trace:
+      req:
+      - REQ-069
+      alg:
+      - ALG-18
+  emailProviderEventReceived:
+    address: awbms.email.provider-event.received
+    description: A verified provider callback was stored once. The consumer turns a permanent bounce or a complaint
+      into a suppression keyed by a keyed address hash (REQ-071).
+    messages:
+      EmailProviderEventReceived:
+        $ref: '#/components/messages/EmailProviderEventReceived'
+    x-awbms-origin: documented
+    x-awbms-module: email
+    x-awbms-schema-version: 1
+    x-awbms-privacy-class: I
+    x-awbms-aggregate-type: provider_event
+    x-awbms-producer-alg:
+    - ALG-20
+    x-awbms-trace:
+      req:
+      - REQ-071
+      alg:
+      - ALG-20
+  blogPostPublished:
+    address: awbms.blog.post.published
+    description: A post was published. Not named in the algorithm specification; proposed because REQ-057 needs
+      an index and cache effect that follows commit.
+    messages:
+      BlogPostPublished:
+        $ref: '#/components/messages/BlogPostPublished'
+    x-awbms-origin: proposed
+    x-awbms-module: blog_content
+    x-awbms-schema-version: 1
+    x-awbms-privacy-class: I
+    x-awbms-aggregate-type: blog_post
+    x-awbms-producer-alg:
+    - ALG-05
+    x-awbms-trace:
+      req:
+      - REQ-055
+      - REQ-057
+      alg:
+      - ALG-05
+  blogPostUnpublished:
+    address: awbms.blog.post.unpublished
+    description: A post was unpublished; the search copy and edge entries must disappear within 60 seconds (PRM-16).
+    messages:
+      BlogPostUnpublished:
+        $ref: '#/components/messages/BlogPostUnpublished'
+    x-awbms-origin: proposed
+    x-awbms-module: blog_content
+    x-awbms-schema-version: 1
+    x-awbms-privacy-class: I
+    x-awbms-aggregate-type: blog_post
+    x-awbms-producer-alg:
+    - ALG-05
+    x-awbms-trace:
+      req:
+      - REQ-057
+      alg:
+      - ALG-05
+operations:
+  publishIdentityResetRequested:
+    action: send
+    channel:
+      $ref: '#/channels/identityResetRequested'
+    summary: 'Producer: identity_access writes identity.reset.requested to the outbox in the business transaction'
+    description: Written by ALG-05 in the same transaction as the change it describes (REQ-033). Producers are in-process
+      modules, not network clients.
+    messages:
+    - $ref: '#/channels/identityResetRequested/messages/IdentityResetRequested'
+    x-awbms-trace:
+      req:
+      - REQ-033
+      - REQ-070
+      - REQ-033
+      alg:
+      - ALG-06
+      - ALG-05
+  consumeIdentityResetRequestedEmailSendResetMessage:
+    action: receive
+    channel:
+      $ref: '#/channels/identityResetRequested'
+    summary: Consumer email.send-reset-message
+    messages:
+    - $ref: '#/channels/identityResetRequested/messages/IdentityResetRequested'
+    description: Delivered at least once as one job per declared consumer (ALG-13). The consumer inserts (consumer,
+      id) into event_consumer_effects in the same transaction as its effect; a duplicate is a key conflict and a
+      no-op. It performs no provider I/O inside that transaction (AD-15).
+    x-awbms-consumer: email.send-reset-message
+    x-awbms-trace:
+      req:
+      - REQ-034
+      - REQ-070
+      - REQ-033
+      alg:
+      - ALG-13
+  publishIdentityInvitationIssued:
+    action: send
+    channel:
+      $ref: '#/channels/identityInvitationIssued'
+    summary: 'Producer: identity_access writes identity.invitation.issued to the outbox in the business transaction'
+    description: Written by ALG-05 in the same transaction as the change it describes (REQ-033). Producers are in-process
+      modules, not network clients.
+    messages:
+    - $ref: '#/channels/identityInvitationIssued/messages/IdentityInvitationIssued'
+    x-awbms-trace:
+      req:
+      - REQ-033
+      - REQ-003
+      - REQ-070
+      alg:
+      - ALG-06
+      - ALG-05
+  consumeIdentityInvitationIssuedEmailSendInvitation:
+    action: receive
+    channel:
+      $ref: '#/channels/identityInvitationIssued'
+    summary: Consumer email.send-invitation
+    messages:
+    - $ref: '#/channels/identityInvitationIssued/messages/IdentityInvitationIssued'
+    description: Delivered at least once as one job per declared consumer (ALG-13). The consumer inserts (consumer,
+      id) into event_consumer_effects in the same transaction as its effect; a duplicate is a key conflict and a
+      no-op. It performs no provider I/O inside that transaction (AD-15).
+    x-awbms-consumer: email.send-invitation
+    x-awbms-trace:
+      req:
+      - REQ-034
+      - REQ-003
+      - REQ-070
+      alg:
+      - ALG-13
+  publishIdentityRoleGranted:
+    action: send
+    channel:
+      $ref: '#/channels/identityRoleGranted'
+    summary: 'Producer: identity_access writes identity.role.granted to the outbox in the business transaction'
+    description: Written by ALG-05 in the same transaction as the change it describes (REQ-033). Producers are in-process
+      modules, not network clients.
+    messages:
+    - $ref: '#/channels/identityRoleGranted/messages/IdentityRoleGranted'
+    x-awbms-trace:
+      req:
+      - REQ-033
+      - REQ-017
+      - REQ-018
+      alg:
+      - ALG-10
+      - ALG-05
+  consumeIdentityRoleGrantedAccessAuditProjection:
+    action: receive
+    channel:
+      $ref: '#/channels/identityRoleGranted'
+    summary: Consumer access.audit-projection
+    messages:
+    - $ref: '#/channels/identityRoleGranted/messages/IdentityRoleGranted'
+    description: Delivered at least once as one job per declared consumer (ALG-13). The consumer inserts (consumer,
+      id) into event_consumer_effects in the same transaction as its effect; a duplicate is a key conflict and a
+      no-op. It performs no provider I/O inside that transaction (AD-15).
+    x-awbms-consumer: access.audit-projection
+    x-awbms-trace:
+      req:
+      - REQ-034
+      - REQ-017
+      - REQ-018
+      alg:
+      - ALG-13
+  publishIdentityApproverMissing:
+    action: send
+    channel:
+      $ref: '#/channels/identityApproverMissing'
+    summary: 'Producer: identity_access writes identity.approver.missing to the outbox in the business transaction'
+    description: Written by ALG-05 in the same transaction as the change it describes (REQ-033). Producers are in-process
+      modules, not network clients.
+    messages:
+    - $ref: '#/channels/identityApproverMissing/messages/IdentityApproverMissing'
+    x-awbms-trace:
+      req:
+      - REQ-033
+      - REQ-018
+      alg:
+      - ALG-10
+  consumeIdentityApproverMissingTenantOnboardingTask:
+    action: receive
+    channel:
+      $ref: '#/channels/identityApproverMissing'
+    summary: Consumer tenant.onboarding-task
+    messages:
+    - $ref: '#/channels/identityApproverMissing/messages/IdentityApproverMissing'
+    description: Delivered at least once as one job per declared consumer (ALG-13). The consumer inserts (consumer,
+      id) into event_consumer_effects in the same transaction as its effect; a duplicate is a key conflict and a
+      no-op. It performs no provider I/O inside that transaction (AD-15).
+    x-awbms-consumer: tenant.onboarding-task
+    x-awbms-trace:
+      req:
+      - REQ-034
+      - REQ-018
+      alg:
+      - ALG-13
+  publishTenantStatusChanged:
+    action: send
+    channel:
+      $ref: '#/channels/tenantStatusChanged'
+    summary: 'Producer: tenant_admin writes tenant.status.changed to the outbox in the business transaction'
+    description: Written by ALG-05 in the same transaction as the change it describes (REQ-033). Producers are in-process
+      modules, not network clients.
+    messages:
+    - $ref: '#/channels/tenantStatusChanged/messages/TenantStatusChanged'
+    x-awbms-trace:
+      req:
+      - REQ-033
+      - REQ-003
+      - REQ-004
+      alg:
+      - ALG-21
+      - ALG-11
+  consumeTenantStatusChangedEdgeCachePurge:
+    action: receive
+    channel:
+      $ref: '#/channels/tenantStatusChanged'
+    summary: Consumer edge.cache-purge
+    messages:
+    - $ref: '#/channels/tenantStatusChanged/messages/TenantStatusChanged'
+    description: Delivered at least once as one job per declared consumer (ALG-13). The consumer inserts (consumer,
+      id) into event_consumer_effects in the same transaction as its effect; a duplicate is a key conflict and a
+      no-op. It performs no provider I/O inside that transaction (AD-15).
+    x-awbms-consumer: edge.cache-purge
+    x-awbms-trace:
+      req:
+      - REQ-034
+      - REQ-003
+      - REQ-004
+      alg:
+      - ALG-13
+  consumeTenantStatusChangedAccessRevocationLedger:
+    action: receive
+    channel:
+      $ref: '#/channels/tenantStatusChanged'
+    summary: Consumer access.revocation-ledger
+    messages:
+    - $ref: '#/channels/tenantStatusChanged/messages/TenantStatusChanged'
+    description: Delivered at least once as one job per declared consumer (ALG-13). The consumer inserts (consumer,
+      id) into event_consumer_effects in the same transaction as its effect; a duplicate is a key conflict and a
+      no-op. It performs no provider I/O inside that transaction (AD-15).
+    x-awbms-consumer: access.revocation-ledger
+    x-awbms-trace:
+      req:
+      - REQ-034
+      - REQ-003
+      - REQ-004
+      alg:
+      - ALG-13
+  publishTenantOffboardingStarted:
+    action: send
+    channel:
+      $ref: '#/channels/tenantOffboardingStarted'
+    summary: 'Producer: tenant_admin writes tenant.offboarding.started to the outbox in the business transaction'
+    description: Written by ALG-05 in the same transaction as the change it describes (REQ-033). Producers are in-process
+      modules, not network clients.
+    messages:
+    - $ref: '#/channels/tenantOffboardingStarted/messages/TenantOffboardingStarted'
+    x-awbms-trace:
+      req:
+      - REQ-033
+      - REQ-041
+      alg:
+      - ALG-21
+  consumeTenantOffboardingStartedTenantExport:
+    action: receive
+    channel:
+      $ref: '#/channels/tenantOffboardingStarted'
+    summary: Consumer tenant.export
+    messages:
+    - $ref: '#/channels/tenantOffboardingStarted/messages/TenantOffboardingStarted'
+    description: Delivered at least once as one job per declared consumer (ALG-13). The consumer inserts (consumer,
+      id) into event_consumer_effects in the same transaction as its effect; a duplicate is a key conflict and a
+      no-op. It performs no provider I/O inside that transaction (AD-15).
+    x-awbms-consumer: tenant.export
+    x-awbms-trace:
+      req:
+      - REQ-034
+      - REQ-041
+      alg:
+      - ALG-13
+  publishTenantDomainVerified:
+    action: send
+    channel:
+      $ref: '#/channels/tenantDomainVerified'
+    summary: 'Producer: tenant_domain writes tenant.domain.verified to the outbox in the business transaction'
+    description: Written by ALG-05 in the same transaction as the change it describes (REQ-033). Producers are in-process
+      modules, not network clients.
+    messages:
+    - $ref: '#/channels/tenantDomainVerified/messages/TenantDomainVerified'
+    x-awbms-trace:
+      req:
+      - REQ-033
+      - REQ-046
+      alg:
+      - ALG-19
+  consumeTenantDomainVerifiedEdgeCachePurge:
+    action: receive
+    channel:
+      $ref: '#/channels/tenantDomainVerified'
+    summary: Consumer edge.cache-purge
+    messages:
+    - $ref: '#/channels/tenantDomainVerified/messages/TenantDomainVerified'
+    description: Delivered at least once as one job per declared consumer (ALG-13). The consumer inserts (consumer,
+      id) into event_consumer_effects in the same transaction as its effect; a duplicate is a key conflict and a
+      no-op. It performs no provider I/O inside that transaction (AD-15).
+    x-awbms-consumer: edge.cache-purge
+    x-awbms-trace:
+      req:
+      - REQ-034
+      - REQ-046
+      alg:
+      - ALG-13
+  publishTenantDomainDeactivated:
+    action: send
+    channel:
+      $ref: '#/channels/tenantDomainDeactivated'
+    summary: 'Producer: tenant_domain writes tenant.domain.deactivated to the outbox in the business transaction'
+    description: Written by ALG-05 in the same transaction as the change it describes (REQ-033). Producers are in-process
+      modules, not network clients.
+    messages:
+    - $ref: '#/channels/tenantDomainDeactivated/messages/TenantDomainDeactivated'
+    x-awbms-trace:
+      req:
+      - REQ-033
+      - REQ-046
+      alg:
+      - ALG-19
+  consumeTenantDomainDeactivatedEdgeCachePurge:
+    action: receive
+    channel:
+      $ref: '#/channels/tenantDomainDeactivated'
+    summary: Consumer edge.cache-purge
+    messages:
+    - $ref: '#/channels/tenantDomainDeactivated/messages/TenantDomainDeactivated'
+    description: Delivered at least once as one job per declared consumer (ALG-13). The consumer inserts (consumer,
+      id) into event_consumer_effects in the same transaction as its effect; a duplicate is a key conflict and a
+      no-op. It performs no provider I/O inside that transaction (AD-15).
+    x-awbms-consumer: edge.cache-purge
+    x-awbms-trace:
+      req:
+      - REQ-034
+      - REQ-046
+      alg:
+      - ALG-13
+  publishLifecycleRequestReceived:
+    action: send
+    channel:
+      $ref: '#/channels/lifecycleRequestReceived'
+    summary: 'Producer: data_lifecycle writes lifecycle.request.received to the outbox in the business transaction'
+    description: Written by ALG-05 in the same transaction as the change it describes (REQ-033). Producers are in-process
+      modules, not network clients.
+    messages:
+    - $ref: '#/channels/lifecycleRequestReceived/messages/LifecycleRequestReceived'
+    x-awbms-trace:
+      req:
+      - REQ-033
+      - REQ-043
+      - REQ-085
+      alg:
+      - ALG-17
+  consumeLifecycleRequestReceivedLifecycleVerificationMail:
+    action: receive
+    channel:
+      $ref: '#/channels/lifecycleRequestReceived'
+    summary: Consumer lifecycle.verification-mail
+    messages:
+    - $ref: '#/channels/lifecycleRequestReceived/messages/LifecycleRequestReceived'
+    description: Delivered at least once as one job per declared consumer (ALG-13). The consumer inserts (consumer,
+      id) into event_consumer_effects in the same transaction as its effect; a duplicate is a key conflict and a
+      no-op. It performs no provider I/O inside that transaction (AD-15).
+    x-awbms-consumer: lifecycle.verification-mail
+    x-awbms-trace:
+      req:
+      - REQ-034
+      - REQ-043
+      - REQ-085
+      alg:
+      - ALG-13
+  consumeLifecycleRequestReceivedLifecycleDeadlineWatch:
+    action: receive
+    channel:
+      $ref: '#/channels/lifecycleRequestReceived'
+    summary: Consumer lifecycle.deadline-watch
+    messages:
+    - $ref: '#/channels/lifecycleRequestReceived/messages/LifecycleRequestReceived'
+    description: Delivered at least once as one job per declared consumer (ALG-13). The consumer inserts (consumer,
+      id) into event_consumer_effects in the same transaction as its effect; a duplicate is a key conflict and a
+      no-op. It performs no provider I/O inside that transaction (AD-15).
+    x-awbms-consumer: lifecycle.deadline-watch
+    x-awbms-trace:
+      req:
+      - REQ-034
+      - REQ-043
+      - REQ-085
+      alg:
+      - ALG-13
+  publishLifecycleHoldPlaced:
+    action: send
+    channel:
+      $ref: '#/channels/lifecycleHoldPlaced'
+    summary: 'Producer: data_lifecycle writes lifecycle.hold.placed to the outbox in the business transaction'
+    description: Written by ALG-05 in the same transaction as the change it describes (REQ-033). Producers are in-process
+      modules, not network clients.
+    messages:
+    - $ref: '#/channels/lifecycleHoldPlaced/messages/LifecycleHoldPlaced'
+    x-awbms-trace:
+      req:
+      - REQ-033
+      - REQ-042
+      alg:
+      - ALG-15
+  consumeLifecycleHoldPlacedLifecycleHoldExpansion:
+    action: receive
+    channel:
+      $ref: '#/channels/lifecycleHoldPlaced'
+    summary: Consumer lifecycle.hold-expansion
+    messages:
+    - $ref: '#/channels/lifecycleHoldPlaced/messages/LifecycleHoldPlaced'
+    description: Delivered at least once as one job per declared consumer (ALG-13). The consumer inserts (consumer,
+      id) into event_consumer_effects in the same transaction as its effect; a duplicate is a key conflict and a
+      no-op. It performs no provider I/O inside that transaction (AD-15).
+    x-awbms-consumer: lifecycle.hold-expansion
+    x-awbms-trace:
+      req:
+      - REQ-034
+      - REQ-042
+      alg:
+      - ALG-13
+  publishLifecycleErasureCompleted:
+    action: send
+    channel:
+      $ref: '#/channels/lifecycleErasureCompleted'
+    summary: 'Producer: data_lifecycle writes lifecycle.erasure.completed to the outbox in the business transaction'
+    description: Written by ALG-05 in the same transaction as the change it describes (REQ-033). Producers are in-process
+      modules, not network clients.
+    messages:
+    - $ref: '#/channels/lifecycleErasureCompleted/messages/LifecycleErasureCompleted'
+    x-awbms-trace:
+      req:
+      - REQ-033
+      - REQ-043
+      alg:
+      - ALG-15
+      - ALG-17
+  consumeLifecycleErasureCompletedEdgeCachePurge:
+    action: receive
+    channel:
+      $ref: '#/channels/lifecycleErasureCompleted'
+    summary: Consumer edge.cache-purge
+    messages:
+    - $ref: '#/channels/lifecycleErasureCompleted/messages/LifecycleErasureCompleted'
+    description: Delivered at least once as one job per declared consumer (ALG-13). The consumer inserts (consumer,
+      id) into event_consumer_effects in the same transaction as its effect; a duplicate is a key conflict and a
+      no-op. It performs no provider I/O inside that transaction (AD-15).
+    x-awbms-consumer: edge.cache-purge
+    x-awbms-trace:
+      req:
+      - REQ-034
+      - REQ-043
+      alg:
+      - ALG-13
+  consumeLifecycleErasureCompletedSearchDocumentRemoval:
+    action: receive
+    channel:
+      $ref: '#/channels/lifecycleErasureCompleted'
+    summary: Consumer search.document-removal
+    messages:
+    - $ref: '#/channels/lifecycleErasureCompleted/messages/LifecycleErasureCompleted'
+    description: Delivered at least once as one job per declared consumer (ALG-13). The consumer inserts (consumer,
+      id) into event_consumer_effects in the same transaction as its effect; a duplicate is a key conflict and a
+      no-op. It performs no provider I/O inside that transaction (AD-15).
+    x-awbms-consumer: search.document-removal
+    x-awbms-trace:
+      req:
+      - REQ-034
+      - REQ-043
+      alg:
+      - ALG-13
+  publishNewsletterConfirmationRequested:
+    action: send
+    channel:
+      $ref: '#/channels/newsletterConfirmationRequested'
+    summary: 'Producer: newsletter writes newsletter.confirmation.requested to the outbox in the business transaction'
+    description: Written by ALG-05 in the same transaction as the change it describes (REQ-033). Producers are in-process
+      modules, not network clients.
+    messages:
+    - $ref: '#/channels/newsletterConfirmationRequested/messages/NewsletterConfirmationRequested'
+    x-awbms-trace:
+      req:
+      - REQ-033
+      - REQ-065
+      - REQ-070
+      alg:
+      - ALG-18
+  consumeNewsletterConfirmationRequestedEmailSendNewsletterConfirmation:
+    action: receive
+    channel:
+      $ref: '#/channels/newsletterConfirmationRequested'
+    summary: Consumer email.send-newsletter-confirmation
+    messages:
+    - $ref: '#/channels/newsletterConfirmationRequested/messages/NewsletterConfirmationRequested'
+    description: Delivered at least once as one job per declared consumer (ALG-13). The consumer inserts (consumer,
+      id) into event_consumer_effects in the same transaction as its effect; a duplicate is a key conflict and a
+      no-op. It performs no provider I/O inside that transaction (AD-15).
+    x-awbms-consumer: email.send-newsletter-confirmation
+    x-awbms-trace:
+      req:
+      - REQ-034
+      - REQ-065
+      - REQ-070
+      alg:
+      - ALG-13
+  publishNewsletterSubscriberConfirmed:
+    action: send
+    channel:
+      $ref: '#/channels/newsletterSubscriberConfirmed'
+    summary: 'Producer: newsletter writes newsletter.subscriber.confirmed to the outbox in the business transaction'
+    description: Written by ALG-05 in the same transaction as the change it describes (REQ-033). Producers are in-process
+      modules, not network clients.
+    messages:
+    - $ref: '#/channels/newsletterSubscriberConfirmed/messages/NewsletterSubscriberConfirmed'
+    x-awbms-trace:
+      req:
+      - REQ-033
+      - REQ-065
+      - REQ-069
+      alg:
+      - ALG-18
+  consumeNewsletterSubscriberConfirmedNewsletterConsentProjection:
+    action: receive
+    channel:
+      $ref: '#/channels/newsletterSubscriberConfirmed'
+    summary: Consumer newsletter.consent-projection
+    messages:
+    - $ref: '#/channels/newsletterSubscriberConfirmed/messages/NewsletterSubscriberConfirmed'
+    description: Delivered at least once as one job per declared consumer (ALG-13). The consumer inserts (consumer,
+      id) into event_consumer_effects in the same transaction as its effect; a duplicate is a key conflict and a
+      no-op. It performs no provider I/O inside that transaction (AD-15).
+    x-awbms-consumer: newsletter.consent-projection
+    x-awbms-trace:
+      req:
+      - REQ-034
+      - REQ-065
+      - REQ-069
+      alg:
+      - ALG-13
+  publishNewsletterSubscriberUnsubscribed:
+    action: send
+    channel:
+      $ref: '#/channels/newsletterSubscriberUnsubscribed'
+    summary: 'Producer: newsletter writes newsletter.subscriber.unsubscribed to the outbox in the business transaction'
+    description: Written by ALG-05 in the same transaction as the change it describes (REQ-033). Producers are in-process
+      modules, not network clients.
+    messages:
+    - $ref: '#/channels/newsletterSubscriberUnsubscribed/messages/NewsletterSubscriberUnsubscribed'
+    x-awbms-trace:
+      req:
+      - REQ-033
+      - REQ-069
+      alg:
+      - ALG-18
+  consumeNewsletterSubscriberUnsubscribedEmailCancelQueuedMail:
+    action: receive
+    channel:
+      $ref: '#/channels/newsletterSubscriberUnsubscribed'
+    summary: Consumer email.cancel-queued-mail
+    messages:
+    - $ref: '#/channels/newsletterSubscriberUnsubscribed/messages/NewsletterSubscriberUnsubscribed'
+    description: Delivered at least once as one job per declared consumer (ALG-13). The consumer inserts (consumer,
+      id) into event_consumer_effects in the same transaction as its effect; a duplicate is a key conflict and a
+      no-op. It performs no provider I/O inside that transaction (AD-15).
+    x-awbms-consumer: email.cancel-queued-mail
+    x-awbms-trace:
+      req:
+      - REQ-034
+      - REQ-069
+      alg:
+      - ALG-13
+  publishEmailProviderEventReceived:
+    action: send
+    channel:
+      $ref: '#/channels/emailProviderEventReceived'
+    summary: 'Producer: email writes email.provider-event.received to the outbox in the business transaction'
+    description: Written by ALG-05 in the same transaction as the change it describes (REQ-033). Producers are in-process
+      modules, not network clients.
+    messages:
+    - $ref: '#/channels/emailProviderEventReceived/messages/EmailProviderEventReceived'
+    x-awbms-trace:
+      req:
+      - REQ-033
+      - REQ-071
+      alg:
+      - ALG-20
+  consumeEmailProviderEventReceivedEmailApplySuppression:
+    action: receive
+    channel:
+      $ref: '#/channels/emailProviderEventReceived'
+    summary: Consumer email.apply-suppression
+    messages:
+    - $ref: '#/channels/emailProviderEventReceived/messages/EmailProviderEventReceived'
+    description: Delivered at least once as one job per declared consumer (ALG-13). The consumer inserts (consumer,
+      id) into event_consumer_effects in the same transaction as its effect; a duplicate is a key conflict and a
+      no-op. It performs no provider I/O inside that transaction (AD-15).
+    x-awbms-consumer: email.apply-suppression
+    x-awbms-trace:
+      req:
+      - REQ-034
+      - REQ-071
+      alg:
+      - ALG-13
+  publishBlogPostPublished:
+    action: send
+    channel:
+      $ref: '#/channels/blogPostPublished'
+    summary: 'Producer: blog_content writes blog.post.published to the outbox in the business transaction'
+    description: Written by ALG-05 in the same transaction as the change it describes (REQ-033). Producers are in-process
+      modules, not network clients.
+    messages:
+    - $ref: '#/channels/blogPostPublished/messages/BlogPostPublished'
+    x-awbms-trace:
+      req:
+      - REQ-033
+      - REQ-055
+      - REQ-057
+      alg:
+      - ALG-05
+  consumeBlogPostPublishedSearchIndexDocument:
+    action: receive
+    channel:
+      $ref: '#/channels/blogPostPublished'
+    summary: Consumer search.index-document
+    messages:
+    - $ref: '#/channels/blogPostPublished/messages/BlogPostPublished'
+    description: Delivered at least once as one job per declared consumer (ALG-13). The consumer inserts (consumer,
+      id) into event_consumer_effects in the same transaction as its effect; a duplicate is a key conflict and a
+      no-op. It performs no provider I/O inside that transaction (AD-15).
+    x-awbms-consumer: search.index-document
+    x-awbms-trace:
+      req:
+      - REQ-034
+      - REQ-055
+      - REQ-057
+      alg:
+      - ALG-13
+  consumeBlogPostPublishedEdgeCachePurge:
+    action: receive
+    channel:
+      $ref: '#/channels/blogPostPublished'
+    summary: Consumer edge.cache-purge
+    messages:
+    - $ref: '#/channels/blogPostPublished/messages/BlogPostPublished'
+    description: Delivered at least once as one job per declared consumer (ALG-13). The consumer inserts (consumer,
+      id) into event_consumer_effects in the same transaction as its effect; a duplicate is a key conflict and a
+      no-op. It performs no provider I/O inside that transaction (AD-15).
+    x-awbms-consumer: edge.cache-purge
+    x-awbms-trace:
+      req:
+      - REQ-034
+      - REQ-055
+      - REQ-057
+      alg:
+      - ALG-13
+  publishBlogPostUnpublished:
+    action: send
+    channel:
+      $ref: '#/channels/blogPostUnpublished'
+    summary: 'Producer: blog_content writes blog.post.unpublished to the outbox in the business transaction'
+    description: Written by ALG-05 in the same transaction as the change it describes (REQ-033). Producers are in-process
+      modules, not network clients.
+    messages:
+    - $ref: '#/channels/blogPostUnpublished/messages/BlogPostUnpublished'
+    x-awbms-trace:
+      req:
+      - REQ-033
+      - REQ-057
+      alg:
+      - ALG-05
+  consumeBlogPostUnpublishedSearchDocumentRemoval:
+    action: receive
+    channel:
+      $ref: '#/channels/blogPostUnpublished'
+    summary: Consumer search.document-removal
+    messages:
+    - $ref: '#/channels/blogPostUnpublished/messages/BlogPostUnpublished'
+    description: Delivered at least once as one job per declared consumer (ALG-13). The consumer inserts (consumer,
+      id) into event_consumer_effects in the same transaction as its effect; a duplicate is a key conflict and a
+      no-op. It performs no provider I/O inside that transaction (AD-15).
+    x-awbms-consumer: search.document-removal
+    x-awbms-trace:
+      req:
+      - REQ-034
+      - REQ-057
+      alg:
+      - ALG-13
+  consumeBlogPostUnpublishedEdgeCachePurge:
+    action: receive
+    channel:
+      $ref: '#/channels/blogPostUnpublished'
+    summary: Consumer edge.cache-purge
+    messages:
+    - $ref: '#/channels/blogPostUnpublished/messages/BlogPostUnpublished'
+    description: Delivered at least once as one job per declared consumer (ALG-13). The consumer inserts (consumer,
+      id) into event_consumer_effects in the same transaction as its effect; a duplicate is a key conflict and a
+      no-op. It performs no provider I/O inside that transaction (AD-15).
+    x-awbms-consumer: edge.cache-purge
+    x-awbms-trace:
+      req:
+      - REQ-034
+      - REQ-057
+      alg:
+      - ALG-13
+components:
+  schemas:
+    EventEnvelope:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: 'Stable event identifier (outbox_events.id). The deduplication key: a consumer applies an
+            event at most once per (consumer, id).'
+        tenantId:
+          type: string
+          format: uuid
+          description: Tenant of the event. A consumer runs in a tenant-bound transaction for this tenant only.
+        seq:
+          type: integer
+          format: int64
+          description: Per-tenant insertion sequence (UNIQUE (tenant_id, seq)); used only to order dispatch. It
+            orders events of one aggregate only when the producer locked the aggregate row first (ALG-05.I3).
+        eventName:
+          type: string
+        schemaVersion:
+          type: integer
+          minimum: 1
+        aggregateType:
+          type: string
+        aggregateKey:
+          type: string
+          description: Identifier of the aggregate the event belongs to.
+        occurredAt:
+          type: string
+          format: date-time
+          description: clock_timestamp() at insert, not the transaction start (X-03).
+        correlationId:
+          type: string
+          format: uuid
+        causationId:
+          oneOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+        privacyClass:
+          type: string
+          enum:
+          - I
+          - C
+          - R
+          description: 'Highest data class of the payload: I internal, C confidential, R restricted-personal. S
+            (secret) never appears; a one-time secret travels sealed.'
+        payload:
+          type: object
+      required:
+      - id
+      - tenantId
+      - seq
+      - eventName
+      - schemaVersion
+      - aggregateType
+      - aggregateKey
+      - occurredAt
+      - correlationId
+      - privacyClass
+      - payload
+      additionalProperties: false
+      description: Envelope of every event. Mirrors outbox_events (TBL-032, ERD v0.3.1).
+    IdentityResetRequestedPayload:
+      type: object
+      properties:
+        principalId:
+          type: string
+          format: uuid
+        tokenCiphertext:
+          type: string
+          contentEncoding: base64
+          description: Reset token sealed under kp.token-seal with associated data tenant, event id and purpose.
+            Never the raw token (ALG-05).
+        linkDomainId:
+          type: string
+          format: uuid
+        expiresAt:
+          type: string
+          format: date-time
+      required:
+      - principalId
+      - tokenCiphertext
+      - linkDomainId
+      - expiresAt
+      additionalProperties: false
+    IdentityInvitationIssuedPayload:
+      type: object
+      properties:
+        invitationId:
+          type: string
+          format: uuid
+        tokenCiphertext:
+          type: string
+          contentEncoding: base64
+        linkDomainId:
+          type: string
+          format: uuid
+        expiresAt:
+          type: string
+          format: date-time
+        proposedRoleId:
+          oneOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+      required:
+      - invitationId
+      - tokenCiphertext
+      - linkDomainId
+      - expiresAt
+      additionalProperties: false
+    IdentityRoleGrantedPayload:
+      type: object
+      properties:
+        assignmentId:
+          type: string
+          format: uuid
+        principalId:
+          type: string
+          format: uuid
+        roleId:
+          type: string
+          format: uuid
+        grantRequestId:
+          oneOf:
+          - type: string
+            format: uuid
+          - type: 'null'
+        aggregateVersion:
+          type: integer
+      required:
+      - assignmentId
+      - principalId
+      - roleId
+      - aggregateVersion
+      additionalProperties: false
+    IdentityApproverMissingPayload:
+      type: object
+      properties:
+        permissionKey:
+          type: string
+        requestId:
+          type: string
+          format: uuid
+      required:
+      - permissionKey
+      - requestId
+      additionalProperties: false
+    TenantStatusChangedPayload:
+      type: object
+      properties:
+        transitionId:
+          type: string
+          format: uuid
+        fromStatus:
+          type: string
+        toStatus:
+          type: string
+        reasonCode:
+          type: string
+        aggregateVersion:
+          type: integer
+      required:
+      - transitionId
+      - fromStatus
+      - toStatus
+      - reasonCode
+      - aggregateVersion
+      additionalProperties: false
+    TenantOffboardingStartedPayload:
+      type: object
+      properties:
+        purgeAfter:
+          type: string
+          format: date-time
+        exportWindowEndsAt:
+          type: string
+          format: date-time
+      required:
+      - purgeAfter
+      additionalProperties: false
+    TenantDomainVerifiedPayload:
+      type: object
+      properties:
+        domainId:
+          type: string
+          format: uuid
+        aggregateVersion:
+          type: integer
+      required:
+      - domainId
+      - aggregateVersion
+      additionalProperties: false
+    TenantDomainDeactivatedPayload:
+      type: object
+      properties:
+        domainId:
+          type: string
+          format: uuid
+        reasonCode:
+          type: string
+        aggregateVersion:
+          type: integer
+      required:
+      - domainId
+      - reasonCode
+      - aggregateVersion
+      additionalProperties: false
+    LifecycleRequestReceivedPayload:
+      type: object
+      properties:
+        requestId:
+          type: string
+          format: uuid
+        requestType:
+          type: string
+        dueAt:
+          type: string
+          format: date-time
+      required:
+      - requestId
+      - requestType
+      - dueAt
+      additionalProperties: false
+    LifecycleHoldPlacedPayload:
+      type: object
+      properties:
+        holdId:
+          type: string
+          format: uuid
+        scopeKind:
+          type: string
+          enum:
+          - table_row
+          - subject
+      required:
+      - holdId
+      - scopeKind
+      additionalProperties: false
+    LifecycleErasureCompletedPayload:
+      type: object
+      properties:
+        requestId:
+          type: string
+          format: uuid
+        rowsDisposed:
+          type: integer
+        rowsHeld:
+          type: integer
+      required:
+      - requestId
+      - rowsDisposed
+      - rowsHeld
+      additionalProperties: false
+    NewsletterConfirmationRequestedPayload:
+      type: object
+      properties:
+        subscriberId:
+          type: string
+          format: uuid
+        tokenCiphertext:
+          type: string
+          contentEncoding: base64
+        expiresAt:
+          type: string
+          format: date-time
+      required:
+      - subscriberId
+      - tokenCiphertext
+      - expiresAt
+      additionalProperties: false
+    NewsletterSubscriberConfirmedPayload:
+      type: object
+      properties:
+        subscriberId:
+          type: string
+          format: uuid
+        consentTextVersion:
+          oneOf:
+          - type: string
+          - type: 'null'
+        aggregateVersion:
+          type: integer
+      required:
+      - subscriberId
+      - aggregateVersion
+      additionalProperties: false
+    NewsletterSubscriberUnsubscribedPayload:
+      type: object
+      properties:
+        subscriberId:
+          type: string
+          format: uuid
+        aggregateVersion:
+          type: integer
+      required:
+      - subscriberId
+      - aggregateVersion
+      additionalProperties: false
+    EmailProviderEventReceivedPayload:
+      type: object
+      properties:
+        providerEventRowId:
+          type: string
+          format: uuid
+        kind:
+          type: string
+          enum:
+          - delivered
+          - bounce
+          - complaint
+      required:
+      - providerEventRowId
+      - kind
+      additionalProperties: false
+    BlogPostPublishedPayload:
+      type: object
+      properties:
+        postId:
+          type: string
+          format: uuid
+        locale:
+          type: string
+        aggregateVersion:
+          type: integer
+      required:
+      - postId
+      - locale
+      - aggregateVersion
+      additionalProperties: false
+    BlogPostUnpublishedPayload:
+      type: object
+      properties:
+        postId:
+          type: string
+          format: uuid
+        locale:
+          type: string
+        aggregateVersion:
+          type: integer
+      required:
+      - postId
+      - locale
+      - aggregateVersion
+      additionalProperties: false
+  messages:
+    IdentityResetRequested:
+      name: identity.reset.requested
+      title: identity.reset.requested
+      summary: A password reset was requested for an active principal. The email worker builds the message after
+        commit; the link uses the tenant primary verified domain (PRQ-10).
+      contentType: application/json
+      payload:
+        allOf:
+        - $ref: '#/components/schemas/EventEnvelope'
+        - type: object
+          properties:
+            eventName:
+              const: identity.reset.requested
+            privacyClass:
+              const: C
+            aggregateType:
+              const: principal
+            payload:
+              $ref: '#/components/schemas/IdentityResetRequestedPayload'
+      examples:
+      - name: synthetic
+        payload:
+          id: 1ff74fb4-1db9-5ad5-8b85-39adb8712aeb
+          tenantId: 43024e4c-d419-5ff1-90f9-8b5030ab4c65
+          seq: 1042
+          eventName: identity.reset.requested
+          schemaVersion: 1
+          aggregateType: principal
+          aggregateKey: example-aggregate-0001
+          occurredAt: '2026-12-08T09:15:00Z'
+          correlationId: 4ca5393c-8fb1-5e7c-ba07-01090cac4d04
+          causationId: null
+          privacyClass: C
+          payload:
+            principalId: 7e6d6f30-f946-5419-8437-eab78fdee1c5
+            tokenCiphertext: AAAAAAAAAAAAAAAAAAAAAA==
+            linkDomainId: 8e33d80b-a0d2-5853-84fd-bd9a20fee5e8
+            expiresAt: '2026-12-08T09:15:00Z'
+    IdentityInvitationIssued:
+      name: identity.invitation.issued
+      title: identity.invitation.issued
+      summary: An invitation was issued (principal invite, or the initial administrator at provisioning). The token
+        is sealed.
+      contentType: application/json
+      payload:
+        allOf:
+        - $ref: '#/components/schemas/EventEnvelope'
+        - type: object
+          properties:
+            eventName:
+              const: identity.invitation.issued
+            privacyClass:
+              const: C
+            aggregateType:
+              const: invitation
+            payload:
+              $ref: '#/components/schemas/IdentityInvitationIssuedPayload'
+      examples:
+      - name: synthetic
+        payload:
+          id: 3f514ac7-c5e7-5b10-bded-5eefaeaed67f
+          tenantId: 43024e4c-d419-5ff1-90f9-8b5030ab4c65
+          seq: 1042
+          eventName: identity.invitation.issued
+          schemaVersion: 1
+          aggregateType: invitation
+          aggregateKey: example-aggregate-0001
+          occurredAt: '2026-12-08T09:15:00Z'
+          correlationId: 4ca5393c-8fb1-5e7c-ba07-01090cac4d04
+          causationId: null
+          privacyClass: C
+          payload:
+            invitationId: d4041ebe-0e2e-5577-b42d-cc3f0777b7c6
+            tokenCiphertext: AAAAAAAAAAAAAAAAAAAAAA==
+            linkDomainId: b4b9a690-8b45-598b-ba9b-1e46b03eed76
+            expiresAt: '2026-12-08T09:15:00Z'
+            proposedRoleId: null
+    IdentityRoleGranted:
+      name: identity.role.granted
+      title: identity.role.granted
+      summary: A role assignment became effective, after approval or directly for a role without privileged keys.
+      contentType: application/json
+      payload:
+        allOf:
+        - $ref: '#/components/schemas/EventEnvelope'
+        - type: object
+          properties:
+            eventName:
+              const: identity.role.granted
+            privacyClass:
+              const: I
+            aggregateType:
+              const: principal
+            payload:
+              $ref: '#/components/schemas/IdentityRoleGrantedPayload'
+      examples:
+      - name: synthetic
+        payload:
+          id: d68e1824-bbbe-5f18-8c70-e84e00c9bdc6
+          tenantId: 43024e4c-d419-5ff1-90f9-8b5030ab4c65
+          seq: 1042
+          eventName: identity.role.granted
+          schemaVersion: 1
+          aggregateType: principal
+          aggregateKey: example-aggregate-0001
+          occurredAt: '2026-12-08T09:15:00Z'
+          correlationId: 4ca5393c-8fb1-5e7c-ba07-01090cac4d04
+          causationId: null
+          privacyClass: I
+          payload:
+            assignmentId: ca631032-ee80-5b87-b427-6a65658aaae0
+            principalId: d956ca5c-7c6b-58e8-a291-5355e6c68b59
+            roleId: 9109def8-56e5-5bab-bd4b-8975d16c5944
+            grantRequestId: null
+            aggregateVersion: 1
+    IdentityApproverMissing:
+      name: identity.approver.missing
+      title: identity.approver.missing
+      summary: A privileged role grant was requested while no second holder of role.approve exists; raises an onboarding
+        task (ADR-0015 group C).
+      contentType: application/json
+      payload:
+        allOf:
+        - $ref: '#/components/schemas/EventEnvelope'
+        - type: object
+          properties:
+            eventName:
+              const: identity.approver.missing
+            privacyClass:
+              const: I
+            aggregateType:
+              const: role
+            payload:
+              $ref: '#/components/schemas/IdentityApproverMissingPayload'
+      examples:
+      - name: synthetic
+        payload:
+          id: 9eeb4e73-3bfa-5830-b27b-4f35c83c4d75
+          tenantId: 43024e4c-d419-5ff1-90f9-8b5030ab4c65
+          seq: 1042
+          eventName: identity.approver.missing
+          schemaVersion: 1
+          aggregateType: role
+          aggregateKey: example-aggregate-0001
+          occurredAt: '2026-12-08T09:15:00Z'
+          correlationId: 4ca5393c-8fb1-5e7c-ba07-01090cac4d04
+          causationId: null
+          privacyClass: I
+          payload:
+            permissionKey: identity_access:role.approve
+            requestId: 1e374384-1594-54fc-bec5-051fc0bd30cd
+    TenantStatusChanged:
+      name: tenant.status.changed
+      title: tenant.status.changed
+      summary: The tenant status changed by an operator command (provision, suspend, reactivate, offboard). Drives
+        the edge cache purge (PRQ-02).
+      contentType: application/json
+      payload:
+        allOf:
+        - $ref: '#/components/schemas/EventEnvelope'
+        - type: object
+          properties:
+            eventName:
+              const: tenant.status.changed
+            privacyClass:
+              const: I
+            aggregateType:
+              const: tenant
+            payload:
+              $ref: '#/components/schemas/TenantStatusChangedPayload'
+      examples:
+      - name: synthetic
+        payload:
+          id: 9b4e8aff-59c9-5bf7-b7f5-54f5560e69e2
+          tenantId: 43024e4c-d419-5ff1-90f9-8b5030ab4c65
+          seq: 1042
+          eventName: tenant.status.changed
+          schemaVersion: 1
+          aggregateType: tenant
+          aggregateKey: example-aggregate-0001
+          occurredAt: '2026-12-08T09:15:00Z'
+          correlationId: 4ca5393c-8fb1-5e7c-ba07-01090cac4d04
+          causationId: null
+          privacyClass: I
+          payload:
+            transitionId: ea1ea71f-e8e5-5368-97ba-0d3f0598e0dc
+            fromStatus: active
+            toStatus: suspended
+            reasonCode: incident_response
+            aggregateVersion: 1
+    TenantOffboardingStarted:
+      name: tenant.offboarding.started
+      title: tenant.offboarding.started
+      summary: Offboarding began. Enqueues the export job that sends tenant administrators a single-use link; the
+        operator never reads content (PPRQ-16).
+      contentType: application/json
+      payload:
+        allOf:
+        - $ref: '#/components/schemas/EventEnvelope'
+        - type: object
+          properties:
+            eventName:
+              const: tenant.offboarding.started
+            privacyClass:
+              const: I
+            aggregateType:
+              const: tenant
+            payload:
+              $ref: '#/components/schemas/TenantOffboardingStartedPayload'
+      examples:
+      - name: synthetic
+        payload:
+          id: 4e651478-735d-5def-ae74-6d5dff10f42b
+          tenantId: 43024e4c-d419-5ff1-90f9-8b5030ab4c65
+          seq: 1042
+          eventName: tenant.offboarding.started
+          schemaVersion: 1
+          aggregateType: tenant
+          aggregateKey: example-aggregate-0001
+          occurredAt: '2026-12-08T09:15:00Z'
+          correlationId: 4ca5393c-8fb1-5e7c-ba07-01090cac4d04
+          causationId: null
+          privacyClass: I
+          payload:
+            purgeAfter: '2026-12-08T09:15:00Z'
+            exportWindowEndsAt: '2026-12-08T09:15:00Z'
+    TenantDomainVerified:
+      name: tenant.domain.verified
+      title: tenant.domain.verified
+      summary: A custom domain proved control and became verified.
+      contentType: application/json
+      payload:
+        allOf:
+        - $ref: '#/components/schemas/EventEnvelope'
+        - type: object
+          properties:
+            eventName:
+              const: tenant.domain.verified
+            privacyClass:
+              const: I
+            aggregateType:
+              const: domain
+            payload:
+              $ref: '#/components/schemas/TenantDomainVerifiedPayload'
+      examples:
+      - name: synthetic
+        payload:
+          id: ce7c06d5-4ea3-5ec4-948e-af62863ebf9c
+          tenantId: 43024e4c-d419-5ff1-90f9-8b5030ab4c65
+          seq: 1042
+          eventName: tenant.domain.verified
+          schemaVersion: 1
+          aggregateType: domain
+          aggregateKey: example-aggregate-0001
+          occurredAt: '2026-12-08T09:15:00Z'
+          correlationId: 4ca5393c-8fb1-5e7c-ba07-01090cac4d04
+          causationId: null
+          privacyClass: I
+          payload:
+            domainId: 1e3e784e-1c7f-5599-b653-96a61e167ab9
+            aggregateVersion: 1
+    TenantDomainDeactivated:
+      name: tenant.domain.deactivated
+      title: tenant.domain.deactivated
+      summary: A domain was deactivated, including by re-verification exhaustion. ALG-19 says an outbox event is
+        written but names none; this name is proposed.
+      contentType: application/json
+      payload:
+        allOf:
+        - $ref: '#/components/schemas/EventEnvelope'
+        - type: object
+          properties:
+            eventName:
+              const: tenant.domain.deactivated
+            privacyClass:
+              const: I
+            aggregateType:
+              const: domain
+            payload:
+              $ref: '#/components/schemas/TenantDomainDeactivatedPayload'
+      examples:
+      - name: synthetic
+        payload:
+          id: 879d7201-67df-5b60-b95b-e0d425d7f110
+          tenantId: 43024e4c-d419-5ff1-90f9-8b5030ab4c65
+          seq: 1042
+          eventName: tenant.domain.deactivated
+          schemaVersion: 1
+          aggregateType: domain
+          aggregateKey: example-aggregate-0001
+          occurredAt: '2026-12-08T09:15:00Z'
+          correlationId: 4ca5393c-8fb1-5e7c-ba07-01090cac4d04
+          causationId: null
+          privacyClass: I
+          payload:
+            domainId: 4d01b338-ef01-5037-9b2a-e33de5b6193f
+            reasonCode: incident_response
+            aggregateVersion: 1
+    LifecycleRequestReceived:
+      name: lifecycle.request.received
+      title: lifecycle.request.received
+      summary: A data-subject request was recorded. The subject is an opaque reference held in the table, never
+        in the payload (PPRQ-03).
+      contentType: application/json
+      payload:
+        allOf:
+        - $ref: '#/components/schemas/EventEnvelope'
+        - type: object
+          properties:
+            eventName:
+              const: lifecycle.request.received
+            privacyClass:
+              const: I
+            aggregateType:
+              const: subject_request
+            payload:
+              $ref: '#/components/schemas/LifecycleRequestReceivedPayload'
+      examples:
+      - name: synthetic
+        payload:
+          id: 93e06b3b-009e-5e8c-bb7d-64571e9e8bd8
+          tenantId: 43024e4c-d419-5ff1-90f9-8b5030ab4c65
+          seq: 1042
+          eventName: lifecycle.request.received
+          schemaVersion: 1
+          aggregateType: subject_request
+          aggregateKey: example-aggregate-0001
+          occurredAt: '2026-12-08T09:15:00Z'
+          correlationId: 4ca5393c-8fb1-5e7c-ba07-01090cac4d04
+          causationId: null
+          privacyClass: I
+          payload:
+            requestId: f661fa64-a84c-5081-8e87-751fc21ea04e
+            requestType: access_copy
+            dueAt: '2026-12-08T09:15:00Z'
+    LifecycleHoldPlaced:
+      name: lifecycle.hold.placed
+      title: lifecycle.hold.placed
+      summary: A legal hold was placed; the expansion and refresh job follows (ADR-0016 group D).
+      contentType: application/json
+      payload:
+        allOf:
+        - $ref: '#/components/schemas/EventEnvelope'
+        - type: object
+          properties:
+            eventName:
+              const: lifecycle.hold.placed
+            privacyClass:
+              const: I
+            aggregateType:
+              const: legal_hold
+            payload:
+              $ref: '#/components/schemas/LifecycleHoldPlacedPayload'
+      examples:
+      - name: synthetic
+        payload:
+          id: f5e43014-4fdb-504f-af0e-ac9a38c22425
+          tenantId: 43024e4c-d419-5ff1-90f9-8b5030ab4c65
+          seq: 1042
+          eventName: lifecycle.hold.placed
+          schemaVersion: 1
+          aggregateType: legal_hold
+          aggregateKey: example-aggregate-0001
+          occurredAt: '2026-12-08T09:15:00Z'
+          correlationId: 4ca5393c-8fb1-5e7c-ba07-01090cac4d04
+          causationId: null
+          privacyClass: I
+          payload:
+            holdId: 5f2fd7a1-1abe-58ce-93c1-7b2337fcff11
+            scopeKind: table_row
+    LifecycleErasureCompleted:
+      name: lifecycle.erasure.completed
+      title: lifecycle.erasure.completed
+      summary: An erasure finished; counts only.
+      contentType: application/json
+      payload:
+        allOf:
+        - $ref: '#/components/schemas/EventEnvelope'
+        - type: object
+          properties:
+            eventName:
+              const: lifecycle.erasure.completed
+            privacyClass:
+              const: I
+            aggregateType:
+              const: subject_request
+            payload:
+              $ref: '#/components/schemas/LifecycleErasureCompletedPayload'
+      examples:
+      - name: synthetic
+        payload:
+          id: b64395f8-4c29-514b-ba06-034479d33a75
+          tenantId: 43024e4c-d419-5ff1-90f9-8b5030ab4c65
+          seq: 1042
+          eventName: lifecycle.erasure.completed
+          schemaVersion: 1
+          aggregateType: subject_request
+          aggregateKey: example-aggregate-0001
+          occurredAt: '2026-12-08T09:15:00Z'
+          correlationId: 4ca5393c-8fb1-5e7c-ba07-01090cac4d04
+          causationId: null
+          privacyClass: I
+          payload:
+            requestId: 763631cc-45f4-536a-a8b4-5bd7d8018fe0
+            rowsDisposed: 1
+            rowsHeld: 1
+    NewsletterConfirmationRequested:
+      name: newsletter.confirmation.requested
+      title: newsletter.confirmation.requested
+      summary: A confirmation message must be sent. The address is read by the worker from the subscriber row, not
+        carried here.
+      contentType: application/json
+      payload:
+        allOf:
+        - $ref: '#/components/schemas/EventEnvelope'
+        - type: object
+          properties:
+            eventName:
+              const: newsletter.confirmation.requested
+            privacyClass:
+              const: C
+            aggregateType:
+              const: subscriber
+            payload:
+              $ref: '#/components/schemas/NewsletterConfirmationRequestedPayload'
+      examples:
+      - name: synthetic
+        payload:
+          id: 8bd4bea6-cf8f-5d26-a228-4d94985c1daa
+          tenantId: 43024e4c-d419-5ff1-90f9-8b5030ab4c65
+          seq: 1042
+          eventName: newsletter.confirmation.requested
+          schemaVersion: 1
+          aggregateType: subscriber
+          aggregateKey: example-aggregate-0001
+          occurredAt: '2026-12-08T09:15:00Z'
+          correlationId: 4ca5393c-8fb1-5e7c-ba07-01090cac4d04
+          causationId: null
+          privacyClass: C
+          payload:
+            subscriberId: 5d639bb1-052a-5945-9bf7-50fa46543a08
+            tokenCiphertext: AAAAAAAAAAAAAAAAAAAAAA==
+            expiresAt: '2026-12-08T09:15:00Z'
+    NewsletterSubscriberConfirmed:
+      name: newsletter.subscriber.confirmed
+      title: newsletter.subscriber.confirmed
+      summary: Double opt-in completed (consent_at written).
+      contentType: application/json
+      payload:
+        allOf:
+        - $ref: '#/components/schemas/EventEnvelope'
+        - type: object
+          properties:
+            eventName:
+              const: newsletter.subscriber.confirmed
+            privacyClass:
+              const: I
+            aggregateType:
+              const: subscriber
+            payload:
+              $ref: '#/components/schemas/NewsletterSubscriberConfirmedPayload'
+      examples:
+      - name: synthetic
+        payload:
+          id: 8ff79365-ae4d-5b28-bffd-d00575fd304b
+          tenantId: 43024e4c-d419-5ff1-90f9-8b5030ab4c65
+          seq: 1042
+          eventName: newsletter.subscriber.confirmed
+          schemaVersion: 1
+          aggregateType: subscriber
+          aggregateKey: example-aggregate-0001
+          occurredAt: '2026-12-08T09:15:00Z'
+          correlationId: 4ca5393c-8fb1-5e7c-ba07-01090cac4d04
+          causationId: null
+          privacyClass: I
+          payload:
+            subscriberId: 6f963a4a-f4e5-5460-a77d-750c11319e96
+            consentTextVersion: null
+            aggregateVersion: 1
+    NewsletterSubscriberUnsubscribed:
+      name: newsletter.subscriber.unsubscribed
+      title: newsletter.subscriber.unsubscribed
+      summary: Unsubscribed; mailing stops within 60 seconds (PRM-15).
+      contentType: application/json
+      payload:
+        allOf:
+        - $ref: '#/components/schemas/EventEnvelope'
+        - type: object
+          properties:
+            eventName:
+              const: newsletter.subscriber.unsubscribed
+            privacyClass:
+              const: I
+            aggregateType:
+              const: subscriber
+            payload:
+              $ref: '#/components/schemas/NewsletterSubscriberUnsubscribedPayload'
+      examples:
+      - name: synthetic
+        payload:
+          id: 823c35a4-9d4a-5dd0-8d5e-35be00c69d27
+          tenantId: 43024e4c-d419-5ff1-90f9-8b5030ab4c65
+          seq: 1042
+          eventName: newsletter.subscriber.unsubscribed
+          schemaVersion: 1
+          aggregateType: subscriber
+          aggregateKey: example-aggregate-0001
+          occurredAt: '2026-12-08T09:15:00Z'
+          correlationId: 4ca5393c-8fb1-5e7c-ba07-01090cac4d04
+          causationId: null
+          privacyClass: I
+          payload:
+            subscriberId: a9b3dced-543e-5763-81ec-6150f0298428
+            aggregateVersion: 1
+    EmailProviderEventReceived:
+      name: email.provider-event.received
+      title: email.provider-event.received
+      summary: A verified provider callback was stored once. The consumer turns a permanent bounce or a complaint
+        into a suppression keyed by a keyed address hash (REQ-071).
+      contentType: application/json
+      payload:
+        allOf:
+        - $ref: '#/components/schemas/EventEnvelope'
+        - type: object
+          properties:
+            eventName:
+              const: email.provider-event.received
+            privacyClass:
+              const: I
+            aggregateType:
+              const: provider_event
+            payload:
+              $ref: '#/components/schemas/EmailProviderEventReceivedPayload'
+      examples:
+      - name: synthetic
+        payload:
+          id: add0b418-90eb-51f2-87be-c10621cf72ca
+          tenantId: 43024e4c-d419-5ff1-90f9-8b5030ab4c65
+          seq: 1042
+          eventName: email.provider-event.received
+          schemaVersion: 1
+          aggregateType: provider_event
+          aggregateKey: example-aggregate-0001
+          occurredAt: '2026-12-08T09:15:00Z'
+          correlationId: 4ca5393c-8fb1-5e7c-ba07-01090cac4d04
+          causationId: null
+          privacyClass: I
+          payload:
+            providerEventRowId: 86f922e0-ea9e-5337-a2c7-8734f4631f1f
+            kind: delivered
+    BlogPostPublished:
+      name: blog.post.published
+      title: blog.post.published
+      summary: A post was published. Not named in the algorithm specification; proposed because REQ-057 needs an
+        index and cache effect that follows commit.
+      contentType: application/json
+      payload:
+        allOf:
+        - $ref: '#/components/schemas/EventEnvelope'
+        - type: object
+          properties:
+            eventName:
+              const: blog.post.published
+            privacyClass:
+              const: I
+            aggregateType:
+              const: blog_post
+            payload:
+              $ref: '#/components/schemas/BlogPostPublishedPayload'
+      examples:
+      - name: synthetic
+        payload:
+          id: 67f93609-4886-572c-a0d9-ffc7b98d7d96
+          tenantId: 43024e4c-d419-5ff1-90f9-8b5030ab4c65
+          seq: 1042
+          eventName: blog.post.published
+          schemaVersion: 1
+          aggregateType: blog_post
+          aggregateKey: example-aggregate-0001
+          occurredAt: '2026-12-08T09:15:00Z'
+          correlationId: 4ca5393c-8fb1-5e7c-ba07-01090cac4d04
+          causationId: null
+          privacyClass: I
+          payload:
+            postId: dbb2e616-d29a-55e7-90d9-536de0d15da9
+            locale: id
+            aggregateVersion: 1
+    BlogPostUnpublished:
+      name: blog.post.unpublished
+      title: blog.post.unpublished
+      summary: A post was unpublished; the search copy and edge entries must disappear within 60 seconds (PRM-16).
+      contentType: application/json
+      payload:
+        allOf:
+        - $ref: '#/components/schemas/EventEnvelope'
+        - type: object
+          properties:
+            eventName:
+              const: blog.post.unpublished
+            privacyClass:
+              const: I
+            aggregateType:
+              const: blog_post
+            payload:
+              $ref: '#/components/schemas/BlogPostUnpublishedPayload'
+      examples:
+      - name: synthetic
+        payload:
+          id: 00e9eaa0-77ae-5c04-b15a-60c20102ea2d
+          tenantId: 43024e4c-d419-5ff1-90f9-8b5030ab4c65
+          seq: 1042
+          eventName: blog.post.unpublished
+          schemaVersion: 1
+          aggregateType: blog_post
+          aggregateKey: example-aggregate-0001
+          occurredAt: '2026-12-08T09:15:00Z'
+          correlationId: 4ca5393c-8fb1-5e7c-ba07-01090cac4d04
+          causationId: null
+          privacyClass: I
+          payload:
+            postId: a234a4b3-66ae-503c-8e7d-776599cdf56e
+            locale: id
+            aggregateVersion: 1
+x-awbms-delivery:
+  guarantee: at-least-once
+  deduplication: event_consumer_effects (tenant_id, consumer, event_id)
+  ordering: dispatch by (seq, id) per tenant; execution unordered; aggregateVersion in payload for ordered aggregates
+  retry: 8 attempts, delay min(900 s, 5 s * 2^(n-1)) with full jitter (PRM-10)
+  dead-letter: status dead_letter; replay is an audited operator command (OA-06)
+  lag-target: p95 at most 30 seconds (REQ-034)
