@@ -68,7 +68,8 @@ trusted.
 | [ADR-0011 — Rate-limit failure posture is decided per endpoint class](adr/0011-rate-limit-failure-posture-per-endpoint-class.md) | Accepted |
 | [ADR-0012 — Keep the VG-01 pin through Stage 2 and refresh to a release tag before VG-05](adr/0012-keep-vg-01-pin-and-refresh-to-release-tag-before-vg-05.md) | Accepted |
 | [ADR-0013 — PD-03: v1 slices are contract-only, with no AWBMS-owned screen](adr/0013-pd-03-v1-slices-are-contract-only.md) | Accepted |
-| [ADR-0014 — Step 5 data model decisions](adr/0014-step-5-data-model-decisions.md) | Accepted |
+| [ADR-0014 — Step 5 data model decisions](adr/0014-step-5-data-model-decisions.md) | Accepted; group C mechanism superseded by ADR-0015 |
+| [ADR-0015 — Step 6 authorization decisions](adr/0015-step-6-authorization-decisions.md) | Accepted |
 | [ADR template](adr/TEMPLATE.md) | — |
 
 ### Development references
@@ -91,7 +92,7 @@ trusted.
 | [Security documentation index](security/README.md) | Current — see its own gap list |
 | [Initial threat model](security/AWBMS-THREAT-MODEL.md) | Draft — awaiting human security review |
 | [Privacy analysis / DPIA](security/AWBMS-PRIVACY-ANALYSIS.md) | Draft — awaiting privacy/legal review |
-| [Step 6 RBAC, ABAC and RLS authorization matrix](security/AWBMS-AUTHORIZATION-MATRIX.md) | DRAFT / PROPOSED · v0.1.0 · 2026-12-08 — awaits owner approval |
+| [Step 6 RBAC, ABAC and RLS authorization matrix](security/AWBMS-AUTHORIZATION-MATRIX.md) | DRAFT / PROPOSED · v0.1.1 · 2026-12-08 — directions decided in ADR-0015 |
 | [Security policy and vulnerability reporting](../SECURITY.md) | Current — pre-release, NOT PRODUCTION READY |
 | [Supply-chain policy](security/supply-chain.md) | Current — `cargo-deny`, `cargo audit`, Dependabot, exception policy |
 

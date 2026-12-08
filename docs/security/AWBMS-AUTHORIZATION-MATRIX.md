@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Document version | v0.1.0 |
+| Document version | v0.1.1 |
 | Date | 2026-12-08 |
-| Status | **DRAFT / PROPOSED — step 6; awaits owner approval; subject to revision after #63 review.** This document decides nothing. Where it relies on an accepted decision it cites [ADR-0014](../adr/0014-step-5-data-model-decisions.md) or another ADR; every other statement is a proposal `[R]` |
+| Status | **DRAFT / PROPOSED — step 6; awaits owner approval; subject to revision after #63 review.** This document decides nothing. Where it relies on an accepted decision it cites [ADR-0014](../adr/0014-step-5-data-model-decisions.md) or another ADR; every other statement is a proposal `[R]`. v0.1.1: the owner chose A1, B1, C1 and D1 of §14 and kept `content_author` on 2026-12-08, recorded in [ADR-0015](../adr/0015-step-6-authorization-decisions.md); this document still decides nothing by itself |
 | Tracker | [#105](https://github.com/ahliweb/awbms/issues/105) |
 | Lifecycle stage | Step 6 — RBAC + ABAC + RLS matrix ([ADR-0004](../adr/0004-adopt-product-development-flow-v2.md), [validation §50](../architecture/AWBMS-RUST-ARCHITECTURE-VALIDATION.md#50-mandatory-engineering-lifecycle)) |
 | Inputs | [Step 5 ERD and data dictionary](../data/AWBMS-ERD-DATA-DICTIONARY.md) v0.1.1 (74 tables, §3 cross-table rules, database roles); [ADR-0014](../adr/0014-step-5-data-model-decisions.md); [PRD](../product/AWBMS-PRD.md) (`REQ-`, `PD-`, personas `P-01`…`P-08`, `CAP-`); [Master Blueprint](../architecture/AWBMS-MASTER-BLUEPRINT.md) §12–§13; [threat model](AWBMS-THREAT-MODEL.md) (`THR-`, `PRQ-`, `OQ-`); [privacy analysis](AWBMS-PRIVACY-ANALYSIS.md) (`PPRQ-`, `DPR-`); [RLS spike](authorization-rls-spike-2026-12-08.md) with `tests/fixtures/vg04_rls.sql` and `crates/verification/tests/authorization.rs`; [ADR-0009](../adr/0009-accept-stage-2-prd-owner-decisions-pd-01-22.md), [ADR-0010](../adr/0010-data-subject-request-deadlines-follow-uu-pdp.md), [ADR-0011](../adr/0011-rate-limit-failure-posture-per-endpoint-class.md), [ADR-0013](../adr/0013-pd-03-v1-slices-are-contract-only.md); frozen AWCMS corpus under `contracts/legacy/awcms/` (`[C]`, pinned at `v10.1.0`, [ADR-0012](../adr/0012-keep-vg-01-pin-and-refresh-to-release-tag-before-vg-05.md); parity reference only) |
