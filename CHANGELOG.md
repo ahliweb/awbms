@@ -11,6 +11,46 @@ Do not hand-edit a released section; add a changeset instead.
 
 ## [Unreleased]
 
+## [0.5.0] — 2026-12-08
+
+### Added
+
+- **docs** — Add the Stage 2 draft PRD (CAP-01…CAP-16, REQ- requirements with MoSCoW and acceptance scenarios, service tiers, proposed SLO, RTO/RPO and capacity, owner decisions PD-01…PD-22) and the user research input (personas P-01…P-08, jobs-to-be-done, usage evidence, untested assumptions). Refs #61
+- **adr** — Add ADR-0009 accepting the Stage 2 PRD and every owner decision PD-01…PD-22 as proposed (recovery, async and error targets, capacity, identity and abuse limits, retention pending legal review, migration thresholds); assign OD-07 to the repository owner without closing it; mark the PRD and research accepted. Closes #61
+- **docs** — Add the lifecycle step 3 drafts: the initial threat model (DFD with trust boundaries, STRIDE threats THR-001…THR-063, proposed requirements PRQ-01…PRQ-37) and the privacy analysis (personal-data inventory PDI-, classification, retention schedule from PD-11, DPIA risks DPR-01…DPR-24, proposed requirements PPRQ-01…PPRQ-21; flags that UU PDP may set 3 × 24 hour periods shorter than PD-12). Both await human security and legal review. Refs #63
+- **docs** — Add Smart School CBT capacity and online payment research for VG-09
+- **docs** — Add AI-assisted design and specification evidence research for contract and parity evidence (issue 23)
+- **docs** — Add independent intelligence capability research and IP guardrails (issue 70)
+- **docs** — Add native Rust rate limit parity and distributed admission research (issue 72)
+- **docs** — Add agentic engineering loop research and pilot proposal (issue 80)
+- **adr** — Record ADR-0011: rate-limit failure posture is decided per endpoint class (owner decision for issue 72)
+- **adr** — Record ADR-0012: keep the VG-01 pin through Stage 2 and refresh to a release tag before VG-05 (owner decision for issue 89)
+- **docs** — Add AWCMS backend modernization and Rust migration delta research (issue 89).
+- **workspace** — Add isolated Rust RBAC/ABAC and PostgreSQL FORCE RLS authorization verification spike, synthetic fixture and documentation. No production code, dependency, approved scope or gate-status change. Refs #91
+- **docs** — Add official Rust primary-source reference guide and contributor navigation (issue 93).
+
+### Changed
+
+- **adr** — Add ADR-0010 superseding PD-12 of ADR-0009: data-subject access, correction, stop after consent withdrawal and delay or restriction complete within 72 hours (UU PDP Arts. 30, 32, 40, 41; new REQ-085), erasure, portability and objection within 14 days (REQ-043), and a shorter legal period always wins; privacy analysis cites the articles and keeps counsel review open. Refs #63
+- **governance** — Replace the AGENTS.md orchestrator section with the current mandatory execution guidelines EKS-1 to EKS-24 (issue 74)
+- **docs** — Complete independent intelligence readiness research with repository audit and methodology (issue 70)
+- **dependencies** — Bump Bun in the keamanan CI leg from 1.4.4 to 1.4.5
+- **docs** — Add generated pinned AWCMS v10.12.0 baseline delta and per-class review to the #89 research note (v0.2.0)
+- **docs** — Record the owner decision to keep the intelligence capability deferred and close issue 70
+- **governance** — Align the AGENTS.md mandatory execution guidelines and the pelaksana subagents with template v1.11.0
+
+### Fixed
+
+- **scripts** — Skip `.claude/worktrees/` (git-ignored agent worktrees) in the check-docs link and VG-15 scans so local runs report only repository files
+- **scripts** — Accept the docs and dependencies components in changeset-new.sh
+- **dependencies** — Update pin-project-lite to 0.2.19 to replace yanked 0.2.17 in Cargo.lock
+- **dependencies** — Update serde_json to 1.0.157 to fix RUSTSEC-2026-0649 and RUSTSEC-2026-0650 in Cargo.lock
+
+### Security
+
+- **ci** — Add gitleaks and OpenGrep (Rust) security leg without CodeQL (issue 73)
+- **dependencies** — Bump the CI PostgreSQL service image from 18.6 to 18.7 (security release with index-corruption fixes)
+
 ## [0.4.0] — 2026-11-23
 
 ### Added
