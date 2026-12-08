@@ -7,7 +7,7 @@
 | Lifecycle stage | Stage 2 — User Research + PRD (lifecycle v2, step 2; [ADR-0004](../adr/0004-adopt-product-development-flow-v2.md)) |
 | Master Blueprint | [AWBMS Master Blueprint](../architecture/AWBMS-MASTER-BLUEPRINT.md) (Stage 1, signed off) |
 | Architecture validation | [AWBMS Rust Architecture Validation](../architecture/AWBMS-RUST-ARCHITECTURE-VALIDATION.md) (registers in Appendices A–E) |
-| Revisions after acceptance | [ADR-0017](../adr/0017-revisions-after-steps-5-to-7.md) revises `REQ-014`, `REQ-020`, `REQ-022` and `REQ-036` in place and adds `REQ-086` (86 requirements, `REQ-001` to `REQ-086`); each revised row cites it |
+| Revisions after acceptance | [ADR-0017](../adr/0017-revisions-after-steps-5-to-7.md) revises `REQ-014`, `REQ-020`, `REQ-022` and `REQ-036` in place and adds `REQ-086` (86 requirements, `REQ-001` to `REQ-086`); each revised row cites it. [ADR-0019](../adr/0019-prd-revisions-after-step-8.md) revises `REQ-045`, `REQ-047` and `REQ-056` in place (with a scenario each for `REQ-045` and `REQ-056`) |
 | Stage 1 sign-off | [ADR-0008](../adr/0008-close-od-03-05-06-resolve-assumptions-sign-off-stage-1.md) |
 | User research | [AWBMS User Research](AWBMS-USER-RESEARCH.md) (personas, usage context, jobs-to-be-done) |
 | Implementation | **Blocked until gate 9.** This document specifies; it authorises no code |
@@ -251,9 +251,9 @@ Each group has a requirements table and an acceptance table. Columns: **P** pers
 
 | ID | Requirement | P | CAP | Pri | Measure | Derived from |
 |---|---|---|---|---|---|---|
-| `REQ-045` | The system SHALL resolve the tenant of a browser request from its verified origin or host and SHALL return no tenant data when the origin is unknown or unverified. | P-06, P-01 | CAP-09 | Must | MET-01, MET-14 | `AD-10`, `AD-24`, `VG-05` |
+| `REQ-045` | The system SHALL resolve the tenant of a browser request from its verified origin or host and SHALL return no tenant data when the origin is unknown or unverified. A tenant identifier or code carried in the body or query of a request SHALL NOT select the tenant; where a legacy-compatible request carries one (the `tenantCode` of `analytics/collect`), it is accepted for shape compatibility, and a value that differs from the tenant of the verified origin gets the neutral response and no event is recorded. | P-06, P-01 | CAP-09 | Must | MET-01, MET-14 | `AD-10`, `AD-24`, `VG-05`; revised by [ADR-0019](../adr/0019-prd-revisions-after-step-8.md) |
 | `REQ-046` | The system SHALL let a tenant administrator register a custom domain and activate it only after proof of control. | P-04 | CAP-09 | Should | MET-05 | `AD-10` |
-| `REQ-047` | The system SHALL serve each of the 13 AWCMS-Astro consumed paths with request and response behaviour that shows no unexplained difference from the frozen consumer fixture, in all five execution classes. | P-06, P-01 | PLT | Must | MET-14, MET-15 | `OD-03`, `AD-24`, `AD-26`, `VG-05` |
+| `REQ-047` | The system SHALL serve each of the 13 AWCMS-Astro consumed paths with request and response behaviour that shows no unexplained difference from the frozen consumer fixture, in the four execution classes of those paths, and SHALL specify the two committed future paths in the class `future-consumer-contract`. | P-06, P-01 | PLT | Must | MET-14, MET-15 | `OD-03`, `AD-24`, `AD-26`, `VG-05`; revised by [ADR-0019](../adr/0019-prd-revisions-after-step-8.md) |
 | `REQ-048` | The system SHALL reject any change to the consumed or committed contract that breaks the frozen consumer fixture unless the old shape is retained under a compatibility window. | P-06 | PLT | Must | MET-14 | `AD-19`, `VG-08` |
 | `REQ-049` | The system SHALL answer every client-facing error with one stable, documented error envelope. | P-06 | PLT | Must | MET-04, MET-14 | `AD-21`, `VG-08` |
 | `REQ-050` | The system SHALL provide every implemented route in the reviewed API contract and SHALL provide no implemented route absent from it. | P-06 | PLT | Must | MET-28 | `AD-19`, `VG-08` |
@@ -261,7 +261,7 @@ Each group has a requirements table and an acceptance table. Columns: **P** pers
 
 | ID | Acceptance scenario |
 |---|---|
-| `REQ-045` | **Given** tenant `acme` registered with origin `https://acme.example`, **when** search is called from `https://evil.example`, **then** no `acme` data and no existence signal; from `https://acme.example`, results for `acme` only. |
+| `REQ-045` | **Given** tenant `acme` registered with origin `https://acme.example`, **when** search is called from `https://evil.example`, **then** no `acme` data and no existence signal; from `https://acme.example`, results for `acme` only. **Given** a beacon from `https://acme.example` whose body names tenant `beta`, **when** it is collected, **then** the response is the neutral acknowledgement and no event exists for either tenant (ADR-0019). |
 | `REQ-046` | **Given** `adm` registers `news.acme.example`, **then** it stays inactive until a control proof is verified; an unverified domain resolves to no tenant. |
 | `REQ-047` | **Given** the frozen fixture for `/api/v1/blog/posts`, **when** the parity run replays it, **then** 0 unexplained differences; the same for each of the 13 paths. **Negative:** the anonymous classes reject a credential-based call shape and the build-time classes reject anonymous calls. |
 | `REQ-048` | **Given** a change removing field `slug` from the posts response, **then** CI fails on the consumer-fixture comparison. |
@@ -277,7 +277,7 @@ Each group has a requirements table and an acceptance table. Columns: **P** pers
 | `REQ-053` | The system SHALL let an editor register media with verified checksum and metadata and SHALL commit that registration while the object store is unavailable, showing a pending or failed state. | P-03 | CAP-10 | Must | MET-25 | `AD-15`, `AD-17`, `AS-07` |
 | `REQ-054` | The system SHALL expose the public origin of a tenant's media to authorised consumers. | P-06 | CAP-10 | Must | MET-14 | `AD-17` |
 | `REQ-055` | The system SHALL let an editor create, edit, publish and unpublish blog posts of their own tenant, and SHALL record each change in the audit log. | P-03 | CAP-11 | Must | MET-27, MET-06 | `AD-10` |
-| `REQ-056` | The system SHALL return only published posts, terms, menus and widgets of the credential-bound tenant to a consumer read, in the shape of the frozen fixture. | P-06, P-01 | CAP-11 | Must | MET-14, MET-26 | `AD-10`, `VG-05` |
+| `REQ-056` | The system SHALL return only published posts and the terms, menus and active widgets of the credential-bound tenant to a consumer read, in the shape of the frozen fixture. | P-06, P-01 | CAP-11 | Must | MET-14, MET-26 | `AD-10`, `VG-05`; revised by [ADR-0019](../adr/0019-prd-revisions-after-step-8.md) |
 | `REQ-057` | The system SHALL make an unpublished post unavailable to every consumer read within 60 seconds (owner) of unpublishing. | P-03, P-06 | CAP-11 | Must | MET-24 (freshness), MET-14 | `AD-18`, `VG-05` |
 | `REQ-086` | The system SHALL provide a content-author role that lets a principal create and edit their own draft posts and register and edit their own media in their own tenant, and SHALL NOT let that role publish, unpublish, delete or change content that another principal created. | P-03 | CAP-11 | Should | MET-27, MET-06 | `AD-10`, `REQ-055`; added by [ADR-0017](../adr/0017-revisions-after-steps-5-to-7.md) |
 
@@ -287,7 +287,7 @@ Each group has a requirements table and an acceptance table. Columns: **P** pers
 | `REQ-053` | **Given** the object store is down, **when** an editor registers `photo.jpg` (SHA-256 supplied), **then** the registration commits, status is pending, and a repair job completes after recovery without holding a database lock during the timeout. **Negative:** a checksum mismatch is rejected. |
 | `REQ-054` | **Given** tenant `acme`, **when** the origin is requested with its credential, **then** its own public origin is returned, never another tenant's. |
 | `REQ-055` | **Given** editor `ani`, **when** she publishes post `p1`, **then** it becomes readable to consumers and one audit record exists; an editor without `blog:publish` is denied. |
-| `REQ-056` | **Given** 10 published and 3 draft posts in `acme`, **when** a consumer lists posts, **then** exactly 10 are returned; **negative:** a credential of `beta` receives 0 `acme` posts. |
+| `REQ-056` | **Given** 10 published and 3 draft posts in `acme`, **when** a consumer lists posts, **then** exactly 10 are returned; **negative:** a credential of `beta` receives 0 `acme` posts. **Given** 2 active and 1 disabled widget in `acme`, **when** a consumer lists widgets, **then** exactly 2 are returned (ADR-0019). |
 | `REQ-057` | **Given** `p1` unpublished at T0, **then** at T0+60 s consumer reads and search exclude it. |
 | `REQ-086` | **Given** author `bo` with the content-author role, **when** `bo` creates draft `p2` and edits it, **then** both succeed and are audited; **when** `bo` publishes `p2` or edits `p1` created by `ani`, **then** each is denied and audited; the authorization matrix shows the author's reads limited to own rows. (Added by [ADR-0017](../adr/0017-revisions-after-steps-5-to-7.md).) |
 

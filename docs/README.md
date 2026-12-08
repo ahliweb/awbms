@@ -22,7 +22,7 @@ trusted.
 | [AWBMS Stage 2 PRD](product/AWBMS-PRD.md) | Accepted 2026-11-23 (ADR-0009); `REQ-014`, `REQ-020`, `REQ-022`, `REQ-036` revised and `REQ-086` added by ADR-0017 (86 requirements) | Capabilities, `REQ-` requirements with MoSCoW and acceptance scenarios, service tiers, SLO, RTO/RPO, capacity, migration success criteria |
 | [AWBMS user research](product/AWBMS-USER-RESEARCH.md) | Accepted input — desk research, no interviews | Personas `P-01`…`P-08`, jobs-to-be-done, usage evidence, untested assumptions `UA-` and validation plan |
 | [AWBMS step 4 consumer interface validation](product/AWBMS-STEP-4-CONSUMER-INTERFACE-VALIDATION.md) | DRAFT / PROPOSED · v0.1.2 · 2026-12-08 | `#101`: per-slice `PD-03` proposals (decided in ADR-0013) `[R]` for `CAP-01`…`CAP-16`, real consumers and interfaces `[C]`, privacy and security needs on the interface, validation protocol and owner decision groups; no consumer validation performed, nothing decided |
-| [AWBMS revision proposals 2026-12-08](product/AWBMS-REVISION-PROPOSALS-2026-12-08.md) | `RVP-01`…`RVP-10` and `RVP-12` option 1 decided in ADR-0017 (applied except threat-model items); `RVP-11`…`RVP-13` deferred to the #63 review; `RVP-14`…`RVP-16` (PRD, from the step 8 findings) await an owner decision · v0.2.0 · 2026-12-08 | `#106`, `#107`: sixteen proposed revisions `RVP-01`…`RVP-16` of the PRD (`REQ-014`, `REQ-020`, `REQ-022`, `REQ-036`, `REQ-045`, `REQ-047`, `REQ-056`, a new `REQ-086` for `content_author`), the Master Blueprint §12 and §13, the architecture validation §11.3 and §15, and the threat model (`PRQ-09`, `PRQ-13`, `TB-03`), each with the current text, the proposed text, the reason and the impact; the decisions are recorded in ADR-0017 |
+| [AWBMS revision proposals 2026-12-08](product/AWBMS-REVISION-PROPOSALS-2026-12-08.md) | `RVP-01`…`RVP-10` and `RVP-12` option 1 decided in ADR-0017 (applied except threat-model items); `RVP-11`…`RVP-13` deferred to the #63 review; `RVP-14`…`RVP-16` decided in ADR-0019 and applied · v0.2.1 · 2026-12-08 | `#106`, `#107`: sixteen proposed revisions `RVP-01`…`RVP-16` of the PRD (`REQ-014`, `REQ-020`, `REQ-022`, `REQ-036`, `REQ-045`, `REQ-047`, `REQ-056`, a new `REQ-086` for `content_author`), the Master Blueprint §12 and §13, the architecture validation §11.3 and §15, and the threat model (`PRQ-09`, `PRQ-13`, `TB-03`), each with the current text, the proposed text, the reason and the impact; the decisions are recorded in ADR-0017 |
 
 ### Data (Stage 2, step 5)
 
@@ -88,6 +88,7 @@ trusted.
 | [ADR-0016 — Step 7 algorithm decisions](adr/0016-step-7-algorithm-decisions.md) | Accepted |
 | [ADR-0017 — Revise the PRD, Master Blueprint and architecture validation after steps 5 to 7](adr/0017-revisions-after-steps-5-to-7.md) | Accepted |
 | [ADR-0018 — Step 8 contract decisions](adr/0018-step-8-contract-decisions.md) | Accepted |
+| [ADR-0019 — PRD revisions after step 8](adr/0019-prd-revisions-after-step-8.md) | Accepted |
 | [ADR template](adr/TEMPLATE.md) | — |
 
 ### Development references
