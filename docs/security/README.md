@@ -16,7 +16,7 @@ work has happened somewhere. It has not.
 | [Initial threat model](AWBMS-THREAT-MODEL.md) — DFD, trust boundaries, STRIDE `THR-001`…`THR-063`, proposed requirements `PRQ-` | Draft — awaiting human security review |
 | [Privacy analysis](AWBMS-PRIVACY-ANALYSIS.md) — personal-data inventory, classification, retention, DPIA risks `DPR-`, proposed requirements `PPRQ-` | Draft — awaiting privacy/legal review; not legal advice |
 | [RBAC + ABAC + FORCE RLS spike](authorization-rls-spike-2026-12-08.md) | Isolated verification; no product control or approval |
-| [Step 6 authorization matrix](AWBMS-AUTHORIZATION-MATRIX.md) — roles, RBAC matrix, ABAC attributes, separation of duties, row-level security for all 76 tables of ERD v0.2.0, grants, proposed negative vectors `AZV-` | Draft — awaiting owner approval (`#105`); decides nothing; no policy is implemented |
+| [Step 6 authorization matrix](AWBMS-AUTHORIZATION-MATRIX.md) — roles, RBAC matrix, ABAC attributes, separation of duties, row-level security for all 77 tables of ERD v0.3.0, grants, proposed negative vectors `AZV-` | Draft — awaiting owner approval (`#105`); decides nothing; no policy is implemented |
 | [Supply-chain policy](supply-chain.md), including the secret and SAST leg (gitleaks, OpenGrep) | Current |
 
 
