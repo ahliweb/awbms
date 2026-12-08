@@ -56,7 +56,8 @@ project's own argument against maintaining the same statement in two places.
 | [0011](0011-rate-limit-failure-posture-per-endpoint-class.md) | Rate-limit failure posture is decided per endpoint class | Accepted |
 | [0012](0012-keep-vg-01-pin-and-refresh-to-release-tag-before-vg-05.md) | Keep the VG-01 pin through Stage 2 and refresh to a release tag before VG-05 | Accepted |
 | [0013](0013-pd-03-v1-slices-are-contract-only.md) | PD-03: v1 slices are contract-only, with no AWBMS-owned screen | Accepted |
-| [0014](0014-step-5-data-model-decisions.md) | Step 5 data model: tenant-scoped principals, hybrid retention, fenced cross-tenant reads, minimal personal data | Accepted |
+| [0014](0014-step-5-data-model-decisions.md) | Step 5 data model: tenant-scoped principals, hybrid retention, fenced cross-tenant reads, minimal personal data | Accepted; group C mechanism superseded by 0015 |
+| [0015](0015-step-6-authorization-decisions.md) | Step 6 authorization: tiered database enforcement, attributable operators, core SoD catalogue, templates plus custom roles | Accepted |
 
 ## Writing one
 

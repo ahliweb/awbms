@@ -2,11 +2,11 @@
 
 | Field | Value |
 |---|---|
-| Status | Accepted |
+| Status | Accepted; group C mechanism superseded by [ADR-0015](0015-step-6-authorization-decisions.md) |
 | Date | 2026-12-08 |
 | Deciders | Repository owner. Recorded choices, 2026-12-08, in the orchestrator's standard decision dialog for issue `#104`: Group A *"A1 Principal per tenant (Disarankan)"*; Group B *"B1 Hibrida (Disarankan)"*; Group C *"C1 Kebijakan terbatas (Disarankan)"*; Group D *"D1 Minimal (Disarankan)"* |
 | Supersedes | none |
-| Superseded by | none |
+| Superseded by | [ADR-0015](0015-step-6-authorization-decisions.md) for the group C host-resolution mechanism only |
 | Related registers | `AS-05`, `OD-05` (closed by ADR-0008), `VG-09`; threat model `PRQ-14`, `PRQ-20`, `PRQ-21`, `PRQ-27`, `THR-044`, `OQ-01`; privacy `PPRQ-06`, `PPRQ-09`, `OQP-06`; PRD `REQ-001`, `REQ-063`, `PD-11` |
 
 ## Context
