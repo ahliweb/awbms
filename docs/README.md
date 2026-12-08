@@ -91,6 +91,7 @@ trusted.
 | [Security documentation index](security/README.md) | Current — see its own gap list |
 | [Initial threat model](security/AWBMS-THREAT-MODEL.md) | Draft — awaiting human security review |
 | [Privacy analysis / DPIA](security/AWBMS-PRIVACY-ANALYSIS.md) | Draft — awaiting privacy/legal review |
+| [Step 6 RBAC, ABAC and RLS authorization matrix](security/AWBMS-AUTHORIZATION-MATRIX.md) | DRAFT / PROPOSED · v0.1.0 · 2026-12-08 — awaits owner approval |
 | [Security policy and vulnerability reporting](../SECURITY.md) | Current — pre-release, NOT PRODUCTION READY |
 | [Supply-chain policy](security/supply-chain.md) | Current — `cargo-deny`, `cargo audit`, Dependabot, exception policy |
 
@@ -129,7 +130,7 @@ These are absences, recorded so that nobody mistakes them for oversights.
 | Gap | Blocked on | Tracked as |
 |---|---|---|
 | No AWCMS parity corpus: request/response body fixtures and an executing authorization-vector harness | an AWBMS HTTP runtime (after gate 9) | `VG-05` |
-| No reviewed threat model or privacy analysis (drafts await human review), no accepted ERD (draft, directions in ADR-0014), no RBAC/ABAC matrix, algorithm specification or contracts | §50 steps 3 and 5–8 | `#63`, `#104`–`#107` |
+| No reviewed threat model or privacy analysis (drafts await human review), no accepted ERD (draft, directions in ADR-0014), no accepted RBAC/ABAC/RLS matrix (draft, `#105`), algorithm specification or contracts | §50 steps 3 and 5–8 | `#63`, `#104`–`#107` |
 | No AWBMS application module — the workspace holds only `crates/verification` | Blueprint sign-off, §51 step 10 | `VG-02` |
 | No performance baseline for AWBMS or AWCMS (acceptance policy decided: no-regression, ADR-0006) | benchmark corpus, §23.1 | `VG-09`, `OD-06` |
 
