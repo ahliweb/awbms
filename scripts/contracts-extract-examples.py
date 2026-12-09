@@ -11,6 +11,15 @@ Usage (run with isolated mode, like the other repository scripts):
     python3 -I scripts/contracts-extract-examples.py           # rewrite fixture
     python3 -I scripts/contracts-extract-examples.py --check   # fail if stale
 
+Every example also carries the response headers the contract declares for its
+response (`headers`, name -> text). A header takes its value from, in order, the
+header's `example`, the first of its `examples`, `schema.example`, `schema.const`
+and `schema.enum[0]`; a value is never invented. A declared header without any
+such value is listed in the top-level `headerGaps` (one "METHOD path status
+Header" string each) and is absent from the example. A response without a body
+(for example the `204` of a CORS preflight) becomes a body-less example: no
+`body` and no `contentType`, named `no_body_<status>`.
+
 Requires python3 with PyYAML and the standard library only. The output is
 deterministic: sorted keys, two-space indentation, UTF-8, one trailing newline.
 """
@@ -81,8 +90,69 @@ def media_examples(doc, where, media):
     return found
 
 
+_MISSING = object()
+
+
+def header_value(doc, header):
+    """The documented value of one response header object, or _MISSING."""
+    header = resolve(doc, header)
+    schema = resolve(doc, header.get("schema", {}))
+    if "example" in header:
+        return header["example"]
+    examples = header.get("examples")
+    if examples:
+        first = resolve(doc, next(iter(examples.values())))
+        if "value" in first:
+            return first["value"]
+    if "example" in schema:
+        return schema["example"]
+    if "const" in schema:
+        return schema["const"]
+    if schema.get("enum"):
+        return schema["enum"][0]
+    return _MISSING
+
+
+def header_text(where, name, value):
+    """HTTP header values are text: render the scalars the contract may hold."""
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    if isinstance(value, int):
+        return str(value)
+    if isinstance(value, str):
+        return value
+    fail("%s: header %s has a non-scalar example value" % (where, name))
+
+
+def response_headers(doc, where, response, gaps):
+    """Return {name: text} for the declared headers of one response.
+
+    A declared header with no documented value is recorded in `gaps` as
+    "<where> <name>" instead of being invented. `Content-Type` is skipped: the
+    OpenAPI specification ignores it in `headers`, the media type key carries it.
+    """
+    found = {}
+    for name, header in (response.get("headers") or {}).items():
+        if name.lower() == "content-type":
+            continue
+        value = header_value(doc, header)
+        if value is _MISSING:
+            gaps.add("%s %s" % (where, name))
+        else:
+            found[name] = header_text(where, name, value)
+    return found
+
+
+def status_code(where, status):
+    try:
+        return int(status)
+    except ValueError:
+        fail("%s: response key '%s' is not a status code" % (where, status))
+
+
 def extract(doc):
     operations = []
+    gaps = set()
     for path in sorted(doc["paths"]):
         item = doc["paths"][path]
         for method in METHODS:
@@ -93,14 +163,21 @@ def extract(doc):
             examples = []
             for status, response in op.get("responses", {}).items():
                 response = resolve(doc, response)
-                for content_type, media in response.get("content", {}).items():
+                code = status_code(where, status)
+                headers = response_headers(doc, "%s %s" % (where, status), response, gaps)
+                content = response.get("content") or {}
+                if not content:
+                    examples.append({"headers": headers, "name": "no_body_%d" % code, "status": code})
+                    continue
+                for content_type, media in content.items():
                     for name, value in media_examples(doc, "%s %s" % (where, status), media):
                         examples.append(
                             {
                                 "body": value,
                                 "contentType": content_type,
+                                "headers": headers,
                                 "name": name,
-                                "status": int(status),
+                                "status": code,
                             }
                         )
             if not examples:
@@ -123,8 +200,10 @@ def extract(doc):
     fallback = media_examples(doc, "components.responses.NotFound", not_found["content"]["application/json"])
     if not fallback:
         fail("components.responses.NotFound has no example for the mock fallback")
+    fallback_headers = response_headers(doc, "components.responses.NotFound", not_found, gaps)
     return {
-        "notFound": {"body": fallback[0][1], "status": 404},
+        "headerGaps": sorted(gaps),
+        "notFound": {"body": fallback[0][1], "headers": fallback_headers, "status": 404},
         "openapi": doc["openapi"],
         "operations": operations,
         "source": SOURCE,
@@ -155,6 +234,12 @@ def main(argv):
     os.makedirs(os.path.dirname(target), exist_ok=True)
     with open(target, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(text)
+    gaps = json.loads(text)["headerGaps"]
+    if gaps:
+        sys.stderr.write(
+            "contracts-extract-examples: %d declared response header(s) have no example value "
+            "(see headerGaps in %s)\n" % (len(gaps), FIXTURE)
+        )
     return 0
 
 
