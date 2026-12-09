@@ -16,7 +16,7 @@ work has happened somewhere. It has not.
 | [Initial threat model](AWBMS-THREAT-MODEL.md) — DFD, trust boundaries, STRIDE `THR-001`…`THR-063`, proposed requirements `PRQ-` | Draft — awaiting human security review |
 | [Privacy analysis](AWBMS-PRIVACY-ANALYSIS.md) — personal-data inventory, classification, retention, DPIA risks `DPR-`, proposed requirements `PPRQ-` | Draft — awaiting privacy/legal review; not legal advice |
 | [RBAC + ABAC + FORCE RLS spike](authorization-rls-spike-2026-12-08.md) | Isolated verification; no product control or approval |
-| [Step 6 authorization matrix](AWBMS-AUTHORIZATION-MATRIX.md) — roles, RBAC matrix, ABAC attributes, separation of duties, row-level security for all 77 tables of ERD v0.4.0, grants, proposed negative vectors `AZV-` | Draft — awaiting owner approval (`#105`); decides nothing; no policy is implemented |
+| [Step 6 authorization matrix](AWBMS-AUTHORIZATION-MATRIX.md) — roles, RBAC matrix, ABAC attributes, separation of duties, row-level security for all 77 tables of ERD v0.4.0, grants, proposed negative vectors `AZV-` | Accepted as the step 6 output by [ADR-0020](../adr/0020-accept-step-5-to-8-artifacts.md) (2026-12-09); revisable by ADR after `#63`; no policy is implemented |
 | [Supply-chain policy](supply-chain.md), including the secret and SAST leg (gitleaks, OpenGrep) | Current |
 
 
@@ -42,7 +42,7 @@ in the architecture validation:
 | Missing | Required by | Blocked on |
 |---|---|---|
 | Human review of the threat model and privacy analysis | §50 step 3 | a security reviewer and counsel |
-| Approved RBAC + ABAC + RLS matrix (a [draft](AWBMS-AUTHORIZATION-MATRIX.md) exists) | §50 step 6 | owner approval (`#105`), the ERD corrections it lists, and the review of the threat model and privacy analysis (`#63`) |
+| Security-reviewed RBAC + ABAC + RLS matrix (the [matrix](AWBMS-AUTHORIZATION-MATRIX.md) is accepted as the step 6 output by ADR-0020) | §50 step 6, gate 9 | the review of the threat model and privacy analysis (`#63`) and the gate 9 cross-spec review (`#124`) |
 | Security test corpus | §46 | implementation |
 | Executable authorization parity harness (vectors are frozen as prose in `contracts/legacy/awcms/authorization/`) | §2.2 | `VG-01`, `VG-05` |
 | Incident response process (vulnerability disclosure is in [`SECURITY.md`](../../SECURITY.md)) | — | an owner |

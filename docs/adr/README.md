@@ -62,6 +62,7 @@ project's own argument against maintaining the same statement in two places.
 | [0017](0017-revisions-after-steps-5-to-7.md) | Revisions after steps 5 to 7: PRD `REQ-014`, `REQ-020`, `REQ-022`, `REQ-036` and new `REQ-086`; Blueprint and validation aligned; threat model deferred to #63 | Accepted |
 | [0018](0018-step-8-contract-decisions.md) | Step 8 contracts: example-replay mock, contracts/awbms/ layout, legacy-superset errors, standard limits | Accepted |
 | [0019](0019-prd-revisions-after-step-8.md) | Revise PRD REQ-045, REQ-047 and REQ-056 after step 8 | Accepted |
+| [0020](0020-accept-step-5-to-8-artifacts.md) | Accept the step 5 to 8 artifacts as the specification inputs to gate 9 | Accepted |
 
 ## Writing one
 

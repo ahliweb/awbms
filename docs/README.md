@@ -28,7 +28,7 @@ trusted.
 
 | Document | Status | Purpose |
 |---|---|---|
-| [AWBMS ERD and data dictionary](data/AWBMS-ERD-DATA-DICTIONARY.md) | DRAFT / PROPOSED · v0.4.0 · 2026-12-08 (directions decided in ADR-0014; corrections `F-01`…`F-12`, `F-15` and the host-resolution mechanism per ADR-0015; step 7 findings `X-01`…`X-22` and the objects of ADR-0016 applied; step 8 findings `F8-02`…`F8-05` and `F8-08` applied per ADR-0018) | `#104`: 77 proposed tables (`TBL-001`…`TBL-077`, ten global) with Mermaid ERDs, composite tenant keys, column dictionary, data classification, retention classes, RLS shape, cross-table rules (ownership, append-only audit, credential isolation, idempotency, roles), traceability and four owner decision groups; decides nothing, no executable DDL |
+| [AWBMS ERD and data dictionary](data/AWBMS-ERD-DATA-DICTIONARY.md) | Accepted as the step 5 output by [ADR-0020](adr/0020-accept-step-5-to-8-artifacts.md) · v0.4.1 · 2026-12-09 (directions decided in ADR-0014; corrections `F-01`…`F-12`, `F-15` and the host-resolution mechanism per ADR-0015; step 7 findings `X-01`…`X-22` and the objects of ADR-0016 applied; step 8 findings `F8-02`…`F8-05` and `F8-08` applied per ADR-0018) | `#104`: 77 proposed tables (`TBL-001`…`TBL-077`, ten global) with Mermaid ERDs, composite tenant keys, column dictionary, data classification, retention classes, RLS shape, cross-table rules (ownership, append-only audit, credential isolation, idempotency, roles), traceability and four owner decision groups; decides nothing, no executable DDL |
 
 
 
@@ -36,15 +36,15 @@ trusted.
 
 | Document | Status | Purpose |
 |---|---|---|
-| [AWBMS domain and verification algorithm specification](specs/AWBMS-ALGORITHM-SPECIFICATION.md) | DRAFT / PROPOSED · v0.2.0 · 2026-12-08 (directions decided in ADR-0016; `X-01`…`X-22` applied to the ERD and the matrix; step 8 findings `F8-02`, `F8-10`…`F8-13` applied per ADR-0018) | `#106`: 22 testable algorithms `ALG-01`…`ALG-22` (request pipeline, admission control, tenant resolution, authorisation, audit and outbox, sign-in and sessions, machine credentials, role grants and separation of duties, operator and import grants, idempotency, outbox and jobs, retention and legal hold, restore gate, subject requests, newsletter, custom domains, provider callbacks, tenant lifecycle), parameters, proposed answers to `F-13`, `F-14` and `F-16`, four owner decision groups and findings on earlier drafts; decides nothing, no code |
-| [AWBMS step 8 contracts: OpenAPI, AsyncAPI, mock and consumer obligations](specs/AWBMS-CONTRACTS-STEP-8.md) | DRAFT / PROPOSED · v0.1.2 · 2026-12-08 (directions decided in ADR-0018; findings `F8-01`…`F8-14` applied or proposed, see §13) | `#107`: coverage per capability and wave (`complete` and `outline`), mapping of the algorithm outcomes to HTTP status and the stable `ApiError` taxonomy, idempotency, limits and tenant carriers, compatibility policy for the 15 consumer paths, consumer obligations of ADR-0013 group B, mock and `SC-2` plan, operator command line (`REQ-083`), events, findings `F8-01`…`F8-14` and four owner decision groups; decides nothing, no code |
+| [AWBMS domain and verification algorithm specification](specs/AWBMS-ALGORITHM-SPECIFICATION.md) | Accepted as the step 7 output by [ADR-0020](adr/0020-accept-step-5-to-8-artifacts.md) · v0.2.1 · 2026-12-09 (directions decided in ADR-0016; `X-01`…`X-22` applied to the ERD and the matrix; step 8 findings `F8-02`, `F8-10`…`F8-13` applied per ADR-0018) | `#106`: 22 testable algorithms `ALG-01`…`ALG-22` (request pipeline, admission control, tenant resolution, authorisation, audit and outbox, sign-in and sessions, machine credentials, role grants and separation of duties, operator and import grants, idempotency, outbox and jobs, retention and legal hold, restore gate, subject requests, newsletter, custom domains, provider callbacks, tenant lifecycle), parameters, proposed answers to `F-13`, `F-14` and `F-16`, four owner decision groups and findings on earlier drafts; decides nothing, no code |
+| [AWBMS step 8 contracts: OpenAPI, AsyncAPI, mock and consumer obligations](specs/AWBMS-CONTRACTS-STEP-8.md) | Accepted as the step 8 output by [ADR-0020](adr/0020-accept-step-5-to-8-artifacts.md) · v0.1.3 · 2026-12-09 (directions decided in ADR-0018; findings `F8-01`…`F8-14` applied or proposed, see §13) | `#107`: coverage per capability and wave (`complete` and `outline`), mapping of the algorithm outcomes to HTTP status and the stable `ApiError` taxonomy, idempotency, limits and tenant carriers, compatibility policy for the 15 consumer paths, consumer obligations of ADR-0013 group B, mock and `SC-2` plan, operator command line (`REQ-083`), events, findings `F8-01`…`F8-14` and four owner decision groups; decides nothing, no code |
 
 ### Contracts (Stage 2, step 8)
 
 | File | Status | Purpose |
 |---|---|---|
-| [`contracts/awbms/openapi/awbms-api.openapi.yaml`](../contracts/awbms/openapi/awbms-api.openapi.yaml) | DRAFT / PROPOSED · v0.1.0-draft · 2026-12-08 | `#107`: OpenAPI 3.1 contract of the AWBMS HTTP API; the 15 AWCMS-Astro consumer paths and wave 1 are complete with synthetic examples, wave 2 and the rest of wave 3 are outline; permission, admission class, idempotency, trace and consumer obligations on every operation |
-| [`contracts/awbms/asyncapi/awbms-events.asyncapi.yaml`](../contracts/awbms/asyncapi/awbms-events.asyncapi.yaml) | DRAFT / PROPOSED · v0.1.0-draft · 2026-12-08 | `#107`: AsyncAPI 3.0 contract of the transactional-outbox events (envelope, privacy class, producers and consumers, at-least-once and deduplication semantics) |
+| [`contracts/awbms/openapi/awbms-api.openapi.yaml`](../contracts/awbms/openapi/awbms-api.openapi.yaml) | Accepted as part of the step 8 output by [ADR-0020](adr/0020-accept-step-5-to-8-artifacts.md) · v0.1.0-draft · 2026-12-08 | `#107`: OpenAPI 3.1 contract of the AWBMS HTTP API; the 15 AWCMS-Astro consumer paths and wave 1 are complete with synthetic examples, wave 2 and the rest of wave 3 are outline; permission, admission class, idempotency, trace and consumer obligations on every operation |
+| [`contracts/awbms/asyncapi/awbms-events.asyncapi.yaml`](../contracts/awbms/asyncapi/awbms-events.asyncapi.yaml) | Accepted as part of the step 8 output by [ADR-0020](adr/0020-accept-step-5-to-8-artifacts.md) · v0.1.0-draft · 2026-12-08 | `#107`: AsyncAPI 3.0 contract of the transactional-outbox events (envelope, privacy class, producers and consumers, at-least-once and deduplication semantics) |
 
 ### Research (non-binding)
 
@@ -89,6 +89,7 @@ trusted.
 | [ADR-0017 — Revise the PRD, Master Blueprint and architecture validation after steps 5 to 7](adr/0017-revisions-after-steps-5-to-7.md) | Accepted |
 | [ADR-0018 — Step 8 contract decisions](adr/0018-step-8-contract-decisions.md) | Accepted |
 | [ADR-0019 — PRD revisions after step 8](adr/0019-prd-revisions-after-step-8.md) | Accepted |
+| [ADR-0020 — Accept the step 5 to 8 artifacts as the specification inputs to gate 9](adr/0020-accept-step-5-to-8-artifacts.md) | Accepted |
 | [ADR template](adr/TEMPLATE.md) | — |
 
 ### Development references
@@ -111,7 +112,7 @@ trusted.
 | [Security documentation index](security/README.md) | Current — see its own gap list |
 | [Initial threat model](security/AWBMS-THREAT-MODEL.md) | Draft — awaiting human security review |
 | [Privacy analysis / DPIA](security/AWBMS-PRIVACY-ANALYSIS.md) | Draft — awaiting privacy/legal review |
-| [Step 6 RBAC, ABAC and RLS authorization matrix](security/AWBMS-AUTHORIZATION-MATRIX.md) | DRAFT / PROPOSED · v0.2.1 · 2026-12-08 — directions decided in ADR-0015; aligned with ERD v0.4.0, ADR-0016 (six database roles, `OA-09`, `MC-B`) and ADR-0018 (rejection of a role grant) |
+| [Step 6 RBAC, ABAC and RLS authorization matrix](security/AWBMS-AUTHORIZATION-MATRIX.md) | Accepted as the step 6 output by [ADR-0020](adr/0020-accept-step-5-to-8-artifacts.md) · v0.2.2 · 2026-12-09 — directions decided in ADR-0015; aligned with ERD v0.4.0, ADR-0016 (six database roles, `OA-09`, `MC-B`) and ADR-0018 (rejection of a role grant) |
 | [Security policy and vulnerability reporting](../SECURITY.md) | Current — pre-release, NOT PRODUCTION READY |
 | [Supply-chain policy](security/supply-chain.md) | Current — `cargo-deny`, `cargo audit`, Dependabot, exception policy |
 
