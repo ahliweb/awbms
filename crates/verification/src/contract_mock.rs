@@ -243,7 +243,10 @@ async fn replay(State(fixture): State<Arc<Fixture>>, request: Request<Body>) -> 
     replay_response(
         status,
         example.body.as_ref(),
-        example.content_type.as_deref().unwrap_or("application/json"),
+        example
+            .content_type
+            .as_deref()
+            .unwrap_or("application/json"),
         &example.headers,
         Some(&example.name),
     )
