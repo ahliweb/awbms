@@ -92,6 +92,7 @@ trusted.
 | [ADR-0018 — Step 8 contract decisions](adr/0018-step-8-contract-decisions.md) | Accepted |
 | [ADR-0019 — PRD revisions after step 8](adr/0019-prd-revisions-after-step-8.md) | Accepted |
 | [ADR-0020 — Accept the step 5 to 8 artifacts as the specification inputs to gate 9](adr/0020-accept-step-5-to-8-artifacts.md) | Accepted |
+| [ADR-0021 — Decisions on the SC-2, re-review and test strategy findings](adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md) | Accepted |
 | [ADR template](adr/TEMPLATE.md) | — |
 
 ### Development references
