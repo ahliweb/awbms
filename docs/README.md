@@ -114,6 +114,7 @@ trusted.
 | [Security documentation index](security/README.md) | Current — see its own gap list |
 | [Initial threat model](security/AWBMS-THREAT-MODEL.md) | Draft — awaiting human security review |
 | [Privacy analysis / DPIA](security/AWBMS-PRIVACY-ANALYSIS.md) | Draft — awaiting privacy/legal review |
+| [Security and privacy re-review (second pass of step 3)](security/AWBMS-SECURITY-PRIVACY-REREVIEW.md) | Draft — AI-prepared, not a human review · v0.1.0 · 2026-12-09; findings `RR-01`…`RR-23` (`#127`) |
 | [Step 6 RBAC, ABAC and RLS authorization matrix](security/AWBMS-AUTHORIZATION-MATRIX.md) | Accepted as the step 6 output by [ADR-0020](adr/0020-accept-step-5-to-8-artifacts.md) · v0.2.2 · 2026-12-09 — directions decided in ADR-0015; aligned with ERD v0.4.0, ADR-0016 (six database roles, `OA-09`, `MC-B`) and ADR-0018 (rejection of a role grant) |
 | [Security policy and vulnerability reporting](../SECURITY.md) | Current — pre-release, NOT PRODUCTION READY |
 | [Supply-chain policy](security/supply-chain.md) | Current — `cargo-deny`, `cargo audit`, Dependabot, exception policy |
