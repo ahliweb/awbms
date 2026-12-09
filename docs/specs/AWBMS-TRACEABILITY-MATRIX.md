@@ -45,7 +45,7 @@ This file is the output of one script run over the committed specifications. It 
 - Table cells of the matrix show a count and a few examples; the complete lists are in the reverse indexes of section 6.
 - Range notation in the sources (`X-001` to `X-004`, `X-001`…`X-004`) is expanded. Shorthand without the prefix on the second identifier (for example `TBL-018`, `026`) is not, and only the first identifier is read.
 - The ERD records data classification per column and the retention class per table, but not the data-subject-right path per table (see section 4.6).
-- The test strategy is **not present** in the repository at generation: the `TST` column is empty and every requirement is reported as having no test case. That is a legitimate state until issue #126 lands, and it changes the moment the file exists.
+- The test strategy is read: its `TST-nnn` rows (first cell the identifier, second cell the `REQ-nnn` list) are linked.
 
 ## 2. Sources
 
@@ -58,7 +58,7 @@ This file is the output of one script run over the committed specifications. It 
 | `docs/security/AWBMS-THREAT-MODEL.md` | no version row in the header | threat register and mitigation traces |
 | `contracts/awbms/openapi/awbms-api.openapi.yaml` | info.version 0.1.0-draft | operations |
 | `contracts/awbms/asyncapi/awbms-events.asyncapi.yaml` | info.version 0.1.0-draft | channels and operations |
-| `docs/specs/AWBMS-TEST-STRATEGY.md` | not present | test cases (the file is written by issue #126) |
+| `docs/specs/AWBMS-TEST-STRATEGY.md` | v0.1.0 | test cases |
 
 ## 3. Totals
 
@@ -73,7 +73,7 @@ This file is the output of one script run over the committed specifications. It 
 | Threats `THR-` | 63 | Threat model section 4 |
 | HTTP operations | 118 (100 with a permission marker, 18 public) | OpenAPI |
 | Event channels | 17, with 17 send and 22 receive operations | AsyncAPI |
-| Test cases `TST-` | 0 (file not present) | Test strategy |
+| Test cases `TST-` | 122 | Test strategy |
 
 ## 4. Gate 9 queries
 
@@ -88,10 +88,8 @@ Each result gives a count and the explicit list, or `none`.
 
 ### 4.2 Test coverage
 
-The test strategy is not present, so no requirement has a test case.
-
-- `Must` requirements with no `TST-`: **76** — `REQ-001` to `REQ-014`, `REQ-016` to `REQ-023`, `REQ-025`, `REQ-027` to `REQ-043`, `REQ-045`, `REQ-047` to `REQ-050`, `REQ-052` to `REQ-070`, `REQ-072` to `REQ-076`, `REQ-078` to `REQ-082`, `REQ-084`, `REQ-085`
-- All requirements with no `TST-`: **86** — `REQ-001` to `REQ-086`
+- `Must` requirements with no `TST-`: **0** — none
+- All requirements with no `TST-`: **0** — none
 
 ### 4.3 Requirements without a trace
 
@@ -144,7 +142,8 @@ An identifier is dangling when a source reads it but its register has no row: `R
 
 ### 4.8 Test cases without a parent requirement
 
-Not evaluated: the test strategy is not present.
+- Test cases with no `REQ-`: **0** — none
+- Test cases naming a `REQ-` that does not exist: **0** — none
 
 ## 5. Requirement matrix
 
@@ -152,92 +151,92 @@ One row per requirement. Each cell is a count and the first few items; the compl
 
 | REQ | Pri | CAP | TBL | Permission | Operation | Event | THR | ALG | AZV | TST |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `REQ-001` | Must | `CAP-01` | 4: `TBL-001`, `TBL-029`, `TBL-032`, … | 1: `tenant_admin:settings.read` | 1: `getTenant` | — | 15: `THR-001`, `THR-003`, `THR-004`, … | 3: `ALG-01`, `ALG-04`, `ALG-21` | 4: `AZV-01`, `AZV-02`, `AZV-07`, … | — |
-| `REQ-002` | Must | `CAP-01` | 1: `TBL-001` | — | — | — | 2: `THR-020`, `THR-027` | — | — | — |
-| `REQ-003` | Must | `CAP-01` | 6: `TBL-001`, `TBL-002`, `TBL-003`, … | — | — | 2: `awbms.identity.invitation.issued`, `awbms.tenant.status.changed` | 7: `THR-020`, `THR-025`, `THR-027`, … | 5: `ALG-05`, `ALG-06`, `ALG-11`, … | 5: `AZV-06`, `AZV-39`, `AZV-40`, … | — |
-| `REQ-004` | Must | `CAP-01` | 10: `TBL-001`, `TBL-003`, `TBL-004`, … | 2: `tenant_admin:settings.read`, `tenant_admin:settings.write` | 3: `getTenant`, `listTenantStatusHistory`, `updateTenantSettings` | 1: `awbms.tenant.status.changed` | 13: `THR-002`, `THR-011`, `THR-020`, … | 7: `ALG-01`, `ALG-04`, `ALG-05`, … | 7: `AZV-06`, `AZV-16`, `AZV-26`, … | — |
-| `REQ-005` | Must | `CAP-03` | 11: `TBL-004`, `TBL-005`, `TBL-006`, … | 1: `identity_access:principal.read` | 9: `acceptInvitation`, `changePassword`, `completePasswordReset`, … | — | 11: `THR-003`, `THR-007`, `THR-008`, … | 7: `ALG-01`, `ALG-02`, `ALG-04`, … | 2: `AZV-16`, `AZV-26` | — |
-| `REQ-006` | Must | `CAP-03` | 8: `TBL-004`, `TBL-007`, `TBL-008`, … | 4: `identity_access:principal.remove`, `identity_access:role.revoke`, `identity_access:session.read-others`, … | 7: `changePassword`, `completePasswordReset`, `listSessions`, … | — | 8: `THR-007`, `THR-008`, `THR-011`, … | 6: `ALG-01`, `ALG-02`, `ALG-04`, … | 2: `AZV-16`, `AZV-26` | — |
-| `REQ-007` | Must | `CAP-03` | 6: `TBL-004`, `TBL-007`, `TBL-008`, … | — | — | — | 2: `THR-011`, `THR-030` | 1: `ALG-07` | 2: `AZV-16`, `AZV-26` | — |
-| `REQ-008` | Must | `CAP-03` | 11: `TBL-004`, `TBL-005`, `TBL-006`, … | — | 2: `stepUp`, `verifySecondFactor` | — | 14: `THR-007`, `THR-008`, `THR-011`, … | 4: `ALG-01`, `ALG-02`, `ALG-06`, … | 2: `AZV-16`, `AZV-26` | — |
-| `REQ-009` | Must | `CAP-03` | 11: `TBL-004`, `TBL-005`, `TBL-006`, … | 1: `identity_access:principal.unlock` | 2: `signIn`, `unlockPrincipal` | — | 15: `THR-003`, `THR-005`, `THR-007`, … | 6: `ALG-01`, `ALG-02`, `ALG-04`, … | — | — |
-| `REQ-010` | Must | `CAP-03` | 10: `TBL-004`, `TBL-005`, `TBL-006`, … | — | 1: `signIn` | — | 8: `THR-007`, `THR-008`, `THR-011`, … | 5: `ALG-01`, `ALG-02`, `ALG-06`, … | — | — |
-| `REQ-011` | Must | `CAP-03` | 11: `TBL-004`, `TBL-005`, `TBL-006`, … | — | 1: `signIn` | — | 13: `THR-007`, `THR-008`, `THR-011`, … | 6: `ALG-01`, `ALG-02`, `ALG-06`, … | 2: `AZV-16`, `AZV-26` | — |
-| `REQ-012` | Must | `CAP-03` | 3: `TBL-012`, `TBL-013`, `TBL-045` | 4: `identity_access:credential.issue`, `identity_access:credential.issue-write`, `identity_access:credential.read`, … | 5: `accessIssueMachineCredential`, `accessListMachineCredentials`, `approveMachineCredential`, … | — | 14: `THR-003`, `THR-011`, `THR-012`, … | 5: `ALG-01`, `ALG-04`, `ALG-08`, … | 3: `AZV-19`, `AZV-28`, `AZV-47` | — |
-| `REQ-013` | Must | `CAP-03` | 3: `TBL-012`, `TBL-013`, `TBL-045` | — | — | — | 8: `THR-015`, `THR-016`, `THR-017`, … | 2: `ALG-09`, `ALG-22` | 2: `AZV-19`, `AZV-28` | — |
-| `REQ-014` | Must | `CAP-03` | 6: `TBL-012`, `TBL-013`, `TBL-029`, … | 2: `identity_access:credential.issue`, `identity_access:credential.issue-write` | 1: `accessIssueMachineCredential` | — | 18: `THR-001`, `THR-003`, `THR-004`, … | 5: `ALG-01`, `ALG-04`, `ALG-08`, … | 2: `AZV-19`, `AZV-28` | — |
-| `REQ-015` | Should | `CAP-02` | 1: `TBL-006` | 2: `profile_identity:profile.read-others`, `profile_identity:profile.write-others` | 4: `getOwnProfile`, `getProfile`, `updateOwnProfile`, … | — | 1: `THR-024` | 3: `ALG-01`, `ALG-04`, `ALG-05` | — | — |
-| `REQ-016` | Must | `CAP-03` | 13: `TBL-018`, `TBL-019`, `TBL-020`, … | 3: `identity_access:abac.manage`, `identity_access:role.read`, `identity_access:rule.read` | 3: `listAbacPolicies`, `listPermissions`, `replaceAbacPolicy` | — | 13: `THR-001`, `THR-003`, `THR-004`, … | 3: `ALG-01`, `ALG-04`, `ALG-05` | 5: `AZV-13`, `AZV-14`, `AZV-15`, … | — |
-| `REQ-017` | Must | `CAP-03` | 13: `TBL-004`, `TBL-015`, `TBL-018`, … | 9: `identity_access:abac.manage`, `identity_access:principal.invite`, `identity_access:principal.remove`, … | 15: `acceptInvitation`, `approveRoleGrant`, `createRole`, … | 1: `awbms.identity.role.granted` | 10: `THR-007`, `THR-008`, `THR-012`, … | 9: `ALG-01`, `ALG-02`, `ALG-04`, … | 9: `AZV-13`, `AZV-15`, `AZV-16`, … | — |
-| `REQ-018` | Must | `CAP-03` | 14: `TBL-012`, `TBL-013`, `TBL-018`, … | 6: `identity_access:credential.issue`, `identity_access:credential.issue-write`, `identity_access:role.approve`, … | 7: `accessIssueMachineCredential`, `approveMachineCredential`, `approveRoleGrant`, … | 2: `awbms.identity.approver.missing`, `awbms.identity.role.granted` | 9: `THR-015`, `THR-016`, `THR-017`, … | 7: `ALG-01`, `ALG-04`, `ALG-05`, … | 10: `AZV-13`, `AZV-15`, `AZV-16`, … | — |
-| `REQ-019` | Must | `CAP-04` | 17: `TBL-018`, `TBL-019`, `TBL-020`, … | 2: `module_management:module.read`, `module_management:module.toggle` | 3: `getModule`, `listModules`, `setModuleEnabled` | — | 8: `THR-021`, `THR-024`, `THR-028`, … | 4: `ALG-01`, `ALG-04`, `ALG-05`, … | 6: `AZV-13`, `AZV-15`, `AZV-16`, … | — |
-| `REQ-020` | Must | `CAP-05` | 4: `TBL-003`, `TBL-029`, `TBL-032`, … | 4: `logging:audit.search`, `module_management:module-settings.manage`, `profile_identity:profile.write-others`, … | 5: `searchAuditEvents`, `updateModuleSettings`, `updateOwnProfile`, … | — | 13: `THR-001`, `THR-003`, `THR-004`, … | 3: `ALG-01`, `ALG-04`, `ALG-05` | — | — |
-| `REQ-021` | Must | `CAP-05` | 2: `TBL-029`, `TBL-032` | — | — | — | 10: `THR-020`, `THR-021`, `THR-024`, … | 1: `ALG-05` | 2: `AZV-11`, `AZV-31` | — |
-| `REQ-022` | Must | `CAP-05` | 13: `TBL-018`, `TBL-019`, `TBL-020`, … | 2: `logging:audit.search`, `logging:oplog.read` | 2: `listAuthorizationDecisions`, `searchAuditEvents` | — | 17: `THR-001`, `THR-003`, `THR-004`, … | 3: `ALG-01`, `ALG-04`, `ALG-05` | 4: `AZV-13`, `AZV-15`, `AZV-16`, … | — |
-| `REQ-023` | Must | `CAP-05` | 2: `TBL-029`, `TBL-030` | 1: `logging:oplog.read` | 1: `listAuthorizationDecisions` | — | 4: `THR-033`, `THR-034`, `THR-035`, … | 2: `ALG-01`, `ALG-04` | — | — |
-| `REQ-024` | Should | `CAP-05` | 1: `TBL-029` | 2: `logging:audit.export`, `logging:audit.search` | 2: `requestAuditExport`, `searchAuditEvents` | — | 4: `THR-033`, `THR-034`, `THR-035`, … | 4: `ALG-01`, `ALG-04`, `ALG-05`, … | — | — |
-| `REQ-025` | Must | `CAP-04` | 14: `TBL-013`, `TBL-018`, `TBL-019`, … | 3: `identity_access:role.read`, `module_management:module-settings.manage`, `module_management:module.read` | 4: `getModuleSettings`, `listModules`, `listPermissions`, … | — | 7: `THR-017`, `THR-024`, `THR-025`, … | 3: `ALG-01`, `ALG-04`, `ALG-05` | 4: `AZV-13`, `AZV-15`, `AZV-16`, … | — |
-| `REQ-026` | Should | `CAP-04` | 1: `TBL-027` | 1: `module_management:module.toggle` | 1: `setModuleEnabled` | — | 2: `THR-028`, `THR-030` | 3: `ALG-01`, `ALG-04`, `ALG-05` | — | — |
-| `REQ-027` | Must | PLT | 4: `TBL-029`, `TBL-032`, `TBL-038`, … | — | — | — | 16: `THR-001`, `THR-003`, `THR-004`, … | 2: `ALG-01`, `ALG-05` | — | — |
-| `REQ-028` | Must | PLT | 9: `TBL-029`, `TBL-032`, `TBL-038`, … | — | — | — | 20: `THR-001`, `THR-003`, `THR-004`, … | 3: `ALG-01`, `ALG-02`, `ALG-18` | 1: `AZV-30` | — |
-| `REQ-029` | Must | PLT | 3: `TBL-029`, `TBL-032`, `TBL-038` | — | — | — | 16: `THR-001`, `THR-003`, `THR-004`, … | 2: `ALG-01`, `ALG-02` | — | — |
-| `REQ-030` | Must | PLT | 19: `TBL-004`, `TBL-007`, `TBL-008`, … | — | — | — | 14: `THR-001`, `THR-003`, `THR-004`, … | 3: `ALG-01`, `ALG-04`, `ALG-07` | 5: `AZV-13`, `AZV-15`, `AZV-16`, … | — |
-| `REQ-031` | Must | PLT | — | — | — | — | 2: `THR-049`, `THR-051` | — | — | — |
-| `REQ-032` | Must | PLT | — | — | — | — | 1: `THR-062` | — | — | — |
-| `REQ-033` | Must | `CAP-06` | 6: `TBL-029`, `TBL-032`, `TBL-033`, … | — | — | 17: `awbms.blog.post.published`, `awbms.blog.post.unpublished`, `awbms.email.provider-event.received`, … | 15: `THR-001`, `THR-003`, `THR-004`, … | 12: `ALG-01`, `ALG-05`, `ALG-06`, … | 1: `AZV-37` | — |
-| `REQ-034` | Must | `CAP-06` | 5: `TBL-029`, `TBL-032`, `TBL-033`, … | — | — | 17: `awbms.blog.post.published`, `awbms.blog.post.unpublished`, `awbms.email.provider-event.received`, … | 8: `THR-025`, `THR-026`, `THR-033`, … | 11: `ALG-05`, `ALG-06`, `ALG-10`, … | 1: `AZV-37` | — |
-| `REQ-035` | Must | `CAP-06` | 9: `TBL-001`, `TBL-003`, `TBL-032`, … | 1: `domain_event_runtime:dead-letter.read` | 1: `listDeadLetters` | — | 8: `THR-025`, `THR-026`, `THR-034`, … | 5: `ALG-01`, `ALG-04`, `ALG-11`, … | 5: `AZV-37`, `AZV-39`, `AZV-40`, … | — |
-| `REQ-036` | Must | `CAP-06` | 3: `TBL-035`, `TBL-036`, `TBL-037` | — | — | — | 4: `THR-026`, `THR-038`, `THR-039`, … | 1: `ALG-14` | — | — |
-| `REQ-037` | Must | `CAP-06` | 6: `TBL-029`, `TBL-032`, `TBL-035`, … | — | — | — | 14: `THR-001`, `THR-003`, `THR-004`, … | 2: `ALG-01`, `ALG-14` | — | — |
-| `REQ-038` | Must | `CAP-06` | 1: `TBL-038` | 11: `blog_content:post.publish`, `data_lifecycle:legal-hold.place`, `data_lifecycle:legal-hold.release`, … | 11: `accessIssueMachineCredential`, `approveMachineCredential`, `approveRoleGrant`, … | — | 11: `THR-016`, `THR-017`, `THR-018`, … | 8: `ALG-01`, `ALG-04`, `ALG-09`, … | 1: `AZV-29` | — |
-| `REQ-039` | Must | `CAP-06` | 1: `TBL-038` | — | — | — | 5: `THR-037`, `THR-038`, `THR-039`, … | 1: `ALG-12` | 1: `AZV-29` | — |
-| `REQ-040` | Must | `CAP-07` | 9: `TBL-002`, `TBL-028`, `TBL-039`, … | 1: `data_lifecycle:retention.read` | 1: `getRetentionOverview` | — | 4: `THR-025`, `THR-032`, `THR-048`, … | 3: `ALG-01`, `ALG-04`, `ALG-15` | 4: `AZV-32`, `AZV-33`, `AZV-34`, … | — |
-| `REQ-041` | Must | `CAP-07` | 9: `TBL-001`, `TBL-003`, `TBL-039`, … | 2: `data_lifecycle:lifecycle-run.read`, `data_lifecycle:retention.read` | 2: `getRetentionOverview`, `listLifecycleRuns` | 1: `awbms.tenant.offboarding.started` | 8: `THR-002`, `THR-025`, `THR-033`, … | 5: `ALG-01`, `ALG-04`, `ALG-13`, … | 6: `AZV-06`, `AZV-25`, `AZV-32`, … | — |
-| `REQ-042` | Must | `CAP-07` | 8: `TBL-039`, `TBL-040`, `TBL-041`, … | 4: `data_lifecycle:legal-hold.place`, `data_lifecycle:legal-hold.release`, `data_lifecycle:retention.read`, … | 4: `executeSubjectRequest`, `listLegalHolds`, `placeLegalHold`, … | 1: `awbms.lifecycle.hold.placed` | 4: `THR-025`, `THR-033`, `THR-048`, … | 6: `ALG-01`, `ALG-04`, `ALG-12`, … | 4: `AZV-32`, `AZV-33`, `AZV-34`, … | — |
-| `REQ-043` | Must | `CAP-07` | 6: `TBL-005`, `TBL-041`, `TBL-042`, … | 4: `data_lifecycle:subject-request.execute`, `data_lifecycle:subject-request.intake`, `data_lifecycle:subject-request.read`, … | 7: `executeSubjectRequest`, `getSubjectRequest`, `listSubjectRequests`, … | 2: `awbms.lifecycle.erasure.completed`, `awbms.lifecycle.request.received` | 2: `THR-013`, `THR-048` | 8: `ALG-01`, `ALG-02`, `ALG-03`, … | — | — |
-| `REQ-044` | Should | `CAP-07` | 8: `TBL-039`, `TBL-040`, `TBL-041`, … | — | — | — | 3: `THR-025`, `THR-048`, `THR-057` | 3: `ALG-15`, `ALG-16`, `ALG-17` | 4: `AZV-32`, `AZV-33`, `AZV-34`, … | — |
-| `REQ-045` | Must | `CAP-09` | 5: `TBL-029`, `TBL-032`, `TBL-038`, … | 1: `tenant_domain:domain.read` | 7: `analyticsCollectPreflight`, `listTenantDomains`, `newsletterConfirmPreflight`, … | — | 17: `THR-001`, `THR-003`, `THR-004`, … | 6: `ALG-01`, `ALG-02`, `ALG-03`, … | 1: `AZV-36` | — |
-| `REQ-046` | Should | `CAP-09` | 2: `TBL-051`, `TBL-075` | 3: `tenant_domain:domain.deactivate`, `tenant_domain:domain.read`, `tenant_domain:domain.register` | 3: `deactivateTenantDomain`, `listTenantDomains`, `registerTenantDomain` | 2: `awbms.tenant.domain.deactivated`, `awbms.tenant.domain.verified` | 3: `THR-022`, `THR-023`, `THR-040` | 6: `ALG-01`, `ALG-03`, `ALG-04`, … | 1: `AZV-36` | — |
-| `REQ-047` | Must | PLT | 11: `TBL-052`, `TBL-054`, `TBL-055`, … | 6: `blog_content:post.read-draft`, `blog_content:published.read`, `media_library:media-state.read`, … | 13: `analyticsCollect`, `blogListMenus`, `blogListPosts`, … | — | 12: `THR-001`, `THR-002`, `THR-005`, … | 5: `ALG-01`, `ALG-02`, `ALG-03`, … | — | — |
-| `REQ-048` | Must | PLT | — | — | — | — | 1: `THR-047` | — | — | — |
-| `REQ-049` | Must | PLT | 3: `TBL-029`, `TBL-032`, `TBL-038` | — | — | — | 8: `THR-001`, `THR-003`, `THR-004`, … | 1: `ALG-01` | — | — |
-| `REQ-050` | Must | PLT | — | — | — | — | 1: `THR-028` | — | — | — |
-| `REQ-051` | Could | `CAP-03` | 3: `TBL-011`, `TBL-012`, `TBL-013` | 3: `identity_access:credential.issue`, `identity_access:credential.issue-write`, `identity_access:credential.read` | 3: `accessIssueMachineCredential`, `accessListMachineCredentials`, `introspectAuthSession` | — | 7: `THR-007`, `THR-011`, `THR-015`, … | 5: `ALG-01`, `ALG-04`, `ALG-07`, … | — | — |
-| `REQ-052` | Must | `CAP-10` | 1: `TBL-052` | 1: `media_library:published.read` | 1: `mediaResolveObjects` | — | 4: `THR-002`, `THR-024`, `THR-041`, … | 2: `ALG-01`, `ALG-04` | — | — |
-| `REQ-053` | Must | `CAP-10` | 2: `TBL-052`, `TBL-053` | 6: `media_library:media.delete-any`, `media_library:media.delete-own`, `media_library:media.edit-any`, … | 4: `deleteMedia`, `listMedia`, `registerMedia`, … | — | 4: `THR-002`, `THR-024`, `THR-041`, … | 3: `ALG-01`, `ALG-04`, `ALG-12` | — | — |
-| `REQ-054` | Must | `CAP-10` | 1: `TBL-054` | 1: `media_library:media-state.read` | 1: `mediaPublicOrigin` | — | 5: `THR-002`, `THR-024`, `THR-027`, … | 2: `ALG-01`, `ALG-04` | — | — |
-| `REQ-055` | Must | `CAP-11` | 2: `TBL-055`, `TBL-056` | 12: `blog_content:menu.manage`, `blog_content:post.create`, `blog_content:post.delete-any`, … | 10: `createMenu`, `createPost`, `createTerm`, … | 1: `awbms.blog.post.published` | 5: `THR-002`, `THR-024`, `THR-041`, … | 5: `ALG-01`, `ALG-04`, `ALG-05`, … | 1: `AZV-23` | — |
-| `REQ-056` | Must | `CAP-11` | 6: `TBL-055`, `TBL-057`, `TBL-058`, … | 2: `blog_content:post.read-draft`, `blog_content:published.read` | 4: `blogListMenus`, `blogListPosts`, `blogListTerms`, … | — | 10: `THR-001`, `THR-002`, `THR-016`, … | 2: `ALG-01`, `ALG-04` | 1: `AZV-22` | — |
-| `REQ-057` | Must | `CAP-11` | 2: `TBL-055`, `TBL-065` | 5: `blog_content:post.publish`, `blog_content:post.read-draft`, `blog_content:post.unpublish`, … | 5: `blogListPosts`, `publishPost`, `rebuildSearchIndex`, … | 2: `awbms.blog.post.published`, `awbms.blog.post.unpublished` | 9: `THR-002`, `THR-005`, `THR-024`, … | 8: `ALG-01`, `ALG-02`, `ALG-03`, … | 2: `AZV-22`, `AZV-25` | — |
-| `REQ-058` | Must | `CAP-13` | 3: `TBL-065`, `TBL-066`, `TBL-067` | 3: `site_search:index.rebuild`, `site_search:querylog.read`, `site_search:search-settings.manage` | 4: `listSearchQueryLog`, `rebuildSearchIndex`, `siteSearchQuery`, … | — | 7: `THR-005`, `THR-022`, `THR-025`, … | 6: `ALG-01`, `ALG-02`, `ALG-03`, … | — | — |
-| `REQ-059` | Must | `CAP-13` | 3: `TBL-065`, `TBL-066`, `TBL-067` | — | 1: `siteSearchSuggest` | — | 3: `THR-005`, `THR-025`, `THR-046` | 3: `ALG-01`, `ALG-02`, `ALG-03` | — | — |
-| `REQ-060` | Must | `CAP-15` | 2: `TBL-062`, `TBL-072` | 3: `seo_distribution:seo.read`, `site_profile:site-profile.manage`, `site_profile:site-profile.read` | 3: `getSiteProfile`, `siteProfileComposedRead`, `updateSiteProfile` | — | 1: `THR-001` | 3: `ALG-01`, `ALG-04`, `ALG-05` | — | — |
-| `REQ-061` | Must | `CAP-12` | 3: `TBL-062`, `TBL-063`, `TBL-064` | 5: `seo_distribution:notfound.read`, `seo_distribution:redirect.manage`, `seo_distribution:seo.manage`, … | 6: `createSeoRedirect`, `getSeoSettings`, `listNotFoundObservations`, … | — | 2: `THR-001`, `THR-045` | 3: `ALG-01`, `ALG-04`, `ALG-05` | — | — |
-| `REQ-062` | Must | `CAP-16` | 2: `TBL-073`, `TBL-074` | 1: `visitor_analytics:report.read` | 2: `analyticsCollect`, `getAnalyticsReport` | — | 11: `THR-005`, `THR-007`, `THR-008`, … | 4: `ALG-01`, `ALG-02`, `ALG-03`, … | — | — |
-| `REQ-063` | Must | `CAP-16` | 3: `TBL-073`, `TBL-074`, `TBL-077` | 1: `visitor_analytics:report.read` | 2: `analyticsCollect`, `getAnalyticsReport` | — | 9: `THR-005`, `THR-007`, `THR-008`, … | 4: `ALG-01`, `ALG-02`, `ALG-03`, … | — | — |
-| `REQ-064` | Must | `CAP-16` | 2: `TBL-073`, `TBL-077` | — | 1: `analyticsCollect` | — | 9: `THR-005`, `THR-007`, `THR-008`, … | 3: `ALG-01`, `ALG-02`, `ALG-03` | — | — |
-| `REQ-065` | Must | `CAP-14` | 6: `TBL-047`, `TBL-048`, `TBL-049`, … | 1: `newsletter:subscriber.read` | 4: `listNewsletterSubscribers`, `newsletterConfirm`, `newsletterSubscribe`, … | 2: `awbms.newsletter.confirmation.requested`, `awbms.newsletter.subscriber.confirmed` | 13: `THR-003`, `THR-005`, `THR-007`, … | 5: `ALG-01`, `ALG-02`, `ALG-04`, … | 1: `AZV-30` | — |
-| `REQ-066` | Must | `CAP-14` | 7: `TBL-047`, `TBL-048`, `TBL-049`, … | — | 1: `newsletterSubscribe` | — | 12: `THR-003`, `THR-005`, `THR-007`, … | 3: `ALG-01`, `ALG-02`, `ALG-18` | 1: `AZV-30` | — |
-| `REQ-067` | Must | `CAP-14` | 6: `TBL-047`, `TBL-048`, `TBL-049`, … | — | 1: `newsletterSubscribe` | — | 2: `THR-043`, `THR-044` | 3: `ALG-01`, `ALG-02`, `ALG-18` | 1: `AZV-30` | — |
-| `REQ-068` | Must | `CAP-14` | 8: `TBL-047`, `TBL-048`, `TBL-049`, … | — | 7: `analyticsCollectPreflight`, `newsletterConfirm`, `newsletterConfirmPreflight`, … | — | 7: `THR-006`, `THR-022`, `THR-023`, … | 4: `ALG-01`, `ALG-02`, `ALG-03`, … | 2: `AZV-30`, `AZV-36` | — |
-| `REQ-069` | Must | `CAP-14` | 6: `TBL-047`, `TBL-048`, `TBL-049`, … | 2: `newsletter:subscriber.manage`, `newsletter:subscriber.read` | 4: `listNewsletterSubscribers`, `newsletterConfirm`, `newsletterUnsubscribe`, … | 2: `awbms.newsletter.subscriber.confirmed`, `awbms.newsletter.subscriber.unsubscribed` | 4: `THR-035`, `THR-042`, `THR-043`, … | 5: `ALG-01`, `ALG-02`, `ALG-04`, … | 1: `AZV-30` | — |
-| `REQ-070` | Must | `CAP-08` | 8: `TBL-046`, `TBL-047`, `TBL-048`, … | 4: `email:message.read`, `email:template.manage`, `email:template.read`, … | 7: `invitePrincipal`, `listEmailMessages`, `listEmailTemplates`, … | 3: `awbms.identity.invitation.issued`, `awbms.identity.reset.requested`, `awbms.newsletter.confirmation.requested` | 6: `THR-013`, `THR-035`, `THR-042`, … | 9: `ALG-01`, `ALG-02`, `ALG-04`, … | 1: `AZV-30` | — |
-| `REQ-071` | Should | `CAP-08` | 7: `TBL-047`, `TBL-048`, `TBL-049`, … | 4: `email:message.read`, `email:suppression.manage`, `email:suppression.read`, … | 5: `addEmailSuppression`, `listEmailMessages`, `listEmailSuppressions`, … | 1: `awbms.email.provider-event.received` | 4: `THR-035`, `THR-042`, `THR-043`, … | 7: `ALG-01`, `ALG-02`, `ALG-04`, … | 1: `AZV-30` | — |
-| `REQ-072` | Must | PLT | — | — | — | — | 1: `THR-005` | — | — | — |
-| `REQ-073` | Must | PLT | — | — | — | — | 1: `THR-027` | — | — | — |
-| `REQ-074` | Must | PLT | — | — | — | — | — | — | — | — |
-| `REQ-075` | Must | PLT | 2: `TBL-044`, `TBL-045` | — | — | — | 4: `THR-055`, `THR-056`, `THR-057`, … | 1: `ALG-16` | — | — |
-| `REQ-076` | Must | PLT | 4: `TBL-029`, `TBL-032`, `TBL-036`, … | — | — | — | 13: `THR-001`, `THR-003`, `THR-004`, … | 2: `ALG-01`, `ALG-05` | — | — |
-| `REQ-077` | Should | PLT | — | — | — | — | — | — | — | — |
-| `REQ-078` | Must | PLT | 1: `TBL-031` | — | — | — | 4: `THR-017`, `THR-058`, `THR-059`, … | 1: `ALG-22` | 1: `AZV-45` | — |
-| `REQ-079` | Must | PLT | 6: `TBL-001`, `TBL-003`, `TBL-035`, … | — | — | — | 14: `THR-017`, `THR-020`, `THR-026`, … | 3: `ALG-11`, `ALG-14`, `ALG-22` | 5: `AZV-39`, `AZV-40`, `AZV-41`, … | — |
-| `REQ-080` | Must | PLT | — | — | — | — | 1: `THR-060` | — | — | — |
-| `REQ-081` | Must | PLT | — | — | — | — | 5: `THR-057`, `THR-058`, `THR-059`, … | 1: `ALG-22` | — | — |
-| `REQ-082` | Must | `CAP-06` | 6: `TBL-001`, `TBL-003`, `TBL-035`, … | — | — | — | 7: `THR-026`, `THR-034`, `THR-037`, … | 2: `ALG-11`, `ALG-14` | 4: `AZV-39`, `AZV-40`, `AZV-41`, … | — |
-| `REQ-083` | Should | PLT | 4: `TBL-001`, `TBL-003`, `TBL-037`, … | — | — | — | 6: `THR-034`, `THR-037`, `THR-038`, … | 1: `ALG-11` | 4: `AZV-39`, `AZV-40`, `AZV-41`, … | — |
-| `REQ-084` | Must | `CAP-03` | 3: `TBL-008`, `TBL-016`, `TBL-017` | — | — | — | 12: `THR-012`, `THR-016`, `THR-017`, … | 1: `ALG-22` | — | — |
-| `REQ-085` | Must | `CAP-07` | 5: `TBL-041`, `TBL-042`, `TBL-043`, … | 4: `data_lifecycle:subject-request.execute`, `data_lifecycle:subject-request.intake`, `data_lifecycle:subject-request.read`, … | 7: `executeSubjectRequest`, `getSubjectRequest`, `listSubjectRequests`, … | 1: `awbms.lifecycle.request.received` | 1: `THR-048` | 8: `ALG-01`, `ALG-02`, `ALG-03`, … | — | — |
-| `REQ-086` | Should | `CAP-11` | — | 3: `blog_content:post.create`, `blog_content:post.edit-any`, `blog_content:post.edit-own` | 2: `createPost`, `updatePost` | — | — | 3: `ALG-01`, `ALG-04`, `ALG-05` | — | — |
+| `REQ-001` | Must | `CAP-01` | 4: `TBL-001`, `TBL-029`, `TBL-032`, … | 1: `tenant_admin:settings.read` | 1: `getTenant` | — | 15: `THR-001`, `THR-003`, `THR-004`, … | 3: `ALG-01`, `ALG-04`, `ALG-21` | 4: `AZV-01`, `AZV-02`, `AZV-07`, … | 6: `TST-001`, `TST-002`, `TST-003`, … |
+| `REQ-002` | Must | `CAP-01` | 1: `TBL-001` | — | — | — | 2: `THR-020`, `THR-027` | — | — | 1: `TST-006` |
+| `REQ-003` | Must | `CAP-01` | 6: `TBL-001`, `TBL-002`, `TBL-003`, … | — | — | 2: `awbms.identity.invitation.issued`, `awbms.tenant.status.changed` | 7: `THR-020`, `THR-025`, `THR-027`, … | 5: `ALG-05`, `ALG-06`, `ALG-11`, … | 5: `AZV-06`, `AZV-39`, `AZV-40`, … | 1: `TST-007` |
+| `REQ-004` | Must | `CAP-01` | 10: `TBL-001`, `TBL-003`, `TBL-004`, … | 2: `tenant_admin:settings.read`, `tenant_admin:settings.write` | 3: `getTenant`, `listTenantStatusHistory`, `updateTenantSettings` | 1: `awbms.tenant.status.changed` | 13: `THR-002`, `THR-011`, `THR-020`, … | 7: `ALG-01`, `ALG-04`, `ALG-05`, … | 7: `AZV-06`, `AZV-16`, `AZV-26`, … | 2: `TST-008`, `TST-009` |
+| `REQ-005` | Must | `CAP-03` | 11: `TBL-004`, `TBL-005`, `TBL-006`, … | 1: `identity_access:principal.read` | 9: `acceptInvitation`, `changePassword`, `completePasswordReset`, … | — | 11: `THR-003`, `THR-007`, `THR-008`, … | 7: `ALG-01`, `ALG-02`, `ALG-04`, … | 2: `AZV-16`, `AZV-26` | 5: `TST-010`, `TST-012`, `TST-015`, … |
+| `REQ-006` | Must | `CAP-03` | 8: `TBL-004`, `TBL-007`, `TBL-008`, … | 4: `identity_access:principal.remove`, `identity_access:role.revoke`, `identity_access:session.read-others`, … | 7: `changePassword`, `completePasswordReset`, `listSessions`, … | — | 8: `THR-007`, `THR-008`, `THR-011`, … | 6: `ALG-01`, `ALG-02`, `ALG-04`, … | 2: `AZV-16`, `AZV-26` | 3: `TST-016`, `TST-018`, `TST-019` |
+| `REQ-007` | Must | `CAP-03` | 6: `TBL-004`, `TBL-007`, `TBL-008`, … | — | — | — | 2: `THR-011`, `THR-030` | 1: `ALG-07` | 2: `AZV-16`, `AZV-26` | 1: `TST-017` |
+| `REQ-008` | Must | `CAP-03` | 11: `TBL-004`, `TBL-005`, `TBL-006`, … | — | 2: `stepUp`, `verifySecondFactor` | — | 14: `THR-007`, `THR-008`, `THR-011`, … | 4: `ALG-01`, `ALG-02`, `ALG-06`, … | 2: `AZV-16`, `AZV-26` | 1: `TST-013` |
+| `REQ-009` | Must | `CAP-03` | 11: `TBL-004`, `TBL-005`, `TBL-006`, … | 1: `identity_access:principal.unlock` | 2: `signIn`, `unlockPrincipal` | — | 15: `THR-003`, `THR-005`, `THR-007`, … | 6: `ALG-01`, `ALG-02`, `ALG-04`, … | — | 2: `TST-011`, `TST-012` |
+| `REQ-010` | Must | `CAP-03` | 10: `TBL-004`, `TBL-005`, `TBL-006`, … | — | 1: `signIn` | — | 8: `THR-007`, `THR-008`, `THR-011`, … | 5: `ALG-01`, `ALG-02`, `ALG-06`, … | — | 1: `TST-014` |
+| `REQ-011` | Must | `CAP-03` | 11: `TBL-004`, `TBL-005`, `TBL-006`, … | — | 1: `signIn` | — | 13: `THR-007`, `THR-008`, `THR-011`, … | 6: `ALG-01`, `ALG-02`, `ALG-06`, … | 2: `AZV-16`, `AZV-26` | 1: `TST-020` |
+| `REQ-012` | Must | `CAP-03` | 3: `TBL-012`, `TBL-013`, `TBL-045` | 4: `identity_access:credential.issue`, `identity_access:credential.issue-write`, `identity_access:credential.read`, … | 5: `accessIssueMachineCredential`, `accessListMachineCredentials`, `approveMachineCredential`, … | — | 14: `THR-003`, `THR-011`, `THR-012`, … | 5: `ALG-01`, `ALG-04`, `ALG-08`, … | 3: `AZV-19`, `AZV-28`, `AZV-47` | 3: `TST-021`, `TST-022`, `TST-025` |
+| `REQ-013` | Must | `CAP-03` | 3: `TBL-012`, `TBL-013`, `TBL-045` | — | — | — | 8: `THR-015`, `THR-016`, `THR-017`, … | 2: `ALG-09`, `ALG-22` | 2: `AZV-19`, `AZV-28` | 1: `TST-023` |
+| `REQ-014` | Must | `CAP-03` | 6: `TBL-012`, `TBL-013`, `TBL-029`, … | 2: `identity_access:credential.issue`, `identity_access:credential.issue-write` | 1: `accessIssueMachineCredential` | — | 18: `THR-001`, `THR-003`, `THR-004`, … | 5: `ALG-01`, `ALG-04`, `ALG-08`, … | 2: `AZV-19`, `AZV-28` | 1: `TST-024` |
+| `REQ-015` | Should | `CAP-02` | 1: `TBL-006` | 2: `profile_identity:profile.read-others`, `profile_identity:profile.write-others` | 4: `getOwnProfile`, `getProfile`, `updateOwnProfile`, … | — | 1: `THR-024` | 3: `ALG-01`, `ALG-04`, `ALG-05` | — | 1: `TST-026` |
+| `REQ-016` | Must | `CAP-03` | 13: `TBL-018`, `TBL-019`, `TBL-020`, … | 3: `identity_access:abac.manage`, `identity_access:role.read`, `identity_access:rule.read` | 3: `listAbacPolicies`, `listPermissions`, `replaceAbacPolicy` | — | 13: `THR-001`, `THR-003`, `THR-004`, … | 3: `ALG-01`, `ALG-04`, `ALG-05` | 5: `AZV-13`, `AZV-14`, `AZV-15`, … | 4: `TST-028`, `TST-029`, `TST-030`, … |
+| `REQ-017` | Must | `CAP-03` | 13: `TBL-004`, `TBL-015`, `TBL-018`, … | 9: `identity_access:abac.manage`, `identity_access:principal.invite`, `identity_access:principal.remove`, … | 15: `acceptInvitation`, `approveRoleGrant`, `createRole`, … | 1: `awbms.identity.role.granted` | 10: `THR-007`, `THR-008`, `THR-012`, … | 9: `ALG-01`, `ALG-02`, `ALG-04`, … | 9: `AZV-13`, `AZV-15`, `AZV-16`, … | 3: `TST-029`, `TST-032`, `TST-033` |
+| `REQ-018` | Must | `CAP-03` | 14: `TBL-012`, `TBL-013`, `TBL-018`, … | 6: `identity_access:credential.issue`, `identity_access:credential.issue-write`, `identity_access:role.approve`, … | 7: `accessIssueMachineCredential`, `approveMachineCredential`, `approveRoleGrant`, … | 2: `awbms.identity.approver.missing`, `awbms.identity.role.granted` | 9: `THR-015`, `THR-016`, `THR-017`, … | 7: `ALG-01`, `ALG-04`, `ALG-05`, … | 10: `AZV-13`, `AZV-15`, `AZV-16`, … | 3: `TST-022`, `TST-033`, `TST-034` |
+| `REQ-019` | Must | `CAP-04` | 17: `TBL-018`, `TBL-019`, `TBL-020`, … | 2: `module_management:module.read`, `module_management:module.toggle` | 3: `getModule`, `listModules`, `setModuleEnabled` | — | 8: `THR-021`, `THR-024`, `THR-028`, … | 4: `ALG-01`, `ALG-04`, `ALG-05`, … | 6: `AZV-13`, `AZV-15`, `AZV-16`, … | 1: `TST-035` |
+| `REQ-020` | Must | `CAP-05` | 4: `TBL-003`, `TBL-029`, `TBL-032`, … | 4: `logging:audit.search`, `module_management:module-settings.manage`, `profile_identity:profile.write-others`, … | 5: `searchAuditEvents`, `updateModuleSettings`, `updateOwnProfile`, … | — | 13: `THR-001`, `THR-003`, `THR-004`, … | 3: `ALG-01`, `ALG-04`, `ALG-05` | — | 3: `TST-036`, `TST-037`, `TST-038` |
+| `REQ-021` | Must | `CAP-05` | 2: `TBL-029`, `TBL-032` | — | — | — | 10: `THR-020`, `THR-021`, `THR-024`, … | 1: `ALG-05` | 2: `AZV-11`, `AZV-31` | 2: `TST-003`, `TST-039` |
+| `REQ-022` | Must | `CAP-05` | 13: `TBL-018`, `TBL-019`, `TBL-020`, … | 2: `logging:audit.search`, `logging:oplog.read` | 2: `listAuthorizationDecisions`, `searchAuditEvents` | — | 17: `THR-001`, `THR-003`, `THR-004`, … | 3: `ALG-01`, `ALG-04`, `ALG-05` | 4: `AZV-13`, `AZV-15`, `AZV-16`, … | 2: `TST-005`, `TST-040` |
+| `REQ-023` | Must | `CAP-05` | 2: `TBL-029`, `TBL-030` | 1: `logging:oplog.read` | 1: `listAuthorizationDecisions` | — | 4: `THR-033`, `THR-034`, `THR-035`, … | 2: `ALG-01`, `ALG-04` | — | 1: `TST-041` |
+| `REQ-024` | Should | `CAP-05` | 1: `TBL-029` | 2: `logging:audit.export`, `logging:audit.search` | 2: `requestAuditExport`, `searchAuditEvents` | — | 4: `THR-033`, `THR-034`, `THR-035`, … | 4: `ALG-01`, `ALG-04`, `ALG-05`, … | — | 1: `TST-042` |
+| `REQ-025` | Must | `CAP-04` | 14: `TBL-013`, `TBL-018`, `TBL-019`, … | 3: `identity_access:role.read`, `module_management:module-settings.manage`, `module_management:module.read` | 4: `getModuleSettings`, `listModules`, `listPermissions`, … | — | 7: `THR-017`, `THR-024`, `THR-025`, … | 3: `ALG-01`, `ALG-04`, `ALG-05` | 4: `AZV-13`, `AZV-15`, `AZV-16`, … | 1: `TST-043` |
+| `REQ-026` | Should | `CAP-04` | 1: `TBL-027` | 1: `module_management:module.toggle` | 1: `setModuleEnabled` | — | 2: `THR-028`, `THR-030` | 3: `ALG-01`, `ALG-04`, `ALG-05` | — | 1: `TST-044` |
+| `REQ-027` | Must | PLT | 4: `TBL-029`, `TBL-032`, `TBL-038`, … | — | — | — | 16: `THR-001`, `THR-003`, `THR-004`, … | 2: `ALG-01`, `ALG-05` | — | 2: `TST-038`, `TST-045` |
+| `REQ-028` | Must | PLT | 9: `TBL-029`, `TBL-032`, `TBL-038`, … | — | — | — | 20: `THR-001`, `THR-003`, `THR-004`, … | 3: `ALG-01`, `ALG-02`, `ALG-18` | 1: `AZV-30` | 2: `TST-046`, `TST-047` |
+| `REQ-029` | Must | PLT | 3: `TBL-029`, `TBL-032`, `TBL-038` | — | — | — | 16: `THR-001`, `THR-003`, `THR-004`, … | 2: `ALG-01`, `ALG-02` | — | 2: `TST-048`, `TST-049` |
+| `REQ-030` | Must | PLT | 19: `TBL-004`, `TBL-007`, `TBL-008`, … | — | — | — | 14: `THR-001`, `THR-003`, `THR-004`, … | 3: `ALG-01`, `ALG-04`, `ALG-07` | 5: `AZV-13`, `AZV-15`, `AZV-16`, … | 1: `TST-019` |
+| `REQ-031` | Must | PLT | — | — | — | — | 2: `THR-049`, `THR-051` | — | — | 1: `TST-051` |
+| `REQ-032` | Must | PLT | — | — | — | — | 1: `THR-062` | — | — | 1: `TST-052` |
+| `REQ-033` | Must | `CAP-06` | 6: `TBL-029`, `TBL-032`, `TBL-033`, … | — | — | 17: `awbms.blog.post.published`, `awbms.blog.post.unpublished`, `awbms.email.provider-event.received`, … | 15: `THR-001`, `THR-003`, `THR-004`, … | 12: `ALG-01`, `ALG-05`, `ALG-06`, … | 1: `AZV-37` | 2: `TST-037`, `TST-053` |
+| `REQ-034` | Must | `CAP-06` | 5: `TBL-029`, `TBL-032`, `TBL-033`, … | — | — | 17: `awbms.blog.post.published`, `awbms.blog.post.unpublished`, `awbms.email.provider-event.received`, … | 8: `THR-025`, `THR-026`, `THR-033`, … | 11: `ALG-05`, `ALG-06`, `ALG-10`, … | 1: `AZV-37` | 3: `TST-054`, `TST-055`, `TST-056` |
+| `REQ-035` | Must | `CAP-06` | 9: `TBL-001`, `TBL-003`, `TBL-032`, … | 1: `domain_event_runtime:dead-letter.read` | 1: `listDeadLetters` | — | 8: `THR-025`, `THR-026`, `THR-034`, … | 5: `ALG-01`, `ALG-04`, `ALG-11`, … | 5: `AZV-37`, `AZV-39`, `AZV-40`, … | 1: `TST-057` |
+| `REQ-036` | Must | `CAP-06` | 3: `TBL-035`, `TBL-036`, `TBL-037` | — | — | — | 4: `THR-026`, `THR-038`, `THR-039`, … | 1: `ALG-14` | — | 2: `TST-056`, `TST-058` |
+| `REQ-037` | Must | `CAP-06` | 6: `TBL-029`, `TBL-032`, `TBL-035`, … | — | — | — | 14: `THR-001`, `THR-003`, `THR-004`, … | 2: `ALG-01`, `ALG-14` | — | 1: `TST-059` |
+| `REQ-038` | Must | `CAP-06` | 1: `TBL-038` | 11: `blog_content:post.publish`, `data_lifecycle:legal-hold.place`, `data_lifecycle:legal-hold.release`, … | 11: `accessIssueMachineCredential`, `approveMachineCredential`, `approveRoleGrant`, … | — | 11: `THR-016`, `THR-017`, `THR-018`, … | 8: `ALG-01`, `ALG-04`, `ALG-09`, … | 1: `AZV-29` | 3: `TST-060`, `TST-061`, `TST-062` |
+| `REQ-039` | Must | `CAP-06` | 1: `TBL-038` | — | — | — | 5: `THR-037`, `THR-038`, `THR-039`, … | 1: `ALG-12` | 1: `AZV-29` | 1: `TST-061` |
+| `REQ-040` | Must | `CAP-07` | 9: `TBL-002`, `TBL-028`, `TBL-039`, … | 1: `data_lifecycle:retention.read` | 1: `getRetentionOverview` | — | 4: `THR-025`, `THR-032`, `THR-048`, … | 3: `ALG-01`, `ALG-04`, `ALG-15` | 4: `AZV-32`, `AZV-33`, `AZV-34`, … | 1: `TST-064` |
+| `REQ-041` | Must | `CAP-07` | 9: `TBL-001`, `TBL-003`, `TBL-039`, … | 2: `data_lifecycle:lifecycle-run.read`, `data_lifecycle:retention.read` | 2: `getRetentionOverview`, `listLifecycleRuns` | 1: `awbms.tenant.offboarding.started` | 8: `THR-002`, `THR-025`, `THR-033`, … | 5: `ALG-01`, `ALG-04`, `ALG-13`, … | 6: `AZV-06`, `AZV-25`, `AZV-32`, … | 2: `TST-065`, `TST-068` |
+| `REQ-042` | Must | `CAP-07` | 8: `TBL-039`, `TBL-040`, `TBL-041`, … | 4: `data_lifecycle:legal-hold.place`, `data_lifecycle:legal-hold.release`, `data_lifecycle:retention.read`, … | 4: `executeSubjectRequest`, `listLegalHolds`, `placeLegalHold`, … | 1: `awbms.lifecycle.hold.placed` | 4: `THR-025`, `THR-033`, `THR-048`, … | 6: `ALG-01`, `ALG-04`, `ALG-12`, … | 4: `AZV-32`, `AZV-33`, `AZV-34`, … | 3: `TST-066`, `TST-067`, `TST-068` |
+| `REQ-043` | Must | `CAP-07` | 6: `TBL-005`, `TBL-041`, `TBL-042`, … | 4: `data_lifecycle:subject-request.execute`, `data_lifecycle:subject-request.intake`, `data_lifecycle:subject-request.read`, … | 7: `executeSubjectRequest`, `getSubjectRequest`, `listSubjectRequests`, … | 2: `awbms.lifecycle.erasure.completed`, `awbms.lifecycle.request.received` | 2: `THR-013`, `THR-048` | 8: `ALG-01`, `ALG-02`, `ALG-03`, … | — | 3: `TST-069`, `TST-071`, `TST-072` |
+| `REQ-044` | Should | `CAP-07` | 8: `TBL-039`, `TBL-040`, `TBL-041`, … | — | — | — | 3: `THR-025`, `THR-048`, `THR-057` | 3: `ALG-15`, `ALG-16`, `ALG-17` | 4: `AZV-32`, `AZV-33`, `AZV-34`, … | 1: `TST-073` |
+| `REQ-045` | Must | `CAP-09` | 5: `TBL-029`, `TBL-032`, `TBL-038`, … | 1: `tenant_domain:domain.read` | 7: `analyticsCollectPreflight`, `listTenantDomains`, `newsletterConfirmPreflight`, … | — | 17: `THR-001`, `THR-003`, `THR-004`, … | 6: `ALG-01`, `ALG-02`, `ALG-03`, … | 1: `AZV-36` | 4: `TST-074`, `TST-075`, `TST-076`, … |
+| `REQ-046` | Should | `CAP-09` | 2: `TBL-051`, `TBL-075` | 3: `tenant_domain:domain.deactivate`, `tenant_domain:domain.read`, `tenant_domain:domain.register` | 3: `deactivateTenantDomain`, `listTenantDomains`, `registerTenantDomain` | 2: `awbms.tenant.domain.deactivated`, `awbms.tenant.domain.verified` | 3: `THR-022`, `THR-023`, `THR-040` | 6: `ALG-01`, `ALG-03`, `ALG-04`, … | 1: `AZV-36` | 1: `TST-078` |
+| `REQ-047` | Must | PLT | 11: `TBL-052`, `TBL-054`, `TBL-055`, … | 6: `blog_content:post.read-draft`, `blog_content:published.read`, `media_library:media-state.read`, … | 13: `analyticsCollect`, `blogListMenus`, `blogListPosts`, … | — | 12: `THR-001`, `THR-002`, `THR-005`, … | 5: `ALG-01`, `ALG-02`, `ALG-03`, … | — | 2: `TST-079`, `TST-080` |
+| `REQ-048` | Must | PLT | — | — | — | — | 1: `THR-047` | — | — | 1: `TST-081` |
+| `REQ-049` | Must | PLT | 3: `TBL-029`, `TBL-032`, `TBL-038` | — | — | — | 8: `THR-001`, `THR-003`, `THR-004`, … | 1: `ALG-01` | — | 2: `TST-080`, `TST-082` |
+| `REQ-050` | Must | PLT | — | — | — | — | 1: `THR-028` | — | — | 1: `TST-083` |
+| `REQ-051` | Could | `CAP-03` | 3: `TBL-011`, `TBL-012`, `TBL-013` | 3: `identity_access:credential.issue`, `identity_access:credential.issue-write`, `identity_access:credential.read` | 3: `accessIssueMachineCredential`, `accessListMachineCredentials`, `introspectAuthSession` | — | 7: `THR-007`, `THR-011`, `THR-015`, … | 5: `ALG-01`, `ALG-04`, `ALG-07`, … | — | 1: `TST-027` |
+| `REQ-052` | Must | `CAP-10` | 1: `TBL-052` | 1: `media_library:published.read` | 1: `mediaResolveObjects` | — | 4: `THR-002`, `THR-024`, `THR-041`, … | 2: `ALG-01`, `ALG-04` | — | 1: `TST-084` |
+| `REQ-053` | Must | `CAP-10` | 2: `TBL-052`, `TBL-053` | 6: `media_library:media.delete-any`, `media_library:media.delete-own`, `media_library:media.edit-any`, … | 4: `deleteMedia`, `listMedia`, `registerMedia`, … | — | 4: `THR-002`, `THR-024`, `THR-041`, … | 3: `ALG-01`, `ALG-04`, `ALG-12` | — | 1: `TST-085` |
+| `REQ-054` | Must | `CAP-10` | 1: `TBL-054` | 1: `media_library:media-state.read` | 1: `mediaPublicOrigin` | — | 5: `THR-002`, `THR-024`, `THR-027`, … | 2: `ALG-01`, `ALG-04` | — | 1: `TST-086` |
+| `REQ-055` | Must | `CAP-11` | 2: `TBL-055`, `TBL-056` | 12: `blog_content:menu.manage`, `blog_content:post.create`, `blog_content:post.delete-any`, … | 10: `createMenu`, `createPost`, `createTerm`, … | 1: `awbms.blog.post.published` | 5: `THR-002`, `THR-024`, `THR-041`, … | 5: `ALG-01`, `ALG-04`, `ALG-05`, … | 1: `AZV-23` | 1: `TST-087` |
+| `REQ-056` | Must | `CAP-11` | 6: `TBL-055`, `TBL-057`, `TBL-058`, … | 2: `blog_content:post.read-draft`, `blog_content:published.read` | 4: `blogListMenus`, `blogListPosts`, `blogListTerms`, … | — | 10: `THR-001`, `THR-002`, `THR-016`, … | 2: `ALG-01`, `ALG-04` | 1: `AZV-22` | 1: `TST-089` |
+| `REQ-057` | Must | `CAP-11` | 2: `TBL-055`, `TBL-065` | 5: `blog_content:post.publish`, `blog_content:post.read-draft`, `blog_content:post.unpublish`, … | 5: `blogListPosts`, `publishPost`, `rebuildSearchIndex`, … | 2: `awbms.blog.post.published`, `awbms.blog.post.unpublished` | 9: `THR-002`, `THR-005`, `THR-024`, … | 8: `ALG-01`, `ALG-02`, `ALG-03`, … | 2: `AZV-22`, `AZV-25` | 1: `TST-090` |
+| `REQ-058` | Must | `CAP-13` | 3: `TBL-065`, `TBL-066`, `TBL-067` | 3: `site_search:index.rebuild`, `site_search:querylog.read`, `site_search:search-settings.manage` | 4: `listSearchQueryLog`, `rebuildSearchIndex`, `siteSearchQuery`, … | — | 7: `THR-005`, `THR-022`, `THR-025`, … | 6: `ALG-01`, `ALG-02`, `ALG-03`, … | — | 1: `TST-091` |
+| `REQ-059` | Must | `CAP-13` | 3: `TBL-065`, `TBL-066`, `TBL-067` | — | 1: `siteSearchSuggest` | — | 3: `THR-005`, `THR-025`, `THR-046` | 3: `ALG-01`, `ALG-02`, `ALG-03` | — | 1: `TST-092` |
+| `REQ-060` | Must | `CAP-15` | 2: `TBL-062`, `TBL-072` | 3: `seo_distribution:seo.read`, `site_profile:site-profile.manage`, `site_profile:site-profile.read` | 3: `getSiteProfile`, `siteProfileComposedRead`, `updateSiteProfile` | — | 1: `THR-001` | 3: `ALG-01`, `ALG-04`, `ALG-05` | — | 1: `TST-093` |
+| `REQ-061` | Must | `CAP-12` | 3: `TBL-062`, `TBL-063`, `TBL-064` | 5: `seo_distribution:notfound.read`, `seo_distribution:redirect.manage`, `seo_distribution:seo.manage`, … | 6: `createSeoRedirect`, `getSeoSettings`, `listNotFoundObservations`, … | — | 2: `THR-001`, `THR-045` | 3: `ALG-01`, `ALG-04`, `ALG-05` | — | 1: `TST-094` |
+| `REQ-062` | Must | `CAP-16` | 2: `TBL-073`, `TBL-074` | 1: `visitor_analytics:report.read` | 2: `analyticsCollect`, `getAnalyticsReport` | — | 11: `THR-005`, `THR-007`, `THR-008`, … | 4: `ALG-01`, `ALG-02`, `ALG-03`, … | — | 2: `TST-077`, `TST-095` |
+| `REQ-063` | Must | `CAP-16` | 3: `TBL-073`, `TBL-074`, `TBL-077` | 1: `visitor_analytics:report.read` | 2: `analyticsCollect`, `getAnalyticsReport` | — | 9: `THR-005`, `THR-007`, `THR-008`, … | 4: `ALG-01`, `ALG-02`, `ALG-03`, … | — | 1: `TST-096` |
+| `REQ-064` | Must | `CAP-16` | 2: `TBL-073`, `TBL-077` | — | 1: `analyticsCollect` | — | 9: `THR-005`, `THR-007`, `THR-008`, … | 3: `ALG-01`, `ALG-02`, `ALG-03` | — | 3: `TST-049`, `TST-050`, `TST-097` |
+| `REQ-065` | Must | `CAP-14` | 6: `TBL-047`, `TBL-048`, `TBL-049`, … | 1: `newsletter:subscriber.read` | 4: `listNewsletterSubscribers`, `newsletterConfirm`, `newsletterSubscribe`, … | 2: `awbms.newsletter.confirmation.requested`, `awbms.newsletter.subscriber.confirmed` | 13: `THR-003`, `THR-005`, `THR-007`, … | 5: `ALG-01`, `ALG-02`, `ALG-04`, … | 1: `AZV-30` | 1: `TST-098` |
+| `REQ-066` | Must | `CAP-14` | 7: `TBL-047`, `TBL-048`, `TBL-049`, … | — | 1: `newsletterSubscribe` | — | 12: `THR-003`, `THR-005`, `THR-007`, … | 3: `ALG-01`, `ALG-02`, `ALG-18` | 1: `AZV-30` | 4: `TST-049`, `TST-050`, `TST-099`, … |
+| `REQ-067` | Must | `CAP-14` | 6: `TBL-047`, `TBL-048`, `TBL-049`, … | — | 1: `newsletterSubscribe` | — | 2: `THR-043`, `THR-044` | 3: `ALG-01`, `ALG-02`, `ALG-18` | 1: `AZV-30` | 1: `TST-100` |
+| `REQ-068` | Must | `CAP-14` | 8: `TBL-047`, `TBL-048`, `TBL-049`, … | — | 7: `analyticsCollectPreflight`, `newsletterConfirm`, `newsletterConfirmPreflight`, … | — | 7: `THR-006`, `THR-022`, `THR-023`, … | 4: `ALG-01`, `ALG-02`, `ALG-03`, … | 2: `AZV-30`, `AZV-36` | 1: `TST-101` |
+| `REQ-069` | Must | `CAP-14` | 6: `TBL-047`, `TBL-048`, `TBL-049`, … | 2: `newsletter:subscriber.manage`, `newsletter:subscriber.read` | 4: `listNewsletterSubscribers`, `newsletterConfirm`, `newsletterUnsubscribe`, … | 2: `awbms.newsletter.subscriber.confirmed`, `awbms.newsletter.subscriber.unsubscribed` | 4: `THR-035`, `THR-042`, `THR-043`, … | 5: `ALG-01`, `ALG-02`, `ALG-04`, … | 1: `AZV-30` | 1: `TST-102` |
+| `REQ-070` | Must | `CAP-08` | 8: `TBL-046`, `TBL-047`, `TBL-048`, … | 4: `email:message.read`, `email:template.manage`, `email:template.read`, … | 7: `invitePrincipal`, `listEmailMessages`, `listEmailTemplates`, … | 3: `awbms.identity.invitation.issued`, `awbms.identity.reset.requested`, `awbms.newsletter.confirmation.requested` | 6: `THR-013`, `THR-035`, `THR-042`, … | 9: `ALG-01`, `ALG-02`, `ALG-04`, … | 1: `AZV-30` | 1: `TST-103` |
+| `REQ-071` | Should | `CAP-08` | 7: `TBL-047`, `TBL-048`, `TBL-049`, … | 4: `email:message.read`, `email:suppression.manage`, `email:suppression.read`, … | 5: `addEmailSuppression`, `listEmailMessages`, `listEmailSuppressions`, … | 1: `awbms.email.provider-event.received` | 4: `THR-035`, `THR-042`, `THR-043`, … | 7: `ALG-01`, `ALG-02`, `ALG-04`, … | 1: `AZV-30` | 2: `TST-002`, `TST-104` |
+| `REQ-072` | Must | PLT | — | — | — | — | 1: `THR-005` | — | — | 1: `TST-105` |
+| `REQ-073` | Must | PLT | — | — | — | — | 1: `THR-027` | — | — | 2: `TST-106`, `TST-108` |
+| `REQ-074` | Must | PLT | — | — | — | — | — | — | — | 1: `TST-107` |
+| `REQ-075` | Must | PLT | 2: `TBL-044`, `TBL-045` | — | — | — | 4: `THR-055`, `THR-056`, `THR-057`, … | 1: `ALG-16` | — | 1: `TST-109` |
+| `REQ-076` | Must | PLT | 4: `TBL-029`, `TBL-032`, `TBL-036`, … | — | — | — | 13: `THR-001`, `THR-003`, `THR-004`, … | 2: `ALG-01`, `ALG-05` | — | 1: `TST-110` |
+| `REQ-077` | Should | PLT | — | — | — | — | — | — | — | 1: `TST-111` |
+| `REQ-078` | Must | PLT | 1: `TBL-031` | — | — | — | 4: `THR-017`, `THR-058`, `THR-059`, … | 1: `ALG-22` | 1: `AZV-45` | 3: `TST-112`, `TST-113`, `TST-114` |
+| `REQ-079` | Must | PLT | 6: `TBL-001`, `TBL-003`, `TBL-035`, … | — | — | — | 14: `THR-017`, `THR-020`, `THR-026`, … | 3: `ALG-11`, `ALG-14`, `ALG-22` | 5: `AZV-39`, `AZV-40`, `AZV-41`, … | 2: `TST-115`, `TST-116` |
+| `REQ-080` | Must | PLT | — | — | — | — | 1: `THR-060` | — | — | 1: `TST-117` |
+| `REQ-081` | Must | PLT | — | — | — | — | 5: `THR-057`, `THR-058`, `THR-059`, … | 1: `ALG-22` | — | 1: `TST-118` |
+| `REQ-082` | Must | `CAP-06` | 6: `TBL-001`, `TBL-003`, `TBL-035`, … | — | — | — | 7: `THR-026`, `THR-034`, `THR-037`, … | 2: `ALG-11`, `ALG-14` | 4: `AZV-39`, `AZV-40`, `AZV-41`, … | 1: `TST-063` |
+| `REQ-083` | Should | PLT | 4: `TBL-001`, `TBL-003`, `TBL-037`, … | — | — | — | 6: `THR-034`, `THR-037`, `THR-038`, … | 1: `ALG-11` | 4: `AZV-39`, `AZV-40`, `AZV-41`, … | 3: `TST-119`, `TST-120`, `TST-121` |
+| `REQ-084` | Must | `CAP-03` | 3: `TBL-008`, `TBL-016`, `TBL-017` | — | — | — | 12: `THR-012`, `THR-016`, `THR-017`, … | 1: `ALG-22` | — | 1: `TST-122` |
+| `REQ-085` | Must | `CAP-07` | 5: `TBL-041`, `TBL-042`, `TBL-043`, … | 4: `data_lifecycle:subject-request.execute`, `data_lifecycle:subject-request.intake`, `data_lifecycle:subject-request.read`, … | 7: `executeSubjectRequest`, `getSubjectRequest`, `listSubjectRequests`, … | 1: `awbms.lifecycle.request.received` | 1: `THR-048` | 8: `ALG-01`, `ALG-02`, `ALG-03`, … | — | 3: `TST-070`, `TST-071`, `TST-072` |
+| `REQ-086` | Should | `CAP-11` | — | 3: `blog_content:post.create`, `blog_content:post.edit-any`, `blog_content:post.edit-own` | 2: `createPost`, `updatePost` | — | — | 3: `ALG-01`, `ALG-04`, `ALG-05` | — | 1: `TST-088` |
 
 ## 6. Reverse indexes
 
@@ -701,4 +700,125 @@ Each entry lists the requirements that the sources link to the item; `none` when
 
 ### 6.8 Test cases
 
-The test strategy is not present.
+- `TST-001` — `REQ-001`
+- `TST-002` — `REQ-001`, `REQ-071`
+- `TST-003` — `REQ-001`, `REQ-021`
+- `TST-004` — `REQ-001`
+- `TST-005` — `REQ-001`, `REQ-022`
+- `TST-006` — `REQ-002`
+- `TST-007` — `REQ-003`
+- `TST-008` — `REQ-004`
+- `TST-009` — `REQ-001`, `REQ-004`
+- `TST-010` — `REQ-005`
+- `TST-011` — `REQ-009`
+- `TST-012` — `REQ-005`, `REQ-009`
+- `TST-013` — `REQ-008`
+- `TST-014` — `REQ-010`
+- `TST-015` — `REQ-005`
+- `TST-016` — `REQ-006`
+- `TST-017` — `REQ-007`
+- `TST-018` — `REQ-005`, `REQ-006`
+- `TST-019` — `REQ-006`, `REQ-030`
+- `TST-020` — `REQ-011`
+- `TST-021` — `REQ-012`
+- `TST-022` — `REQ-012`, `REQ-018`
+- `TST-023` — `REQ-013`
+- `TST-024` — `REQ-014`
+- `TST-025` — `REQ-005`, `REQ-012`
+- `TST-026` — `REQ-015`
+- `TST-027` — `REQ-051`
+- `TST-028` — `REQ-016`
+- `TST-029` — `REQ-016`, `REQ-017`
+- `TST-030` — `REQ-016`
+- `TST-031` — `REQ-016`
+- `TST-032` — `REQ-017`
+- `TST-033` — `REQ-017`, `REQ-018`
+- `TST-034` — `REQ-018`
+- `TST-035` — `REQ-019`
+- `TST-036` — `REQ-020`
+- `TST-037` — `REQ-020`, `REQ-033`
+- `TST-038` — `REQ-020`, `REQ-027`
+- `TST-039` — `REQ-021`
+- `TST-040` — `REQ-022`
+- `TST-041` — `REQ-023`
+- `TST-042` — `REQ-024`
+- `TST-043` — `REQ-025`
+- `TST-044` — `REQ-026`
+- `TST-045` — `REQ-027`
+- `TST-046` — `REQ-028`
+- `TST-047` — `REQ-028`
+- `TST-048` — `REQ-029`
+- `TST-049` — `REQ-029`, `REQ-064`, `REQ-066`
+- `TST-050` — `REQ-064`, `REQ-066`
+- `TST-051` — `REQ-031`
+- `TST-052` — `REQ-032`
+- `TST-053` — `REQ-033`
+- `TST-054` — `REQ-034`
+- `TST-055` — `REQ-034`
+- `TST-056` — `REQ-034`, `REQ-036`
+- `TST-057` — `REQ-035`
+- `TST-058` — `REQ-036`
+- `TST-059` — `REQ-037`
+- `TST-060` — `REQ-038`
+- `TST-061` — `REQ-038`, `REQ-039`
+- `TST-062` — `REQ-038`
+- `TST-063` — `REQ-082`
+- `TST-064` — `REQ-040`
+- `TST-065` — `REQ-041`
+- `TST-066` — `REQ-042`
+- `TST-067` — `REQ-042`
+- `TST-068` — `REQ-041`, `REQ-042`
+- `TST-069` — `REQ-043`
+- `TST-070` — `REQ-085`
+- `TST-071` — `REQ-043`, `REQ-085`
+- `TST-072` — `REQ-043`, `REQ-085`
+- `TST-073` — `REQ-044`
+- `TST-074` — `REQ-045`
+- `TST-075` — `REQ-045`
+- `TST-076` — `REQ-045`
+- `TST-077` — `REQ-045`, `REQ-062`
+- `TST-078` — `REQ-046`
+- `TST-079` — `REQ-047`
+- `TST-080` — `REQ-047`, `REQ-049`
+- `TST-081` — `REQ-048`
+- `TST-082` — `REQ-049`
+- `TST-083` — `REQ-050`
+- `TST-084` — `REQ-052`
+- `TST-085` — `REQ-053`
+- `TST-086` — `REQ-054`
+- `TST-087` — `REQ-055`
+- `TST-088` — `REQ-086`
+- `TST-089` — `REQ-056`
+- `TST-090` — `REQ-057`
+- `TST-091` — `REQ-058`
+- `TST-092` — `REQ-059`
+- `TST-093` — `REQ-060`
+- `TST-094` — `REQ-061`
+- `TST-095` — `REQ-062`
+- `TST-096` — `REQ-063`
+- `TST-097` — `REQ-064`
+- `TST-098` — `REQ-065`
+- `TST-099` — `REQ-066`
+- `TST-100` — `REQ-067`
+- `TST-101` — `REQ-068`
+- `TST-102` — `REQ-069`
+- `TST-103` — `REQ-070`
+- `TST-104` — `REQ-071`
+- `TST-105` — `REQ-072`
+- `TST-106` — `REQ-073`
+- `TST-107` — `REQ-074`
+- `TST-108` — `REQ-066`, `REQ-073`
+- `TST-109` — `REQ-075`
+- `TST-110` — `REQ-076`
+- `TST-111` — `REQ-077`
+- `TST-112` — `REQ-078`
+- `TST-113` — `REQ-078`
+- `TST-114` — `REQ-078`
+- `TST-115` — `REQ-079`
+- `TST-116` — `REQ-079`
+- `TST-117` — `REQ-080`
+- `TST-118` — `REQ-081`
+- `TST-119` — `REQ-083`
+- `TST-120` — `REQ-083`
+- `TST-121` — `REQ-083`
+- `TST-122` — `REQ-084`
