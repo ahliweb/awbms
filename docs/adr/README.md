@@ -64,6 +64,7 @@ project's own argument against maintaining the same statement in two places.
 | [0019](0019-prd-revisions-after-step-8.md) | Revise PRD REQ-045, REQ-047 and REQ-056 after step 8 | Accepted |
 | [0020](0020-accept-step-5-to-8-artifacts.md) | Accept the step 5 to 8 artifacts as the specification inputs to gate 9 | Accepted |
 | [0021](0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md) | Decisions on the SC-2, re-review and test strategy findings | Accepted |
+| [0022](0022-school-domain-admission-path-and-adr-0021-open-items.md) | School-domain admission as a post-v1 candidate, and the open items of the ADR-0021 alignment | Accepted |
 
 ## Writing one
 

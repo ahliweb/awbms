@@ -52,9 +52,9 @@ This file is the output of one script run over the committed specifications. It 
 | Source | Version stated by the source | Read for |
 |---|---|---|
 | `docs/product/AWBMS-PRD.md` | no version row in the header | requirements, capabilities |
-| `docs/data/AWBMS-ERD-DATA-DICTIONARY.md` | v0.5.0 | tables, classification, retention classes, table traces |
-| `docs/security/AWBMS-AUTHORIZATION-MATRIX.md` | v0.3.0 | permission catalogue, test vectors, traces |
-| `docs/specs/AWBMS-ALGORITHM-SPECIFICATION.md` | v0.3.0 | algorithms, verification obligations, traces |
+| `docs/data/AWBMS-ERD-DATA-DICTIONARY.md` | v0.5.1 | tables, classification, retention classes, table traces |
+| `docs/security/AWBMS-AUTHORIZATION-MATRIX.md` | v0.3.1 | permission catalogue, test vectors, traces |
+| `docs/specs/AWBMS-ALGORITHM-SPECIFICATION.md` | v0.3.1 | algorithms, verification obligations, traces |
 | `docs/security/AWBMS-THREAT-MODEL.md` | no version row in the header | threat register and mitigation traces |
 | `contracts/awbms/openapi/awbms-api.openapi.yaml` | info.version 0.2.0-draft | operations |
 | `contracts/awbms/asyncapi/awbms-events.asyncapi.yaml` | info.version 0.2.0-draft | channels and operations |
