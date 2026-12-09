@@ -20,6 +20,10 @@
 #   10 Gate register (docs/architecture/gates.json) agrees with the gates
 #      document and the architecture validation; PASS gates carry evidence,
 #      a commit and a run; no gate with an existing check is "unautomated"
+#   11 Contract mock fixture (contracts/awbms/mock/examples.json) is in sync
+#      with the OpenAPI examples (ADR-0018 group A2)
+#   12 Traceability matrix (docs/specs/AWBMS-TRACEABILITY-MATRIX.md) is in
+#      sync with the specifications it is generated from (issue #125)
 #
 # Usage: scripts/check-docs.sh [--quiet]
 
@@ -491,6 +495,27 @@ elif EXTRACT_OUT="$(python3 -I "$EXTRACT_SCRIPT" --check 2>&1)"; then
 else
   fail "contract mock fixture is out of sync"
   note "$EXTRACT_OUT"
+fi
+
+# ------------------------------------------------- 12 traceability matrix
+group "Traceability matrix (issue #125)"
+
+# The gate 9 query (docs/specs/AWBMS-TRACEABILITY-MATRIX.md) is generated from
+# the PRD, ERD, authorisation matrix, algorithm specification, threat model and
+# the two contracts. A stale document, or a missing python3/PyYAML, fails the
+# gate: the check is never skipped.
+MATRIX_SCRIPT="scripts/traceability-matrix.py"
+if ! command -v python3 >/dev/null 2>&1; then
+  fail "python3 is required to verify the traceability matrix"
+elif ! python3 -I -c 'import yaml' >/dev/null 2>&1; then
+  fail "python3 PyYAML is required to verify the traceability matrix (python3-yaml)"
+elif [ ! -f "$MATRIX_SCRIPT" ]; then
+  fail "$MATRIX_SCRIPT is missing"
+elif MATRIX_OUT="$(python3 -I "$MATRIX_SCRIPT" --check 2>&1)"; then
+  pass "docs/specs/AWBMS-TRACEABILITY-MATRIX.md is in sync with its sources"
+else
+  fail "traceability matrix is out of sync or its sources could not be read"
+  note "$MATRIX_OUT"
 fi
 
 # ------------------------------------------------------------------ summary

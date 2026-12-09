@@ -43,7 +43,10 @@ awbms/
 ├── scripts/
 │   ├── changeset-new.sh        # author a changeset
 │   ├── version-bump.sh         # consume changesets, cut a release
-│   └── check-docs.sh           # the executable documentation gate
+│   ├── check-docs.sh           # the executable documentation gate
+│   ├── check-workflow-permissions.sh # least-privilege check of the workflows
+│   ├── contracts-extract-examples.py # generate the contract mock fixture
+│   └── traceability-matrix.py  # generate the gate 9 traceability matrix
 ├── docs/
 │   ├── adr/                    # architecture decision records
 │   ├── architecture/           # the validation and its registers
