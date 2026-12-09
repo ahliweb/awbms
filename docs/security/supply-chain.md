@@ -66,6 +66,10 @@ rather than excepted:
 
 - `RUSTSEC-2026-0592` in `url` 2.5.8: `Cargo.lock` moved to 2.5.9.
 - `RUSTSEC-2026-0386` in `tokio` 1.53.1: the workspace pin moved to `=1.53.3`.
+- 2026-12-09: `serde`, `serde_core` and `serde_derive` 1.0.229 were yanked from
+  crates.io and `cargo deny` failed on `advisories` (yanked crate). The
+  workspace pin moved to `=1.0.230`, published by the same maintainer, with the
+  same dependency set (#129).
 
 ## Deferred
 
