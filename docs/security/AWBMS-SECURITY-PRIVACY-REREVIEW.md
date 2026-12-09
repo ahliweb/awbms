@@ -2,13 +2,13 @@
 
 | Field | Value |
 |---|---|
-| Document version | v0.1.0 |
-| Date | 2026-12-09 |
-| Status | **DRAFT / PROPOSED — AI-prepared second pass of step 3; not a human review.** It does not replace the human review of `#63` and changes nothing that is under review there. Human confirmation of every finding is pending |
+| Document version | v0.2.0 |
+| Date | 2026-12-10 |
+| Status | **DRAFT / PROPOSED — AI-prepared second pass of step 3; not a human review.** It does not replace the human review of `#63` and changes nothing that is under review there. Human confirmation of every finding is pending. v0.2.0 records the disposition of each finding after the alignment change `#134` (column "Disposition" of section 7.1): six findings were decided by [ADR-0021](../adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md) (owner, 2026-12-10) and applied, eleven were applied as corrections, one is tracked in `#135`, and five stay open for counsel or for after `#63` |
 | Tracker | [#127](https://github.com/ahliweb/awbms/issues/127); review package of the first pass: [#63](https://github.com/ahliweb/awbms/issues/63) |
 | Lifecycle stage | Step 3 — Threat model and privacy analysis ([ADR-0004](../adr/0004-adopt-product-development-flow-v2.md)), second pass over the surface that steps 4 to 8 added; input to gate 9 |
 | Inputs | [Threat model](AWBMS-THREAT-MODEL.md) (initial draft, 2026-11-23); [privacy analysis](AWBMS-PRIVACY-ANALYSIS.md) (draft, 2026-11-23); [revision proposals](../product/AWBMS-REVISION-PROPOSALS-2026-12-08.md) v0.2.1; [step 4](../product/AWBMS-STEP-4-CONSUMER-INTERFACE-VALIDATION.md) v0.1.2; [ERD](../data/AWBMS-ERD-DATA-DICTIONARY.md) v0.4.0; [matrix](AWBMS-AUTHORIZATION-MATRIX.md) v0.2.1; [algorithms](../specs/AWBMS-ALGORITHM-SPECIFICATION.md) v0.2.0; [contracts document](../specs/AWBMS-CONTRACTS-STEP-8.md) v0.1.2; OpenAPI and AsyncAPI `0.1.0-draft`; ADR-0010, ADR-0011, ADR-0013 to ADR-0019; the [PRD](../product/AWBMS-PRD.md) |
-| Decides | **Nothing.** No requirement, ADR, gate, register row or draft under review is changed. No new `THR-`, `PRQ-`, `DPR-`, `PPRQ-` or `OQP-` identifier is allocated: those registers are frozen while `#63` runs. Proposed threats and risks are written without a number |
+| Decides | **Nothing by itself.** The dispositions marked "decided" are the decisions of [ADR-0021](../adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md); those marked "applied" are corrections of documents other than the drafts under review, made in `#134`. No requirement, PRD row, gate, register row of the threat model or the privacy analysis, or draft under review is changed. No new `THR-`, `PRQ-`, `DPR-`, `PPRQ-` or `OQP-` identifier is allocated: those registers are frozen while `#63` runs. Proposed threats and risks are written without a number |
 | Implementation | **Blocked until gate 9.** This document authorises no code |
 
 ## Contents
@@ -22,6 +22,7 @@
 7. [Findings register](#7-findings-register)
 8. [Relation to the #63 review package](#8-relation-to-the-63-review-package)
 9. [Not covered, and hand-off to gate 9](#9-not-covered-and-hand-off-to-gate-9)
+10. [Changes in v0.2.0](#10-changes-in-v020)
 
 ## 1. Purpose, scope and limits
 
@@ -71,7 +72,7 @@ Ratings use the likelihood and impact matrix of [threat model §1](AWBMS-THREAT-
 | ADR-0010, ADR-0011, ADR-0013 to ADR-0019 | Accepted | — |
 | `#63` review package, sections A to F | comments read 2026-12-09 | — |
 
-The orchestrator is changing the header rows of the step 5 to 8 documents and adding an ADR for their approval in a parallel change. This pass cites those documents by name and anchor, and the versions above are the ones read.
+The orchestrator is changing the header rows of the step 5 to 8 documents and adding an ADR for their approval in a parallel change. This pass cites those documents by name and anchor, and the versions above are the ones read. The findings, counts and ratings of sections 3 to 7 describe that baseline and are not rewritten. The dispositions of v0.2.0 refer to the documents after `#134`: ERD v0.5.0, matrix v0.3.0, algorithm specification v0.3.0, contracts document v0.2.0, OpenAPI and AsyncAPI `0.2.0-draft`.
 
 ## 3. Surface delta since step 3
 
@@ -417,33 +418,35 @@ All 12 `CAP-07` operations are outline (contracts §3.1). The 72-hour path there
 
 ### 7.1 Summary
 
-| ID | Title | Severity | Route | Decision | `#63` overlap |
-|---|---|---|---|---|---|
-| `RR-01` | Raw one-time tokens in the message log | High | before gate 9; after #63 | none | A1, A2 |
-| `RR-02` | Editable templates receive raw tokens | High | before gate 9; after #63 | owner | A1 |
-| `RR-03` | Broker sessions not sender-constrained | Medium | before gate 9; after #63 | owner | F1 |
-| `RR-04` | Mismatch audit before verification | Medium | before gate 9 | none | A1 |
-| `RR-05` | Callback budget charged before the MAC | Low | before gate 9 | none | A2, D2 |
-| `RR-06` | Export link and archive retention | Medium | before gate 9; after #63 | owner | B1 |
-| `RR-07` | Message rows that never purge | Medium | before gate 9 | none | B1 |
-| `RR-08` | No per-table subject-rights values | Medium | before gate 9 | none | B1 |
-| `RR-09` | Proof-of-control token in the newsletter table | Low | before gate 9 | none | B2 |
-| `RR-10` | 128 KiB on credential-free routes | Low | before gate 9 | owner | D2 |
-| `RR-11` | Unaudited reset request and subject intake | Low | before gate 9 | none | A1 |
-| `RR-12` | Stale text in the algorithm specification | Low | before gate 9 | none | — |
-| `RR-13` | Contract trace and SoD metadata gaps | Low | before gate 9 | none | — |
-| `RR-14` | Threat model names no post-step-3 element | Medium | after #63 | none | A3, F3 |
-| `RR-15` | Operator login authentication undefined | Medium | before gate 9; after #63 | owner | A1 |
-| `RR-16` | Mock replays success for any request | Low | before gate 9 | none | — |
-| `RR-17` | Send-guard retention class and joint processing | Low | before gate 9; after #63 | counsel | C |
-| `RR-18` | Beacon minimisation stated only server-side | Low | before gate 9 | none | B2 |
-| `RR-19` | Platform tenant not fenced from tenant features | Low | before gate 9 | none | — |
-| `RR-20` | New processing outside the privacy inventory | Medium | after #63 | counsel | B1, C |
-| `RR-21` | Objection and restriction paths undefined | Medium | before gate 9; after #63 | counsel | B1, C |
-| `RR-22` | Import audit names the wrong actor kind | Low | before gate 9 | none | B2 |
-| `RR-23` | Staff-data masking and pseudonymous ids | Low | before gate 9; after #63 | counsel | B2, C |
+| ID | Title | Severity | Route | Decision | `#63` overlap  Disposition (v0.2.0) |
+|---|---|---|---|---|---|---|
+| `RR-01` | Raw one-time tokens in the message log | High | before gate 9; after #63 | none | A1, A2  decided ADR-0021 and applied (#134) |
+| `RR-02` | Editable templates receive raw tokens | High | before gate 9; after #63 | owner | A1  decided ADR-0021 and applied (#134) |
+| `RR-03` | Broker sessions not sender-constrained | Medium | before gate 9; after #63 | owner | F1  decided ADR-0021 and applied (#134) |
+| `RR-04` | Mismatch audit before verification | Medium | before gate 9 | none | A1  applied (#134) |
+| `RR-05` | Callback budget charged before the MAC | Low | before gate 9 | none | A2, D2  applied (#134) |
+| `RR-06` | Export link and archive retention | Medium | before gate 9; after #63 | owner | B1  decided ADR-0021 and applied (#134) |
+| `RR-07` | Message rows that never purge | Medium | before gate 9 | none | B1  applied (#134) |
+| `RR-08` | No per-table subject-rights values | Medium | before gate 9 | none | B1  applied (#134) |
+| `RR-09` | Proof-of-control token in the newsletter table | Low | before gate 9 | none | B2  applied (#134) |
+| `RR-10` | 128 KiB on credential-free routes | Low | before gate 9 | owner | D2  decided ADR-0021 and applied (#134) |
+| `RR-11` | Unaudited reset request and subject intake | Low | before gate 9 | none | A1  applied (#134) |
+| `RR-12` | Stale text in the algorithm specification | Low | before gate 9 | none | —  applied (#134) |
+| `RR-13` | Contract trace and SoD metadata gaps | Low | before gate 9 | none | —  applied (#134) |
+| `RR-14` | Threat model names no post-step-3 element | Medium | after #63 | none | A3, F3  open (after #63) |
+| `RR-15` | Operator login authentication undefined | Medium | before gate 9; after #63 | owner | A1  decided ADR-0021 and applied (#134) |
+| `RR-16` | Mock replays success for any request | Low | before gate 9 | none | —  tracked in #135 |
+| `RR-17` | Send-guard retention class and joint processing | Low | before gate 9; after #63 | counsel | C  open (counsel / after #63) |
+| `RR-18` | Beacon minimisation stated only server-side | Low | before gate 9 | none | B2  applied (#134) |
+| `RR-19` | Platform tenant not fenced from tenant features | Low | before gate 9 | none | —  applied (#134) |
+| `RR-20` | New processing outside the privacy inventory | Medium | after #63 | counsel | B1, C  open (counsel / after #63) |
+| `RR-21` | Objection and restriction paths undefined | Medium | before gate 9; after #63 | counsel | B1, C  open (counsel / after #63) |
+| `RR-22` | Import audit names the wrong actor kind | Low | before gate 9 | none | B2  applied (#134) |
+| `RR-23` | Staff-data masking and pseudonymous ids | Low | before gate 9; after #63 | counsel | B2, C  open (counsel / after #63) |
 
 Totals: High 2, Medium 9, Low 12. By primary route: 21 before gate 9, 2 after #63 (`RR-14`, `RR-20`); 8 also have a threat-model or privacy-analysis part for after #63.
+
+**Dispositions (v0.2.0).** Decided by ADR-0021 and applied in `#134`: `RR-01`, `RR-02`, `RR-03`, `RR-06`, `RR-10`, `RR-15` (6). Applied in `#134`: `RR-04`, `RR-05`, `RR-07`, `RR-08`, `RR-09`, `RR-11`, `RR-12`, `RR-13`, `RR-18`, `RR-19`, `RR-22` (11). Tracked in `#135`: `RR-16` (1). Open (counsel or after `#63`): `RR-14`, `RR-17`, `RR-20`, `RR-21`, `RR-23` (5). Every part of a finding that targets the threat model or the privacy analysis stays for after `#63` whatever the disposition of its other parts. "Applied" means the specification text, ERD, matrix or contract now says it; it does not mean an implementation exists, and a finding is not closed by this record until the human reviewers confirm it.
 
 ### 7.2 Details
 
@@ -463,6 +466,7 @@ Totals: High 2, Medium 9, Low 12. By primary route: 21 before gate 9, 2 after #6
   - Clear it on any terminal status.
   - Clear `tokenCiphertext` from the outbox payload after dispatch.
 - **Route.** ERD, specification, matrix and contract before gate 9. A new threat for the threat model after #63.
+- **Disposition (v0.2.0).** decided ADR-0021 and applied (#134). ERD `TBL-047` (`variables` sealed, class `S`, `NULL` at every terminal status) and `TBL-032` (the key leaves the payload in the copying transaction), ERD §3.5; matrix `CK-07`, `CK-14`, `AZV-48`, `AZV-52`; algorithms `ALG-05`, `ALG-06`, `ALG-13`, `ALG-18`; AsyncAPI; OpenAPI `listEmailMessages`. The new threat for the threat model stays after `#63`.
 
 #### `RR-02` Editable templates receive raw tokens
 
@@ -480,6 +484,7 @@ Totals: High 2, Medium 9, Low 12. By primary route: 21 before gate 9, 2 after #6
   - A render check refuses any URL host other than the tenant's verified domains.
 - **Route.** Matrix, specification and contract before gate 9; threat model after #63.
 - **Decision.** Owner: a catalogue flag change.
+- **Disposition (v0.2.0).** decided ADR-0021 and applied (#134). Mechanism chosen: a new privileged key `email:template.manage-security` (step-up) required beside `template.manage` for a security-purpose template (matrix §5.1, `RB-61`, `AZV-49`), not an attribute per purpose; ERD `TBL-046`; the system composes the link and a render check refuses a foreign host (`ALG-18`); OpenAPI `updateEmailTemplate`. Whether `newsletter` and `system` purposes also need the key is open (ERD §10.6 item 14). The threat-model part stays after `#63`.
 
 #### `RR-03` Broker sessions not sender-constrained
 
@@ -497,6 +502,7 @@ Totals: High 2, Medium 9, Low 12. By primary route: 21 before gate 9, 2 after #6
   - Decide whether a credential-free sign-in is offered at all.
 - **Route.** Contract and `ALG-08` before gate 9; threat model after #63.
 - **Decision.** Owner. Complements F1 (`RVP-11`), which rewords the cookie obligation and does not address binding.
+- **Disposition (v0.2.0).** decided ADR-0021 and applied (#134). ERD `TBL-011.issuing_credential_id`; `signIn` and `verifySecondFactor` require `brokerCredential` and `humanSession` carries the sender constraint (OpenAPI); `ALG-06`, `ALG-07`, `ALG-08`; matrix `AZV-50`, `RB-59`. Open: whether the rotation of `MC-B` may re-bind live sessions (ERD §10.6 item 13). The threat-model part stays after `#63`.
 
 #### `RR-04` Mismatch audit before verification
 
@@ -510,6 +516,7 @@ Totals: High 2, Medium 9, Low 12. By primary route: 21 before gate 9, 2 after #6
 - **Rating.** L M / I M, Medium.
 - **Proposed disposition.** Identify the credential under its own locator first. A verified credential's mismatch is audited under the asserted tenant (`REQ-014`); an unverified one is counted.
 - **Route.** Specification and contract before gate 9.
+- **Disposition (v0.2.0).** applied (#134). `ALG-01` S07, S08 and the new S08b: the credential is identified under its own locator first and a mismatch is audited only for a verified credential; contracts §5.3; `ALG-01.V7`.
 
 #### `RR-05` Callback budget charged before the MAC
 
@@ -521,6 +528,7 @@ Totals: High 2, Medium 9, Low 12. By primary route: 21 before gate 9, 2 after #6
 - **Rating.** L M / I L, Low.
 - **Proposed disposition.** Verify the MAC first, then charge a per-tenant bucket keyed by the verified locator.
 - **Route.** Specification before gate 9.
+- **Disposition (v0.2.0).** applied (#134). `ALG-20` verifies the path MAC before any counter is charged and charges the verified tenant; `ALG-02` class `EC-W`; OpenAPI note of `receiveEmailProviderCallback`; `ALG-20.V5`.
 
 #### `RR-06` Export link and archive retention
 
@@ -537,6 +545,7 @@ Totals: High 2, Medium 9, Low 12. By primary route: 21 before gate 9, 2 after #6
   - Authenticated retrieval where the subject has a session (`M1`).
 - **Route.** Specification before gate 9; privacy analysis §6 after #63.
 - **Decision.** Owner: the period and the realisation of "single use".
+- **Disposition (v0.2.0).** decided ADR-0021 and applied (#134). ERD class `RC-30` and §3.7 item 6; `ALG-17`, `ALG-21`, `PRM-26`, `SO-14`; OpenAPI note of `executeSubjectRequest`; `ALG-17.V6`, `ALG-21.V5`. Privacy analysis §6 stays after `#63`.
 
 #### `RR-07` Message rows that never purge
 
@@ -546,6 +555,7 @@ Totals: High 2, Medium 9, Low 12. By primary route: 21 before gate 9, 2 after #6
 - **Rating.** L H / I L, Medium.
 - **Proposed disposition.** Trigger on the time of any terminal status.
 - **Route.** ERD before gate 9.
+- **Disposition (v0.2.0).** applied (#134). ERD `TBL-047.terminal_at` is the trigger of `RC-10`; `ALG-18` Send sets it at every terminal status; `ALG-18.V10`.
 
 #### `RR-08` No per-table subject-rights values
 
@@ -558,6 +568,7 @@ Totals: High 2, Medium 9, Low 12. By primary route: 21 before gate 9, 2 after #6
 - **Rating.** L M / I M, Medium.
 - **Proposed disposition.** An ERD appendix with one row per personal table: export, correction, erasure or anonymisation, and restriction effect.
 - **Route.** ERD before gate 9.
+- **Disposition (v0.2.0).** applied (#134). ERD §15 gives one row of proposed `erasure_behaviour`, export, correction, restriction and hold values to each of the 26 personal-data tables (the 25 found here and `TBL-078`); the values stay proposals until the module descriptors carry them.
 
 #### `RR-09` Proof-of-control token in the newsletter table
 
@@ -570,6 +581,7 @@ Totals: High 2, Medium 9, Low 12. By primary route: 21 before gate 9, 2 after #6
 - **Rating.** L M / I L, Low.
 - **Proposed disposition.** A lifecycle-owned token kind or table with its own class.
 - **Route.** ERD and specification before gate 9.
+- **Disposition (v0.2.0).** applied (#134). ERD `TBL-078` `subject_verification_tokens`, owned by `data_lifecycle`, in `RC-13`; `TBL-070` loses the kind `subject_verify`; matrix `TBL-078`; `ALG-17` method `M2`; `ALG-17.V7`.
 
 #### `RR-10` 128 KiB on credential-free routes
 
@@ -580,6 +592,7 @@ Totals: High 2, Medium 9, Low 12. By primary route: 21 before gate 9, 2 after #6
 - **Proposed disposition.** `B-ANON` when no `MC-B` is presented, or an explicit PRD wording.
 - **Route.** Contract before gate 9.
 - **Decision.** Owner.
+- **Disposition (v0.2.0).** decided ADR-0021 and applied (#134). `acceptInvitation`, `requestPasswordReset` and `completePasswordReset` are `B-ANON`; a request with no credential reads at most 16 KiB (`ALG-01` S03, `PRM-07`); contracts §5.2 and `A8-06`; `signIn` and `verifySecondFactor` keep `B-STD` because they require `MC-B`.
 
 #### `RR-11` Unaudited reset request and subject intake
 
@@ -591,6 +604,7 @@ Totals: High 2, Medium 9, Low 12. By primary route: 21 before gate 9, 2 after #6
 - **Rating.** L M / I L, Low.
 - **Proposed disposition.** Align: audit server-side, keep the caller's response neutral.
 - **Route.** Contract or specification before gate 9.
+- **Disposition (v0.2.0).** applied (#134). OpenAPI audit operations `identity.password.reset-requested` (`requestPasswordReset`) and `lifecycle.request.received` (`submitSubjectRequest`); `ALG-06`; the AsyncAPI audit-only list; `ALG-06.V8`.
 
 #### `RR-12` Stale text in the algorithm specification
 
@@ -606,6 +620,7 @@ Totals: High 2, Medium 9, Low 12. By primary route: 21 before gate 9, 2 after #6
 - **Rating.** L M / I L, Low.
 - **Proposed disposition.** Update the text to the accepted decisions.
 - **Route.** Specification and AsyncAPI before gate 9.
+- **Disposition (v0.2.0).** applied (#134). `ALG-02` (`rate_counters` exists, `EC-A` fails open), `ALG-08` (decided), `ALG-09` and `SO-12` (decided by ADR-0017), `ALG-17` (restriction marker exists), the AsyncAPI envelope cites ERD v0.5.0, and section 9 of the specification says its groups are decided.
 
 #### `RR-13` Contract trace and SoD metadata gaps
 
@@ -617,6 +632,7 @@ Totals: High 2, Medium 9, Low 12. By primary route: 21 before gate 9, 2 after #6
 - **Rating.** L L / I L, Low.
 - **Proposed disposition.** Add the trace and SoD entries.
 - **Route.** Contract before gate 9.
+- **Disposition (v0.2.0).** applied (#134). OpenAPI: `THR-012` on `acceptInvitation`, `completePasswordReset` and `updateEmailTemplate`, `THR-006` on the four preflights, `SOD-08` on `createRole`, `updateRole` and `approveRoleGrant`.
 
 #### `RR-14` Threat model names no post-step-3 element
 
@@ -629,6 +645,7 @@ Totals: High 2, Medium 9, Low 12. By primary route: 21 before gate 9, 2 after #6
 - **Rating.** Medium (coverage).
 - **Proposed disposition.** After #63, add the boundaries and threats with the numbers the reviewers allocate.
 - **Route.** After #63.
+- **Disposition (v0.2.0).** open (after #63). Stays open: the threat model is not edited until the reviewers of `#63` say their review is done (ADR-0017 point 3).
 
 #### `RR-15` Operator login authentication undefined
 
@@ -642,6 +659,7 @@ Totals: High 2, Medium 9, Low 12. By primary route: 21 before gate 9, 2 after #6
 - **Proposed disposition.** Strong per-person database authentication (certificate or short-lived credential) through a bastion; alert on every `OA-02`.
 - **Route.** Contract §9 before gate 9; threat model after #63.
 - **Decision.** Owner (operational standard).
+- **Disposition (v0.2.0).** decided ADR-0021 and applied (#134). Contracts §9 (individual login, certificate or short-lived credential, bastion, alert on `tenant suspend`); matrix §3.5; `ALG-11` and `ALG-11.V4`. The bastion and the alert route are not specified yet `[A]`. The threat-model part stays after `#63`.
 
 #### `RR-16` Mock replays success for any request
 
@@ -657,6 +675,7 @@ Totals: High 2, Medium 9, Low 12. By primary route: 21 before gate 9, 2 after #6
   - The `SC-2` harness selects the error examples.
   - Never bind beyond loopback.
 - **Route.** Mock README and contracts §8 before gate 9.
+- **Disposition (v0.2.0).** tracked in #135. Not applied in `#134`: the mock README and contracts §8 belong to `#135`.
 
 #### `RR-17` Send-guard retention class and joint processing
 
@@ -669,6 +688,7 @@ Totals: High 2, Medium 9, Low 12. By primary route: 21 before gate 9, 2 after #6
 - **Proposed disposition.** An expiry class as for `TBL-077`; counsel answers the controller question within `OQP-01`.
 - **Route.** ERD before gate 9; privacy analysis after #63.
 - **Decision.** Counsel.
+- **Disposition (v0.2.0).** open (counsel / after #63). Stays open: the send-guard class and the joint-processing question belong to counsel under `OQP-01`.
 
 #### `RR-18` Beacon minimisation stated only server-side
 
@@ -678,6 +698,7 @@ Totals: High 2, Medium 9, Low 12. By primary route: 21 before gate 9, 2 after #6
 - **Rating.** L L / I L, Low.
 - **Proposed disposition.** The contract states that only the host is kept and that a query string is stripped before any use.
 - **Route.** Contract before gate 9.
+- **Disposition (v0.2.0).** applied (#134). OpenAPI `CollectVisitBeaconRequest`: the descriptions of `path` and `referrer` state that a query string is stripped on receipt and only the referrer host is kept (a statement, not a new constraint, so the consumer path is unchanged).
 
 #### `RR-19` Platform tenant not fenced from tenant features
 
@@ -687,6 +708,7 @@ Totals: High 2, Medium 9, Low 12. By primary route: 21 before gate 9, 2 after #6
 - **Rating.** L L / I M, Low.
 - **Proposed disposition.** A catalogue check that excludes those features for the platform kind.
 - **Route.** Matrix and ERD before gate 9.
+- **Disposition (v0.2.0).** applied (#134). ERD `TBL-001` (constraint triggers on `TBL-051`, `TBL-012`, `TBL-027`); matrix §3.5, `CK-13`, `AZV-51`.
 
 #### `RR-20` New processing outside the privacy inventory
 
@@ -697,6 +719,7 @@ Totals: High 2, Medium 9, Low 12. By primary route: 21 before gate 9, 2 after #6
 - **Proposed disposition.** Add inventory rows after #63.
 - **Route.** After #63.
 - **Decision.** Counsel: bases and processors.
+- **Disposition (v0.2.0).** open (counsel / after #63). Stays open: inventory rows, lawful bases and processors are for counsel and for the privacy analysis after `#63`.
 
 #### `RR-21` Objection and restriction paths undefined
 
@@ -713,6 +736,7 @@ Totals: High 2, Medium 9, Low 12. By primary route: 21 before gate 9, 2 after #6
   - Counsel answers the pause question under `OQP-02`.
 - **Route.** Contract before gate 9; privacy analysis after #63.
 - **Decision.** Counsel.
+- **Disposition (v0.2.0).** open (counsel / after #63). Stays open: the restriction effect per module and the objection outcome need counsel (`OQP-02`). Only the stale text of `ALG-17` about the restriction marker was corrected (`RR-12`).
 
 #### `RR-22` Import audit names the wrong actor kind
 
@@ -724,6 +748,7 @@ Totals: High 2, Medium 9, Low 12. By primary route: 21 before gate 9, 2 after #6
 - **Rating.** L L / I L, Low.
 - **Proposed disposition.** An `importer` actor kind with the opaque login reference.
 - **Route.** Matrix and specification before gate 9.
+- **Disposition (v0.2.0).** applied (#134). ERD `TBL-029.actor_kind` gains `importer` and `actor_ref` is the opaque `operator_ref` of the grant; matrix `TBL-029`, §8.8; `ALG-22`; `AZV-53`.
 
 #### `RR-23` Staff-data masking and pseudonymous ids
 
@@ -740,6 +765,7 @@ Totals: High 2, Medium 9, Low 12. By primary route: 21 before gate 9, 2 after #6
   - Map `authorTenantUserId` to an opaque public value if the fixture allows.
 - **Route.** Contract before gate 9; privacy analysis after #63.
 - **Decision.** Counsel.
+- **Disposition (v0.2.0).** open (counsel / after #63). Stays open: masking of staff-data reads and the treatment of pseudonymous identifiers are for counsel; the contract part waits for that answer.
 
 ## 8. Relation to the #63 review package
 
@@ -769,10 +795,23 @@ The package has sections A (security, owner), B (privacy, owner and counsel), C 
 
 **What gate 9 can check `[G]`, mechanically:**
 
-1. Query a finds 0 public operations without a class, a posture or a `THR-` (6 trace exceptions today, `RR-13`).
+1. Query a finds 0 public operations without a class, a posture or a `THR-` (6 trace exceptions at the baseline; 0 at contract `0.2.0-draft` after `RR-13`).
 2. Query b finds 0 state-changing operations without authorization (0 today), and every SoD rule is declared where it applies.
-3. Query e finds 0 personal tables without a retention class (0 today) and 0 without a declared subject-rights value (77 today, `RR-08`).
-4. Every finding routed "before gate 9" has a recorded disposition: applied, rejected with a reason, or deferred by the owner.
+3. Query e finds 0 personal tables without a retention class (0 today) and 0 without a declared subject-rights value (ERD §15 proposes a value for each of the 26 personal-data tables; they are proposals until the module descriptors carry them, `RR-08`).
+4. Every finding routed "before gate 9" has a recorded disposition: applied, rejected with a reason, or deferred by the owner (v0.2.0: 17 are applied, `RR-16` is tracked in `#135`, and `RR-17`, `RR-21` and `RR-23` are deferred to counsel or to after `#63`).
 5. Every finding routed "after #63" is on the list the orchestrator applies once the reviewers state that `#63` is done.
 
 **Status.** This re-review is an AI draft. Confirmation of each finding by the human reviewers (the owner for security, counsel for legal points) is pending, and until it is recorded this document stays DRAFT / PROPOSED.
+
+## 10. Changes in v0.2.0
+
+`[R]` The owner decided on 2026-12-10 ([ADR-0021](../adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md)) the six findings routed to the owner (`RR-01`, `RR-02`, `RR-03`, `RR-06`, `RR-10`, `RR-15`); the alignment change `#134` applied them and the findings that need no decision. This version adds a disposition to every finding and changes nothing else: the baseline counts, ratings and evidence of sections 2 to 6 are those of v0.1.0 and describe the documents at `63c018a`.
+
+| Change | Where |
+|---|---|
+| Column "Disposition (v0.2.0)" in the summary table and the totals of the dispositions | [7.1](#71-summary) |
+| A line "Disposition (v0.2.0)" under each finding, naming the documents and identifiers that carry it | [7.2](#72-details) |
+| Hand-off items 1, 3 and 4 updated to the state after `#134` | [9](#9-not-covered-and-hand-off-to-gate-9) |
+| Header: version, date and the sentence on the dispositions | Header |
+
+`[O]` Two items that the application of `RR-02` and `RR-03` leaves open are not decisions of this document: whether the rotation of a broker credential may re-bind live sessions (ERD §10.6 item 13) and whether the purposes `newsletter` and `system` also need the key `template.manage-security` (ERD §10.6 item 14).

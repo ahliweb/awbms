@@ -1,17 +1,19 @@
 # AWBMS event contract (AsyncAPI 3.0) - DRAFT / PROPOSED, step 8, tracker #107.
 # Companion: docs/specs/AWBMS-CONTRACTS-STEP-8.md. Decides nothing; awaits owner approval.
 # Internal transactional-outbox events; example data is synthetic.
+# 0.2.0-draft (2026-12-10, #134): ADR-0021 point 2 (the sealed token is removed from the stored outbox payload once the mail consumer
+# has copied it, RR-01), the ERD citation of the envelope (RR-12) and the audit-only event identity.password.reset-requested (RR-11).
 asyncapi: 3.0.0
 info:
   title: AWBMS domain events
-  version: 0.1.0-draft
+  version: 0.2.0-draft
   summary: Draft event contract of the AWBMS transactional outbox (step 8). Proposed; decides nothing.
   description: |-
     DRAFT / PROPOSED (step 8, tracker #107). Events are written to the transactional outbox in the business transaction (REQ-033) and delivered at least once to declared in-process consumers by the worker (REQ-034, ALG-13). They are internal: there is no external broker, subscription endpoint or webhook in v1, so this file declares no server.
 
-    Semantics: (1) at-least-once delivery, deduplicated by the stable envelope id per consumer; (2) ordering is guaranteed only through dispatch order per tenant (seq) and fan-out insertion order per aggregate; execution order is not guaranteed, so a consumer that needs order compares aggregateVersion in the payload and ignores a stale event; (3) a failed delivery is retried 8 times with full-jitter backoff (PRM-10) and then dead-lettered, visible to operators, replayable only by an audited operator command; (4) a payload never carries a secret, an address or free text: a one-time secret travels sealed (privacy class C) and a person is an opaque reference; (5) payload at most 64 KiB (PRM-22), validated at write.
+    Semantics: (1) at-least-once delivery, deduplicated by the stable envelope id per consumer; (2) ordering is guaranteed only through dispatch order per tenant (seq) and fan-out insertion order per aggregate; execution order is not guaranteed, so a consumer that needs order compares aggregateVersion in the payload and ignores a stale event; (3) a failed delivery is retried 8 times with full-jitter backoff (PRM-10) and then dead-lettered, visible to operators, replayable only by an audited operator command; (4) a payload never carries a secret, an address or free text: a one-time secret travels sealed (privacy class C) and a person is an opaque reference, and the sealed ciphertext is removed from the stored outbox payload in the transaction in which the mail consumer copies it into the message row (ADR-0021 point 2, RR-01); (5) payload at most 64 KiB (PRM-22), validated at write.
 
-    Audit-only events (not outbox): identity.sign-in.succeeded, identity.principal.locked, identity.principal.unlocked, identity.second-factor.succeeded, identity.password.reset, identity.password.changed, identity.invitation.accepted, operator.grant.requested, operator.grant.approved, operator.grant.revoked, lifecycle.purge.run, lifecycle.recompute.run. They are rows of audit_events and are not published here.
+    Audit-only events (not outbox): identity.sign-in.succeeded, identity.principal.locked, identity.principal.unlocked, identity.second-factor.succeeded, identity.password.reset-requested, identity.password.reset, identity.password.changed, identity.invitation.accepted, operator.grant.requested, operator.grant.approved, operator.grant.revoked, lifecycle.purge.run, lifecycle.recompute.run. They are rows of audit_events and are not published here.
 
     All example data is synthetic.
   license:
@@ -1076,7 +1078,7 @@ components:
       - privacyClass
       - payload
       additionalProperties: false
-      description: Envelope of every event. Mirrors outbox_events (TBL-032, ERD v0.3.1).
+      description: Envelope of every event. Mirrors outbox_events (TBL-032, ERD v0.5.0).
     IdentityResetRequestedPayload:
       type: object
       properties:
@@ -1087,7 +1089,7 @@ components:
           type: string
           contentEncoding: base64
           description: Reset token sealed under kp.token-seal with associated data tenant, event id and purpose.
-            Never the raw token (ALG-05).
+            Never the raw token (ALG-05). Removed from the stored payload once the mail consumer has copied it into the sealed message variables (ADR-0021 point 2).
         linkDomainId:
           type: string
           format: uuid
@@ -1109,6 +1111,7 @@ components:
         tokenCiphertext:
           type: string
           contentEncoding: base64
+          description: Invitation token sealed under kp.token-seal. Never the raw token (ALG-05). Removed from the stored payload once the mail consumer has copied it into the sealed message variables (ADR-0021 point 2).
         linkDomainId:
           type: string
           format: uuid
@@ -1278,6 +1281,7 @@ components:
         tokenCiphertext:
           type: string
           contentEncoding: base64
+          description: Confirmation token sealed under kp.token-seal. Never the raw token (ALG-05). Removed from the stored payload once the mail consumer has copied it into the sealed message variables (ADR-0021 point 2).
         expiresAt:
           type: string
           format: date-time
