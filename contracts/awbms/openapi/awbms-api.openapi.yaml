@@ -2,10 +2,12 @@
 # Companion: docs/specs/AWBMS-CONTRACTS-STEP-8.md. Decides nothing; awaits owner approval.
 # Contract-first (AD-19): this file is the source of API truth, not a derive macro.
 # Example data is synthetic (example.test domains, inert placeholder tokens).
+# 0.2.0-draft (2026-12-10, #134): applies ADR-0021 (U1 content envelope keeps unknown keys; RR-02 security templates; RR-03
+# broker-bound sessions; RR-10 anonymous body limit) and the contract part of the re-review findings RR-11, RR-13, RR-18.
 openapi: 3.1.0
 info:
   title: AWBMS API
-  version: 0.1.0-draft
+  version: 0.2.0-draft
   summary: Draft contract of the AWBMS HTTP API (step 8). Proposed; decides nothing.
   description: |-
     DRAFT / PROPOSED (step 8, tracker #107). Contract-first source of API truth (AD-19): reviewed contract files, not derive macros. Every operation declares its actor class, permission key or public marker, admission class, body-limit class, idempotency rule, audit operation and trace to REQ-, ALG- and CAP- identifiers through x-awbms-* extensions.
@@ -62,9 +64,11 @@ tags:
 x-awbms-actor-classes:
   H: Human principal with a session (ALG-07)
   M: 'Machine credential: MC-R consumer read, MC-W scoped write (ALG-09)'
-  MC-B: Session broker credential, only scope identity_access:session.broker (ALG-08)
+  MC-B: Session broker credential, only scope identity_access:session.broker (ALG-08). Required by signIn and verifySecondFactor,
+    and a session it issues is accepted only together with the same MC-B inside its ranges (ADR-0021 point 4)
   A: Anonymous caller resolved to a tenant by verified origin or host (ALG-03)
-  X: 'Pre-authentication step: sign-in, second factor, reset, invitation accept'
+  X: 'Pre-authentication step: sign-in and second factor (MC-B required, ADR-0021 point 4), reset request, reset completion,
+    invitation accept (no credential)'
   O: 'Platform operator: command line only, not HTTP (REQ-083, ADR-0013); specified in the companion document'
 x-awbms-admission-classes:
   EC-S: 'sensitive: fail closed (429 or 503 with Retry-After) when counter state is unavailable (ADR-0011)'
@@ -82,7 +86,10 @@ x-awbms-limits:
     B-NONE: 0
   body-class-notes: B-ANON is owner-decided (PD-19, REQ-028). B-WEBHOOK equals PRM-25. B-STD (128 KiB, the legacy
     default [C]) and B-CONTENT (1 MiB) are proposals [R] for the step 8 decision "authenticated body and timeouts"
-    left open by PD-19. A body over the limit is refused before parsing with PAYLOAD_TOO_LARGE.
+    left open by PD-19. A body over the limit is refused before parsing with PAYLOAD_TOO_LARGE. A route that can be
+    called with no credential uses B-ANON (acceptInvitation, requestPasswordReset, completePasswordReset); B-STD applies
+    only to a request that presents a credential, and a request with no credential reads at most B-ANON bytes before
+    it is refused (ADR-0021 point 5, RR-10).
   deadline-classes-seconds:
     anonymous: 5
     read: 10
@@ -270,7 +277,9 @@ x-awbms-consumer-obligations:
     obligation: The consumer server (the broker) keeps the AWBMS session token server-side, sets its own cookie
       HttpOnly, Secure and SameSite, requires a cross-site request proof on state-changing calls, rotates its own
       cookie at sign-in, forwards the end-user address only through the broker credential, and never logs the token.
-      AWBMS sets no cookie.
+      AWBMS sets no cookie. The broker presents its own broker credential on sign-in, on the second-factor step and
+      on every later request that uses a session it issued; AWBMS refuses such a session presented without that same
+      credential or from outside its network ranges (ADR-0021 point 4).
     traces:
     - ALG-08
     - PRQ-09
@@ -1250,6 +1259,8 @@ paths:
         - ALG-03
         cap:
         - CAP-14
+        thr:
+        - THR-006
       x-awbms-status: complete
       x-awbms-wave: 3
       parameters: []
@@ -1640,7 +1651,7 @@ paths:
       x-awbms-actor: X
       x-awbms-public: auth.invitation.accept
       x-awbms-admission-class: EC-S
-      x-awbms-body-limit-class: B-STD
+      x-awbms-body-limit-class: B-ANON
       x-awbms-deadline-class: write
       x-awbms-idempotency-required: false
       x-awbms-audit-operation: identity.invitation.accepted
@@ -1655,12 +1666,13 @@ paths:
         - ALG-10
         cap:
         - CAP-03
+        thr:
+        - THR-012
       x-awbms-consumer-obligations:
       - CO-02
       x-awbms-status: complete
       x-awbms-wave: 1
-      x-awbms-notes: Activates an invited principal. A proposed role is applied through the grantor rule at accept
-        time; if the inviter no longer qualifies it stays a pending request.
+      x-awbms-notes: 'Activates an invited principal. A proposed role is applied through the grantor rule at accept time; if the inviter no longer qualifies it stays a pending request. Callable with no credential, so the anonymous body limit B-ANON applies (ADR-0021 point 5).'
   /api/v1/auth/password-reset:
     post:
       operationId: requestPasswordReset
@@ -1714,10 +1726,10 @@ paths:
       x-awbms-actor: X
       x-awbms-public: auth.password-reset.request
       x-awbms-admission-class: EC-S
-      x-awbms-body-limit-class: B-STD
+      x-awbms-body-limit-class: B-ANON
       x-awbms-deadline-class: write
       x-awbms-idempotency-required: false
-      x-awbms-audit-operation: null
+      x-awbms-audit-operation: identity.password.reset-requested
       x-awbms-trace:
         req:
         - REQ-005
@@ -1729,15 +1741,14 @@ paths:
         cap:
         - CAP-03
         thr:
+        - THR-012
         - THR-013
       x-awbms-consumer-obligations:
       - CO-02
       - CO-11
       x-awbms-status: complete
       x-awbms-wave: 1
-      x-awbms-notes: Always neutral with equal work for a known and an unknown login. Fail closed on counter loss,
-        no emergency allowance (mail-triggering). The link uses the tenant primary verified domain, never the request
-        Host.
+      x-awbms-notes: 'Always neutral with equal work for a known and an unknown login. Fail closed on counter loss, no emergency allowance (mail-triggering). The link uses the tenant primary verified domain, never the request Host. The audit row identity.password.reset-requested is written server-side only when the login identifies an active principal; the caller''s response stays the same neutral body, and an unknown login writes no row (RR-11). The message is composed by the system: the token and the link are never passed to an editable template (RR-02). Callable with no credential, so the anonymous body limit B-ANON applies (ADR-0021 point 5).'
   /api/v1/auth/password-reset/complete:
     post:
       operationId: completePasswordReset
@@ -1778,7 +1789,7 @@ paths:
       x-awbms-actor: X
       x-awbms-public: auth.password-reset.complete
       x-awbms-admission-class: EC-S
-      x-awbms-body-limit-class: B-STD
+      x-awbms-body-limit-class: B-ANON
       x-awbms-deadline-class: write
       x-awbms-idempotency-required: false
       x-awbms-audit-operation: identity.password.reset
@@ -1793,12 +1804,13 @@ paths:
         - ALG-07
         cap:
         - CAP-03
+        thr:
+        - THR-012
       x-awbms-consumer-obligations:
       - CO-02
       x-awbms-status: complete
       x-awbms-wave: 1
-      x-awbms-notes: Single-use token. All sessions of the principal are revoked; a principal with a second factor
-        still needs it at the next sign-in.
+      x-awbms-notes: 'Single-use token. All sessions of the principal are revoked; a principal with a second factor still needs it at the next sign-in. Callable with no credential, so the anonymous body limit B-ANON applies (ADR-0021 point 5).'
   /api/v1/auth/password/change:
     post:
       operationId: changePassword
@@ -1902,7 +1914,6 @@ paths:
       - identity_access
       security:
       - brokerCredential: []
-      - {}
       parameters:
       - $ref: '#/components/parameters/CorrelationId'
       - $ref: '#/components/parameters/TenantAssertion'
@@ -1994,6 +2005,7 @@ paths:
         cap:
         - CAP-03
         thr:
+        - THR-011
         - THR-012
       x-awbms-consumer-obligations:
       - CO-01
@@ -2001,6 +2013,7 @@ paths:
       - CO-05
       x-awbms-status: complete
       x-awbms-wave: 1
+      x-awbms-notes: 'Requires the broker credential: a credential-free request is AUTHENTICATION_REQUIRED, and the session issued here is bound to the same broker credential (ADR-0021 point 4, RR-03). Used by the broker to learn assurance and expiry.'
   /api/v1/auth/session:
     get:
       operationId: introspectAuthSession
@@ -2093,7 +2106,6 @@ paths:
       - identity_access
       security:
       - brokerCredential: []
-      - {}
       parameters:
       - $ref: '#/components/parameters/CorrelationId'
       - $ref: '#/components/parameters/TenantAssertion'
@@ -2199,7 +2211,9 @@ paths:
         thr:
         - THR-007
         - THR-008
+        - THR-011
         - THR-013
+        - THR-017
       x-awbms-consumer-obligations:
       - CO-01
       - CO-02
@@ -2208,11 +2222,7 @@ paths:
       - CO-11
       x-awbms-status: complete
       x-awbms-wave: 1
-      x-awbms-notes: Called by the consumer server (the broker). With the broker credential the asserted end-user
-        address is a source bucket beside a bucket for the credential itself; without it the TCP peer is used. Every
-        failure cause (unknown login, wrong password, locked, inactive) is one AUTHENTICATION_REQUIRED body with
-        equal work. Fail closed on counter loss, except a bounded in-process emergency allowance for this route
-        (PRM-18).
+      x-awbms-notes: 'Called by the consumer server (the broker), which must present its broker credential; there is no credential-free sign-in, and a request without it is AUTHENTICATION_REQUIRED (ADR-0021 point 4, RR-03). The session issued here records that broker credential and is accepted only together with it. The asserted end-user address is a source bucket beside a bucket for the credential itself. Every failure cause (unknown login, wrong password, locked, inactive) is one AUTHENTICATION_REQUIRED body with equal work. Fail closed on counter loss, except a bounded in-process emergency allowance for this route (PRM-18).'
   /api/v1/auth/sign-out:
     post:
       operationId: signOut
@@ -3720,7 +3730,7 @@ paths:
         signature over the raw bytes and a timestamp within 5 minutes are verified before the body is parsed. Every
         failure (bad MAC, bad signature, stale timestamp, unknown provider, suspended tenant) is the same NOT_FOUND
         body. A duplicate callback is processed once and answered 200. Unauthenticated at admission, so counter
-        loss fails closed (503 with Retry-After): a provider retries.'
+        loss fails closed (503 with Retry-After): a provider retries. The path MAC is verified before any budget is charged; the webhook budget is then charged per tenant by the verified locator, so unauthenticated junk cannot spend the budget of genuine bounces (RR-05, ALG-20).'
   /api/v1/dead-letters:
     get:
       operationId: listDeadLetters
@@ -3849,7 +3859,7 @@ paths:
       - CO-08
       x-awbms-status: outline
       x-awbms-wave: 2
-      x-awbms-notes: Recipient addresses are Restricted-personal; the consumer masks them by default.
+      x-awbms-notes: 'Recipient addresses are Restricted-personal; the consumer masks them by default. No response field carries a message variable or a token: the stored variables are sealed, readable only by the mail worker, and cleared at every terminal status (ADR-0021 point 2, RR-01).'
   /api/v1/email/suppressions:
     get:
       operationId: listEmailSuppressions
@@ -4103,11 +4113,14 @@ paths:
         '503':
           $ref: '#/components/responses/ServiceUnavailable'
       x-awbms-actor: H
-      x-awbms-required-permission: email:template.manage
+      x-awbms-required-permission:
+        any template: email:template.manage
+        security-purpose template, in addition: email:template.manage-security
       x-awbms-admission-class: EC-A
       x-awbms-body-limit-class: B-STD
       x-awbms-deadline-class: write
       x-awbms-idempotency-required: false
+      x-awbms-step-up: true
       x-awbms-audit-operation: email.template.updated
       x-awbms-trace:
         req:
@@ -4118,8 +4131,13 @@ paths:
         - ALG-05
         cap:
         - CAP-08
+        thr:
+        - THR-012
+      x-awbms-consumer-obligations:
+      - CO-04
       x-awbms-status: outline
       x-awbms-wave: 2
+      x-awbms-notes: 'A template never receives a token or a security link: the system renders the link on the tenant primary verified domain and inserts it (ADR-0021 point 3, RR-02). Editing a template of a security purpose (password_reset, invitation, newsletter_confirmation) also needs email:template.manage-security, a privileged key, and therefore a fresh step-up; editing any other template needs email:template.manage only and no step-up.'
   /api/v1/legal-holds:
     post:
       operationId: placeLegalHold
@@ -5447,6 +5465,8 @@ paths:
         - ALG-03
         cap:
         - CAP-14
+        thr:
+        - THR-006
       x-awbms-status: complete
       x-awbms-wave: 3
       parameters: []
@@ -5571,6 +5591,8 @@ paths:
         - ALG-03
         cap:
         - CAP-14
+        thr:
+        - THR-006
       x-awbms-status: complete
       x-awbms-wave: 3
       parameters: []
@@ -5834,6 +5856,8 @@ paths:
         - ALG-03
         cap:
         - CAP-14
+        thr:
+        - THR-006
       x-awbms-status: complete
       x-awbms-wave: 3
       parameters: []
@@ -6841,7 +6865,7 @@ paths:
       x-awbms-body-limit-class: B-ANON
       x-awbms-deadline-class: anonymous
       x-awbms-idempotency-required: false
-      x-awbms-audit-operation: null
+      x-awbms-audit-operation: lifecycle.request.received
       x-awbms-trace:
         req:
         - REQ-043
@@ -6862,8 +6886,7 @@ paths:
       - CO-11
       x-awbms-status: outline
       x-awbms-wave: 2
-      x-awbms-notes: Anonymous intake through the consumer. The response is neutral whether or not any data exists
-        (PPRQ-03). The clock starts at receipt. Detail of the body is outline.
+      x-awbms-notes: 'Anonymous intake through the consumer. The response is neutral whether or not any data exists (PPRQ-03). The clock starts at receipt. Detail of the body is outline. The audit row is written server-side at intake, as ALG-17 states; the caller''s response stays the same neutral body for every hidden cause (RR-11).'
   /api/v1/public/subject-requests/verification:
     post:
       operationId: verifySubjectRequestControl
@@ -7390,6 +7413,7 @@ paths:
       x-awbms-step-up: true
       x-awbms-sod:
       - SOD-01
+      - SOD-08
       x-awbms-audit-operation: access.role.granted
       x-awbms-trace:
         req:
@@ -7693,6 +7717,8 @@ paths:
       x-awbms-deadline-class: write
       x-awbms-idempotency-required: false
       x-awbms-step-up: true
+      x-awbms-sod:
+      - SOD-08
       x-awbms-audit-operation: access.role.created
       x-awbms-trace:
         req:
@@ -7888,6 +7914,8 @@ paths:
       x-awbms-deadline-class: write
       x-awbms-idempotency-required: false
       x-awbms-step-up: true
+      x-awbms-sod:
+      - SOD-08
       x-awbms-audit-operation: access.role.updated
       x-awbms-trace:
         req:
@@ -9618,8 +9646,7 @@ paths:
       - CO-10
       x-awbms-status: outline
       x-awbms-wave: 2
-      x-awbms-notes: The executor differs from the verifier (SOD-04) and is not the subject (SOD-05). A hold covering
-        the subject yields status blocked_by_hold and the clock keeps running.
+      x-awbms-notes: 'The executor differs from the verifier (SOD-04) and is not the subject (SOD-05). A hold covering the subject yields status blocked_by_hold and the clock keeps running. An export archive is deleted after its first successful retrieval and at the latest 7 days after it was created; retrieval is authenticated where the subject has a session (ADR-0021 point 6, RR-06, ALG-17).'
   /api/v1/subject-requests/{requestId}/verify:
     post:
       operationId: verifySubjectRequest
@@ -10205,8 +10232,12 @@ components:
       type: http
       scheme: bearer
       description: Opaque session token (prefix awbmss) returned once by sign-in to the broker. Class H. Tenant
-        is taken from the token locator.
+        is taken from the token locator. Sender-constrained (ADR-0021 point 4), so the session records the broker credential
+        that issued it and is accepted only on a request that also authenticates as that same brokerCredential from
+        inside its allowed ranges; otherwise the answer is AUTHENTICATION_REQUIRED. OpenAPI cannot express the
+        same-credential rule per operation, so it is stated here and enforced by ALG-07 and ALG-08.
       x-awbms-actor: H
+      x-awbms-sender-constraint: brokerCredential
     machineCredential:
       type: http
       scheme: bearer
@@ -10219,7 +10250,8 @@ components:
       scheme: bearer
       description: 'Session broker credential, class MC-B: a machine credential whose only scope is identity_access:session.broker,
         bound to network ranges. Only a request that authenticates as MC-B inside its ranges may assert the end-user
-        address (ALG-08).'
+        address (ALG-08). signIn and verifySecondFactor require it (no credential-free sign-in), and a session it
+        issued is accepted only together with the same credential (ADR-0021 point 4).'
       x-awbms-actor: MC-B
     providerSignature:
       type: apiKey
@@ -10931,12 +10963,14 @@ components:
         additionalProperties: false
     BlogContentJson:
       type: object
+      description: |-
+        Legacy block envelope. Every key other than blocks is stored and returned unchanged (ADR-0021 point 1, U1); AWBMS does not model any consumer's sidecar. Such keys are bounded by the request body limit, carry the data class of content, and are untrusted on output: the consumer validates them (THR-047, CO-09).
       properties:
         blocks:
           type: array
           items:
             $ref: '#/components/schemas/BlogContentBlock'
-      additionalProperties: false
+      additionalProperties: true
     BlogPost:
       type: object
       required:
@@ -11465,8 +11499,9 @@ components:
         path:
           type: string
           maxLength: 2048
-          description: Public-area path without query string.
+          description: Public-area path. A query string or fragment, if one is sent, is stripped on receipt before any use; only the path is kept (REQ-063, RR-18).
         referrer:
+          description: Only the host of the referrer is kept; its path, query string and fragment are discarded on receipt, before any use (REQ-063, RR-18).
           oneOf:
           - type: string
             maxLength: 2048

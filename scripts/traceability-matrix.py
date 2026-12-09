@@ -845,7 +845,7 @@ def render(model):
     out.append("**Limits.**\n")
     out.append("- Table cells of the matrix show a count and a few examples; the complete lists are in the reverse indexes of section 6.")
     out.append("- Range notation in the sources (`X-001` to `X-004`, `X-001`…`X-004`) is expanded. Shorthand without the prefix on the second identifier (for example `TBL-018`, `026`) is not, and only the first identifier is read.")
-    out.append("- The ERD records data classification per column and the retention class per table, but not the data-subject-right path per table (see section 4.6).")
+    out.append("- The ERD records data classification per column and the retention class per table; its proposed per-table data-subject-right values (ERD section 15) are not parsed (see section 4.6).")
     out.append("- The test strategy is %s." % (
         "read: its `TST-nnn` rows (first cell the identifier, second cell the `REQ-nnn` list) are linked" if model.tests_present
         else "**not present** in the repository at generation: the `TST` column is empty and every requirement is reported as having no test case. That is a legitimate state until issue #126 lands, and it changes the moment the file exists"))
@@ -979,9 +979,9 @@ def render(model):
     out.append("- Of those, tables with no personal-data inventory row (`PDI-`) in the ERD section 7 trace: %s" % count_and_list(no_pdi))
     out.append("")
     out.append(
-        "**Limit.** The ERD does not state the data-subject-right path (access, correction, erasure, portability) per table: it appears only in prose and "
-        "as the `erasure_behaviour`, `export_behaviour` and `legal_hold_behaviour` fields of the runtime rows of `TBL-040`, which the module descriptors "
-        "will populate (`REQ-040`). That is not machine-readable from the documents, so this query does not evaluate it. "
+        "**Limit.** The data-subject-right values per table (erasure, export, correction, restriction, hold) are proposed in ERD section 15 and become "
+        "the `erasure_behaviour`, `export_behaviour` and `legal_hold_behaviour` fields of the runtime rows of `TBL-040` once module descriptors carry them "
+        "(`REQ-040`). This query does not parse ERD section 15, so it does not evaluate whether every table above has a row there. "
         "The `PDI-` line above is a different thing (the privacy inventory trace) and is not a rights path. "
         "The tables that need a descriptor row with a rights behaviour are the ones listed in the first two lines of this section."
     )

@@ -2,12 +2,12 @@
 
 | Field | Value |
 |---|---|
-| Document version | v0.4.1 |
-| Date | 2026-12-09 |
-| Status | **ACCEPTED as the step 5 output at v0.4.0 by [ADR-0020](../adr/0020-accept-step-5-to-8-artifacts.md) (owner, 2026-12-09); revisable only by ADR, including after the #63 review; not a gate 9 decision and no authorisation of code.** v0.1.1: the owner chose A1, B1, C1 and D1 of §10 on 2026-12-08, recorded in [ADR-0014](../adr/0014-step-5-data-model-decisions.md); this document itself still decides nothing and individual tables are not approved by being listed. Two §10 references are corrected (`OD-05` is closed; `OQP-13` concerns limiter counters, not group D). v0.2.0: applies corrections `F-01`…`F-12` and `F-15` of [§12 of the step 6 authorization matrix](../security/AWBMS-AUTHORIZATION-MATRIX.md#12-points-where-the-step-5-draft-needs-correction), which the owner chose on 2026-12-08 and [ADR-0015](../adr/0015-step-6-authorization-decisions.md) records; ADR-0015 supersedes the mechanism of ADR-0014 group C (host resolution), so §3.9 and §10.3 change; adds `TBL-075` and `TBL-076` (76 tables); `F-13`, `F-14` and `F-16` stay open for step 7 (§10.6). The change map is in [§11](#11-changes-in-v020). v0.3.0: applies the findings `X-01`…`X-22` of [§10 of the step 7 algorithm specification](../specs/AWBMS-ALGORITHM-SPECIFICATION.md#10-findings-on-other-documents) and the new objects of [ADR-0016](../adr/0016-step-7-algorithm-decisions.md) (the global table `TBL-077` `rate_counters`, the sixth database role `awbms_importer`, the broker credential class `MC-B` and the layered subject hold), which the owner chose to apply in one alignment change on 2026-12-08; adds `TBL-077` (77 tables); `F-13`, `F-14`, `F-16` and item 5 of §10.6 are answered by ADR-0016; this document itself still decides nothing. The change map is in [§12](#12-changes-in-v030). v0.3.1: the open item `X-10` / `SO-12` at `TBL-012` is answered (decided: option 1, [ADR-0017](../adr/0017-revisions-after-steps-5-to-7.md); no networks stored); no table or column changes. v0.4.0: applies the findings `F8-02`, `F8-03`, `F8-04`, `F8-05` and `F8-08` of [§13 of the step 8 contracts document](../specs/AWBMS-CONTRACTS-STEP-8.md#13-findings-on-other-documents), which the owner chose to apply in one alignment change on 2026-12-08 ([ADR-0018](../adr/0018-step-8-contract-decisions.md)): the stored model now holds every field of the consumed shapes of the 15 consumer paths (columns added to `TBL-012`, `TBL-052`, `TBL-054`, `TBL-055`, `TBL-057`, `TBL-060`, `TBL-061`, `TBL-062`, `TBL-065` and `TBL-072`; value sets widened on `TBL-055`, `TBL-057` and `TBL-065`; `TBL-011` documents the assurance values); no table is added (77 tables); this document still decides nothing. The change map and the trace of each new column to a contract schema property are in [§13](#13-changes-in-v040) v0.4.1: status line only, recording the acceptance by ADR-0020; the content accepted is v0.4.0 and is unchanged |
+| Document version | v0.5.0 |
+| Date | 2026-12-10 |
+| Status | **ACCEPTED as the step 5 output at v0.4.0 by [ADR-0020](../adr/0020-accept-step-5-to-8-artifacts.md) (owner, 2026-12-09) and revised from v0.5.0 under [ADR-0021](../adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md) (owner, 2026-12-10); revisable only by ADR, including after the #63 review; not a gate 9 decision and no authorisation of code.** v0.1.1: the owner chose A1, B1, C1 and D1 of §10 on 2026-12-08, recorded in [ADR-0014](../adr/0014-step-5-data-model-decisions.md); this document itself still decides nothing and individual tables are not approved by being listed. Two §10 references are corrected (`OD-05` is closed; `OQP-13` concerns limiter counters, not group D). v0.2.0: applies corrections `F-01`…`F-12` and `F-15` of [§12 of the step 6 authorization matrix](../security/AWBMS-AUTHORIZATION-MATRIX.md#12-points-where-the-step-5-draft-needs-correction), which the owner chose on 2026-12-08 and [ADR-0015](../adr/0015-step-6-authorization-decisions.md) records; ADR-0015 supersedes the mechanism of ADR-0014 group C (host resolution), so §3.9 and §10.3 change; adds `TBL-075` and `TBL-076` (76 tables); `F-13`, `F-14` and `F-16` stay open for step 7 (§10.6). The change map is in [§11](#11-changes-in-v020). v0.3.0: applies the findings `X-01`…`X-22` of [§10 of the step 7 algorithm specification](../specs/AWBMS-ALGORITHM-SPECIFICATION.md#10-findings-on-other-documents) and the new objects of [ADR-0016](../adr/0016-step-7-algorithm-decisions.md) (the global table `TBL-077` `rate_counters`, the sixth database role `awbms_importer`, the broker credential class `MC-B` and the layered subject hold), which the owner chose to apply in one alignment change on 2026-12-08; adds `TBL-077` (77 tables); `F-13`, `F-14`, `F-16` and item 5 of §10.6 are answered by ADR-0016; this document itself still decides nothing. The change map is in [§12](#12-changes-in-v030). v0.3.1: the open item `X-10` / `SO-12` at `TBL-012` is answered (decided: option 1, [ADR-0017](../adr/0017-revisions-after-steps-5-to-7.md); no networks stored); no table or column changes. v0.4.0: applies the findings `F8-02`, `F8-03`, `F8-04`, `F8-05` and `F8-08` of [§13 of the step 8 contracts document](../specs/AWBMS-CONTRACTS-STEP-8.md#13-findings-on-other-documents), which the owner chose to apply in one alignment change on 2026-12-08 ([ADR-0018](../adr/0018-step-8-contract-decisions.md)): the stored model now holds every field of the consumed shapes of the 15 consumer paths (columns added to `TBL-012`, `TBL-052`, `TBL-054`, `TBL-055`, `TBL-057`, `TBL-060`, `TBL-061`, `TBL-062`, `TBL-065` and `TBL-072`; value sets widened on `TBL-055`, `TBL-057` and `TBL-065`; `TBL-011` documents the assurance values); no table is added (77 tables); this document still decides nothing. The change map and the trace of each new column to a contract schema property are in [§13](#13-changes-in-v040) v0.4.1: status line only, recording the acceptance by ADR-0020; the content accepted is v0.4.0 and is unchanged. v0.5.0: applies, in the alignment change of `#134`, the decisions of [ADR-0021](../adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md) that touch the data model (`U1` content envelope, `RR-01` sealed message variables and the outbox payload, `RR-03` the issuing broker credential of a session, `RR-06` the export-archive rule) and the re-review findings that have no decision pending (`RR-07`, `RR-08`, `RR-09`, `RR-19`, `RR-22`) of the [security and privacy re-review](../security/AWBMS-SECURITY-PRIVACY-REREVIEW.md); adds `TBL-078` (78 tables); this document itself still decides nothing beyond those ADR points. The change map is in [§14](#14-changes-in-v050) and the per-table subject-rights values in [§15](#15-subject-rights-values-of-the-personal-data-tables) |
 | Tracker | [#104](https://github.com/ahliweb/awbms/issues/104) |
 | Lifecycle stage | Step 5 — ERD + Data Dictionary ([ADR-0004](../adr/0004-adopt-product-development-flow-v2.md), [validation §50](../architecture/AWBMS-RUST-ARCHITECTURE-VALIDATION.md#50-mandatory-engineering-lifecycle)) |
-| Inputs | [AWBMS PRD](../product/AWBMS-PRD.md) (`CAP-`, `REQ-`, `PD-`); [Master Blueprint](../architecture/AWBMS-MASTER-BLUEPRINT.md) §8, §12–§15, §19; [Privacy analysis](../security/AWBMS-PRIVACY-ANALYSIS.md) (`PDI-`, §5 classification, §6 retention); [Threat model](../security/AWBMS-THREAT-MODEL.md) (`THR-`, `PRQ-`); [RLS spike](../security/authorization-rls-spike-2026-12-08.md) and `tests/fixtures/vg04_rls.sql`; [step 4 draft](../product/AWBMS-STEP-4-CONSUMER-INTERFACE-VALIDATION.md); ADR-0010 to ADR-0013; [ADR-0014](../adr/0014-step-5-data-model-decisions.md); [ADR-0015](../adr/0015-step-6-authorization-decisions.md); [ADR-0016](../adr/0016-step-7-algorithm-decisions.md); [step 7 algorithm specification](../specs/AWBMS-ALGORITHM-SPECIFICATION.md) §5, §9, §10; [step 6 authorization matrix](../security/AWBMS-AUTHORIZATION-MATRIX.md) §3.5, §8, §9, §12; frozen AWCMS corpus under `contracts/legacy/awcms/frozen/` (`[C]`, pinned at `v10.1.0`, [ADR-0012](../adr/0012-keep-vg-01-pin-and-refresh-to-release-tag-before-vg-05.md)); [delta research](../research/awcms-rust-backend-delta-2026-12-08.md) §9 (`[C]`, `v10.12.0`); [step 8 contracts document](../specs/AWBMS-CONTRACTS-STEP-8.md) §13 and the contract file `contracts/awbms/openapi/awbms-api.openapi.yaml` (the source of truth for the consumed shapes, `AD-19`); [ADR-0018](../adr/0018-step-8-contract-decisions.md) |
+| Inputs | [AWBMS PRD](../product/AWBMS-PRD.md) (`CAP-`, `REQ-`, `PD-`); [Master Blueprint](../architecture/AWBMS-MASTER-BLUEPRINT.md) §8, §12–§15, §19; [Privacy analysis](../security/AWBMS-PRIVACY-ANALYSIS.md) (`PDI-`, §5 classification, §6 retention); [Threat model](../security/AWBMS-THREAT-MODEL.md) (`THR-`, `PRQ-`); [RLS spike](../security/authorization-rls-spike-2026-12-08.md) and `tests/fixtures/vg04_rls.sql`; [step 4 draft](../product/AWBMS-STEP-4-CONSUMER-INTERFACE-VALIDATION.md); ADR-0010 to ADR-0013; [ADR-0014](../adr/0014-step-5-data-model-decisions.md); [ADR-0015](../adr/0015-step-6-authorization-decisions.md); [ADR-0016](../adr/0016-step-7-algorithm-decisions.md); [step 7 algorithm specification](../specs/AWBMS-ALGORITHM-SPECIFICATION.md) §5, §9, §10; [step 6 authorization matrix](../security/AWBMS-AUTHORIZATION-MATRIX.md) §3.5, §8, §9, §12; frozen AWCMS corpus under `contracts/legacy/awcms/frozen/` (`[C]`, pinned at `v10.1.0`, [ADR-0012](../adr/0012-keep-vg-01-pin-and-refresh-to-release-tag-before-vg-05.md)); [delta research](../research/awcms-rust-backend-delta-2026-12-08.md) §9 (`[C]`, `v10.12.0`); [step 8 contracts document](../specs/AWBMS-CONTRACTS-STEP-8.md) §13 and the contract file `contracts/awbms/openapi/awbms-api.openapi.yaml` (the source of truth for the consumed shapes, `AD-19`); [ADR-0018](../adr/0018-step-8-contract-decisions.md); [ADR-0021](../adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md); [security and privacy re-review](../security/AWBMS-SECURITY-PRIVACY-REREVIEW.md) v0.2.0 |
 | Decides | **Nothing.** Every table, column, key and policy below is a proposal `[R]`. No ADR, gate, register or requirement is changed |
 | Implementation | **Blocked until gate 9.** This document contains no executable migration and authorises no code |
 
@@ -26,6 +26,8 @@
 11. [Changes in v0.2.0](#11-changes-in-v020)
 12. [Changes in v0.3.0](#12-changes-in-v030)
 13. [Changes in v0.4.0](#13-changes-in-v040)
+14. [Changes in v0.5.0](#14-changes-in-v050)
+15. [Subject-rights values of the personal-data tables](#15-subject-rights-values-of-the-personal-data-tables)
 
 ## 1. Purpose, scope and limits
 
@@ -48,7 +50,7 @@
 - The eight capabilities that remain in AWCMS and the 16 AWCMS descriptors added after the pin ([Blueprint §8.3](../architecture/AWBMS-MASTER-BLUEPRINT.md#83-temporarily-remain-in-awcms); [delta §9.5](../research/awcms-rust-backend-delta-2026-12-08.md#95-review-of-each-delta-class-against-approved-v1-scope)). Their tables are not modelled.
 - Anything about the consumers' screens: `PD-03` is decided in [ADR-0013](../adr/0013-pd-03-v1-slices-are-contract-only.md), so no table exists to serve an AWBMS-owned screen.
 
-**Counts.** 77 tables (`TBL-001` to `TBL-077`): 32 kernel, 20 runtime, 25 content. Of them, 67 are tenant-scoped (`TBL-051` has the host-lookup exception of [section 3.9](#39-two-cross-tenant-read-needs)) and 10 are global (allow-listed, [section 3.8](#38-global-tables-and-the-allow-list)). `TBL-075` and `TBL-076` were added in v0.2.0 and `TBL-077` in v0.3.0, each at the end of the numbering; v0.4.0 adds no table; no identifier was renumbered. Six database roles ([section 3.2](#32-database-roles-and-grants)).
+**Counts.** 78 tables (`TBL-001` to `TBL-078`): 32 kernel, 21 runtime, 25 content. Of them, 68 are tenant-scoped (`TBL-051` has the host-lookup exception of [section 3.9](#39-two-cross-tenant-read-needs)) and 10 are global (allow-listed, [section 3.8](#38-global-tables-and-the-allow-list)). `TBL-075` and `TBL-076` were added in v0.2.0, `TBL-077` in v0.3.0 and `TBL-078` in v0.5.0, each at the end of the numbering; v0.4.0 adds no table; no identifier was renumbered. Six database roles ([section 3.2](#32-database-roles-and-grants)).
 
 ## 2. Conventions
 
@@ -95,10 +97,10 @@ The column "Trigger column" names the column from which the period runs, so that
 | `RC-07` | Newsletter subscriber, unconfirmed | `newsletter_subscribers.confirmation_expires_at` | `TBL-069`, `TBL-070` |
 | `RC-08` | Newsletter opt-out and suppression entry | `email_suppressions.suppressed_at` | `TBL-049` |
 | `RC-09` | Consent proof | end of subscription (`newsletter_subscribers.unsubscribed_at`) | `TBL-069` |
-| `RC-10` | Email delivery attempts and message bodies | `email_messages.sent_at` | `TBL-047`, `TBL-048`, `TBL-050` |
+| `RC-10` | Email delivery attempts and message bodies | `email_messages.terminal_at`, the time of the terminal status `sent`, `failed` or `suppressed` (`RR-07`); the attempt and callback rows run from their own `purge_after` | `TBL-047`, `TBL-048`, `TBL-050` |
 | `RC-11` | Staff account and profile | `principals.removed_at` | `TBL-004` to `TBL-006`, `TBL-021` to `TBL-023` |
 | `RC-12` | Authentication secrets | removal of the factor or account | `TBL-007` to `TBL-009` |
-| `RC-13` | Sessions, lockout, reset and invitation tokens | `expires_at` of the row | `TBL-010`, `TBL-011`, `TBL-014`, `TBL-015` |
+| `RC-13` | Sessions, lockout, reset, invitation and subject-verification tokens | `expires_at` of the row | `TBL-010`, `TBL-011`, `TBL-014`, `TBL-015`, `TBL-078` |
 | `RC-14` | Federated identity links | unlink or account removal | `TBL-016` |
 | `RC-15` | Machine credentials | `machine_credentials.expires_at` or `revoked_at` | `TBL-012`, `TBL-013` |
 | `RC-16` | Idempotency keys | `idempotency_keys.created_at` | `TBL-038` |
@@ -115,6 +117,7 @@ The column "Trigger column" names the column from which the period runs, so that
 | `RC-27` | Site profile, tenant domain | tenant offboarding | `TBL-051`, `TBL-062`, `TBL-063`, `TBL-066`, `TBL-072`, `TBL-075` |
 | `RC-28` | Tenant records | offboarding | `TBL-001` to `TBL-003`, `TBL-027`, `TBL-028`, `TBL-046` |
 | `RC-29` | Abuse-control counters | `rate_counters.expires_at` (the end of the limiter window plus a grace, `ALG-02`) | `TBL-077` |
+| `RC-30` | Export archives of a subject or an offboarding tenant. They sit in the object store, not in PostgreSQL, and the privacy schedule has no row for them yet; the rule is fixed by [ADR-0021](../adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md) point 6 | the first successful retrieval, or creation plus 7 days, whichever is earlier | none (object store, [section 3.7](#37-retention-and-legal-hold) item 6) |
 | `RC-00` | No ordinary purge: operational reference data that lives as long as its owner row | n/a | catalogue and structural tables; `TBL-076` provisionally (its retention is an open question, [section 10.6](#106-questions-carried-to-step-7-and-deferred-corrections)) |
 
 The `RC-` numbers are not contiguous with the schedule rows because several schedule rows describe data that is **not stored in PostgreSQL** and therefore has no table: operational logs and traces (outside the database, `AD-20`, `REQ-023`), migration staging copies, backups and archives, and AWCMS source rows. Their handling is not decided by this document. Abuse-control counters were in this list in v0.2.0; v0.3.0 stores them in `TBL-077` under `RC-29` ([ADR-0016](../adr/0016-step-7-algorithm-decisions.md), group B).
@@ -138,7 +141,7 @@ Roles are [Blueprint §12](../architecture/AWBMS-MASTER-BLUEPRINT.md#12-database
 | `awbms_owner` (`NOLOGIN`, added by [ADR-0014](../adr/0014-step-5-data-model-decisions.md) group A) | Owns every table, function and policy. Not a login role | Owner by definition; subject to `FORCE ROW LEVEL SECURITY` |
 | `awbms_migrator` | Applies migrations by `SET ROLE awbms_owner`; no data access in normal operation | DDL only, through the owner role |
 | `awbms_app` | Request path: the tenant-bound transaction ([Blueprint §12](../architecture/AWBMS-MASTER-BLUEPRINT.md#12-database-and-tenant-architecture)) | Per-table `SELECT`/`INSERT`/`UPDATE`/`DELETE` as listed in the dictionary; **column-level** grants on any table that also holds a credential column |
-| `awbms_worker` | Outbox dispatch, job execution, retention purge, search indexing, email send (`AD-14`, `AD-15`) | Narrower than `awbms_app` and **explicit per workload**; on the credential tables only `DELETE` plus a column-listed `SELECT` of non-secret columns, never a grant on an `S` column ([section 3.5](#35-credential-columns)). One `awbms_worker` role carries the union of the workload grants ([ADR-0015](../adr/0015-step-6-authorization-decisions.md), group A). The retention workload also holds the **export grants** of the registry: `SELECT` of the columns that `data_category_registry.export_behaviour` declares exportable (never an `S` column), used by the offboarding export job and the subject-export job; the worker is exempt from the active-tenant test `FS` by design, so it can read a tenant in `offboarding`, and no operator reads content for an export ([ADR-0016](../adr/0016-step-7-algorithm-decisions.md) group C-3, `ALG-21`, `F-16`) |
+| `awbms_worker` | Outbox dispatch, job execution, retention purge, search indexing, email send (`AD-14`, `AD-15`) | Narrower than `awbms_app` and **explicit per workload**; on the credential tables only `DELETE` plus a column-listed `SELECT` of non-secret columns, never a grant on an `S` column, with one named exception: the sealed message variables `TBL-047.variables`, read by the mail workload only ([section 3.5](#35-credential-columns), [ADR-0021](../adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md) point 2). One `awbms_worker` role carries the union of the workload grants ([ADR-0015](../adr/0015-step-6-authorization-decisions.md), group A). The retention workload also holds the **export grants** of the registry: `SELECT` of the columns that `data_category_registry.export_behaviour` declares exportable (never an `S` column), used by the offboarding export job and the subject-export job; the worker is exempt from the active-tenant test `FS` by design, so it can read a tenant in `offboarding`, and no operator reads content for an export ([ADR-0016](../adr/0016-step-7-algorithm-decisions.md) group C-3, `ALG-21`, `F-16`) |
 | `awbms_operator` | Audited command line: provisioning, ownership transfer, dead-letter replay (`REQ-083`) | Narrow table and column grants, each used only under a time-boxed individual grant row (`TBL-076`) tested by the policy; **no functions** and no standing access (`PRQ-21`, `PPRQ-16`, `PRQ-14`). Operator identity is an individual PostgreSQL login that is a member of this group role and is checked with `session_user` |
 | `awbms_importer` (`NOLOGIN` group role, `NOINHERIT`; one individual login per migration wave is a member) | AWCMS data import (`REQ-078`, `ALG-22`, [ADR-0016](../adr/0016-step-7-algorithm-decisions.md) group C-2) | `INSERT` only, column-listed on the tables and columns the migration registry declares, including the `S` columns of credential tables (migrated hashes and re-encrypted seeds); **no `SELECT` of any `S` column, no `UPDATE`, no `DELETE`, no `TRUNCATE`, no function**. Under the tenant fence and under a grant test of class `OA-09` in `TBL-076`; it also reads `TBL-037` (to test that AWBMS does not own the capability) and its own rows of `TBL-076`. Same catalogue flags as `awbms_app` (`X-21`) |
 
@@ -181,11 +184,13 @@ Every query still carries an explicit `tenant_id` predicate; RLS is the backstop
 
 ### 3.5 Credential columns
 
-`[R]` Credentials, token hashes and ciphertext live **only in dedicated credential tables**, never beside profile or business data, so that "the worker holds no grant on any secret column" is a fact the catalogue check can assert from column privileges (matrix `CK-06`, `CK-07`; not by table name), and so that a column added later is never reachable by the worker, which holds no table-level `SELECT` on these tables:
+`[R]` Credentials, token hashes and ciphertext live **only in dedicated credential tables**, never beside profile or business data, so that "the worker holds no grant on any secret column" is a fact the catalogue check can assert from column privileges (matrix `CK-06`, `CK-07`; not by table name), with the one named exception of the sealed message variables below, and so that a column added later is never reachable by the worker, which holds no table-level `SELECT` on these tables:
 
 | Credential table | `awbms_app` | `awbms_worker` |
 |---|---|---|
-| `TBL-007` `password_credentials`, `TBL-008` `mfa_factors`, `TBL-009` `mfa_recovery_codes`, `TBL-010` `mfa_challenges`, `TBL-011` `sessions`, `TBL-012` `machine_credentials`, `TBL-014` `password_reset_tokens`, `TBL-015` `invitations`, `TBL-017` `auth_providers`, `TBL-070` `newsletter_tokens` | the minimum verbs listed per table; **no `SELECT` of a hash column outside the authentication path** where the path can be given a function-free, column-limited grant | **`DELETE` plus a column-listed `SELECT` of non-secret columns only** (`tenant_id`, `id` and `purge_after`, which the retention policy needs); **no grant of any kind on an `S` column**. It deletes through the retention policy of [section 3.7](#37-retention-and-legal-hold), which tests `purge_after` and the hold |
+| `TBL-007` `password_credentials`, `TBL-008` `mfa_factors`, `TBL-009` `mfa_recovery_codes`, `TBL-010` `mfa_challenges`, `TBL-011` `sessions`, `TBL-012` `machine_credentials`, `TBL-014` `password_reset_tokens`, `TBL-015` `invitations`, `TBL-017` `auth_providers`, `TBL-070` `newsletter_tokens`, `TBL-078` `subject_verification_tokens` | the minimum verbs listed per table; **no `SELECT` of a hash column outside the authentication path** where the path can be given a function-free, column-limited grant | **`DELETE` plus a column-listed `SELECT` of non-secret columns only** (`tenant_id`, `id` and `purge_after`, which the retention policy needs); **no grant of any kind on an `S` column**. It deletes through the retention policy of [section 3.7](#37-retention-and-legal-hold), which tests `purge_after` and the hold |
+
+**Sealed message variables (`RR-01`, [ADR-0021](../adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md) point 2).** `[D]` `TBL-047` is not a credential table, but its column `variables` is class `S`: it holds only authenticated ciphertext of one-time secrets (reset, invitation and newsletter tokens) sealed under `kp.token-seal`, which the mail workload unseals in memory at send and never writes back in clear. `[R]` `awbms_app`, `awbms_operator` and `awbms_importer` hold no `SELECT` of this column, so `message.read` (`RB-39`) and the support read `OA-08` cannot return it and `listEmailMessages` has no such field; `awbms_worker` holds a column-listed `SELECT` of it for the workload `WK-MAIL` only, which makes it the single `S` column a runtime role other than `awbms_app` can read (the catalogue check `CK-07` names it). The column is set to `NULL` in the statement that gives the message a terminal status, and a `CHECK` makes a non-`NULL` value impossible for a message that is not `queued`. The ciphertext in the outbox payload is removed in the transaction in which the mail consumer copies it (`TBL-032`).
 
 Further rules: every `S` column has a `CHECK` that constrains the stored format and, for password hashes, the cost parameters to declared bounds (`PRQ-12`, `PRQ-32`; `[C]` the legacy corpus found no format `CHECK` on session hashes, `THR-053`); a secret that must be recovered (MFA seed, provider client secret) is authenticated ciphertext under a key referenced by `key_id` and never a plaintext column (`REQ-084`, `PRQ-33`; `[C]` the legacy push `auth_secret`, OIDC `nonce` and `code_verifier` were plaintext candidates and are not modelled); hash comparison is constant-time in the application. A request must assert its tenant before any credential lookup: no credential is looked up by hash alone across tenants (`REQ-014`, [section 9](#9-assumptions)).
 
@@ -205,6 +210,7 @@ Further rules: every `S` column has a `CHECK` that constrains the stored format 
    - **Natural-key tables.** A table with a composite natural key has no `row_id uuid` to name. `TBL-020`, `TBL-027`, `TBL-034`, `TBL-054`, `TBL-058`, `TBL-062`, `TBL-066` and `TBL-072` are held **through their parent row**.
 4. **Erasure and restore.** An erasure writes `erasure_ledger` (`TBL-044`) in the same transaction as the erasure; after any restore or rollback the ledger and `revocation_ledger` (`TBL-045`) are re-applied before serving traffic (`REQ-044`, `PPRQ-02`, `PRQ-35`). The ledger holds a keyed hash of the subject identifier, never the identifier, and outlives the oldest backup that can contain the erased data (`RC-20`). Whether a copy must also exist **outside** the restorable database is `[O]` ([section 10](#10-open-items-and-owner-decisions), group B).
 5. **Derived copies.** Search documents, analytics roll-ups and event payloads inherit the purge of their source through the registry (`REQ-041`); a derived table that has no `tenant_id` or no registry row is rejected at admission (`PRQ-16`, `VG-14`).
+6. **Export archives (`RR-06`, [ADR-0021](../adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md) point 6).** `[D]` An archive made for a subject export (`ALG-17`) or an offboarding export (`ALG-21`) is deleted after its first successful retrieval and in any case at most 7 days after it was created; retrieval is authenticated where the subject has a session. `[R]` The archive is in the object store, so no table holds it (class `RC-30`): the object store applies an expiry rule of 7 days to the export prefix, the first retrieval triggers the deletion (a one-time retrieval policy or a removal by the worker), and the retention run (`TBL-043`) lists the prefix and removes any archive older than 7 days, recording only counts. Whether the object store can realise the first-retrieval deletion is `[A]` (`SO-14`); without it the 7-day expiry is the bound.
 
 For the two large append-only stores, whether disposal is by row `DELETE` or by dropping time partitions is `[O]`: partition drop is cheap but cannot honour a hold on a subset of rows, so a partition that contains held rows would have to be kept or split. This is part of group B of [section 10](#10-open-items-and-owner-decisions).
 
@@ -323,6 +329,7 @@ erDiagram
     subject_requests ||--o{ lifecycle_runs : "executed by"
     legal_holds }o--o{ lifecycle_runs : "blocks purge"
     subject_requests ||--o{ erasure_ledger : "records erasure"
+    subject_requests ||--o{ subject_verification_tokens : "proves control"
     tenants ||--o{ revocation_ledger : "records revocation"
     email_templates ||--o{ email_messages : "renders"
     email_messages ||--o{ email_delivery_attempts : "attempts"
@@ -397,7 +404,7 @@ No `tenant_id` column: `id` is the tenant identifier everywhere else. A policy l
 | `tenant_key` | `text` | `NOT NULL`, `CHECK` lowercase slug | `UNIQUE` | I |
 | `display_name` | `text` | `NOT NULL` | | I |
 | `status` | `text` | `NOT NULL`, `CHECK` in (`provisioning`, `active`, `suspended`, `offboarding`, `deleted`) | | I |
-| `kind` | `text` | `NOT NULL DEFAULT 'customer'`, `CHECK` in (`customer`, `platform`); `platform` marks the reserved platform tenant that holds platform-scope audit rows and never receives customer data (matrix §3.5, ADR-0015 group B). At most one `platform` row is expected; a partial unique index is a step 7 detail `[O]` | | I |
+| `kind` | `text` | `NOT NULL DEFAULT 'customer'`, `CHECK` in (`customer`, `platform`); `platform` marks the reserved platform tenant that holds platform-scope audit rows and never receives customer data (matrix §3.5, ADR-0015 group B). At most one `platform` row is expected; a partial unique index is a step 7 detail `[O]`. The platform tenant is fenced from tenant features (`RR-19`): it has no `tenant_domains`, no `machine_credentials` and no module of `CAP-09` to `CAP-16`, and an anonymous route resolves no host to it; constraint triggers on `TBL-051`, `TBL-012` and `TBL-027` refuse such a row for a `platform` tenant, and the catalogue check `CK-13` asserts it | | I |
 | `status_changed_at` | `timestamptz` | `NOT NULL` | | I |
 | `deployment_ref` | `text` | `NULL` (set only for a dedicated-deployment exception, `OD-05`) | | I |
 | `offboarding_started_at` | `timestamptz` | `NULL` | | I |
@@ -580,6 +587,7 @@ Std (S0). Credential table. Lookup is always by `(tenant_id, token_hash)` under 
 | Column | Type | Null / default | Key / reference | Cl |
 |---|---|---|---|---|
 | `principal_id` | `uuid` | `NOT NULL` | → principals | I |
+| `issuing_credential_id` | `uuid` | `NOT NULL`; the broker credential `MC-B` that issued the session at sign-in or second factor. A request on this session is accepted only if it also authenticates as this credential from inside its `allowed_cidrs` (`RR-03`, [ADR-0021](../adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md) point 4, `ALG-07`, `ALG-08`). Never updated: a session is not re-bound | composite → machine_credentials | I |
 | `token_hash` | `bytea` | `NOT NULL`; only verification material is stored, the raw token is returned once (`REQ-005`) | `UNIQUE (tenant_id, token_hash)` | S |
 | `hash_alg` | `text` | `NOT NULL`, `CHECK` in the permitted algorithms | | I |
 | `issued_at` | `timestamptz` | `NOT NULL DEFAULT now()` | | I |
@@ -593,9 +601,9 @@ Std (S0). Credential table. Lookup is always by `(tenant_id, token_hash)` under 
 | `revoke_reason_code` | `text` | `NULL`, `CHECK` in (`logout`, `admin`, `password_reset`, `membership_removed`, `tenant_suspended`, `expired`) | | I |
 | `purge_after` | `timestamptz` | `NULL`, expiry plus the `RC-13` period | partial index | I |
 
-The numeric lifetimes (idle, absolute, step-up window) are owner decisions `PD-06` and are configuration, **not constants in the schema**: only the ordering is a `CHECK`. The table holds no network address and no user agent; a device label for session inspection (`REQ-051`, Could) would need a new classified column and is not proposed. `last_seen_at` is updated at most once per interval to bound write amplification `[A]`.
+The numeric lifetimes (idle, absolute, step-up window) are owner decisions `PD-06` and are configuration, **not constants in the schema**: only the ordering is a `CHECK`. A session belongs to the broker credential that issued it: when that credential is revoked or expires, the sessions it issued stop being accepted, because no request can present the same credential (`RR-03`). The table holds no network address and no user agent; a device label for session inspection (`REQ-051`, Could) would need a new classified column and is not proposed. `last_seen_at` is updated at most once per interval to bound write amplification `[A]`.
 
-**Column-level `UPDATE` grants of `awbms_app` on this table** (`X-07`, `ALG-07`): `last_seen_at` and `idle_expires_at` (the throttled touch); `token_hash`, `hash_alg`, `assurance_level` and `step_up_at` (in-place rotation at step-up and at every privilege change: the old token dies in the same compare-and-swap statement, the session identifier in audit stays stable and no new `revoke_reason_code` value is needed); `revoked_at` and `revoke_reason_code` (revocation). No other column is updatable.
+**Column-level `UPDATE` grants of `awbms_app` on this table** (`X-07`, `ALG-07`): `last_seen_at` and `idle_expires_at` (the throttled touch); `token_hash`, `hash_alg`, `assurance_level` and `step_up_at` (in-place rotation at step-up and at every privilege change: the old token dies in the same compare-and-swap statement, the session identifier in audit stays stable and no new `revoke_reason_code` value is needed); `revoked_at` and `revoke_reason_code` (revocation). No other column is updatable; in particular `issuing_credential_id` is written at insert only.
 
 **Credential epoch** (`X-06`, `ALG-07`): a session is valid only if `authenticated_at` is not earlier than the principal's `password_credentials.password_changed_at`, as defence in depth behind explicit revocation; this uses existing columns and adds none. If the join on the hot path misses `VG-09`, an explicit epoch counter on `principals` and `sessions` is the fallback `[O]`.
 
@@ -628,6 +636,8 @@ Std (S0). Credential table.
 The maximum lifetime (`PD-09`) is enforced at issuance, not by a schema constant. A legacy credential is stored with `hash_format = 'awcms-legacy'` and an `expires_at` equal to the per-wave sunset date (`REQ-013`, `THR-015`), so "rejected after the sunset" needs no special code path; `[C]` the legacy token is `awcmsm_`, then 32 hexadecimal characters that are the tenant's UUID, then 43 characters of secret (32 random bytes), stored as `mc-sha256:` (privacy §3, threat model `THR-016`; the frozen source `machine-credential-token.ts`, `F8-02`). A legacy token therefore names its tenant itself, exactly as the tokens of [`ALG-09`](../specs/AWBMS-ALGORITHM-SPECIFICATION.md#alg-09-machine-credentials) do, and `hash_format` needs no separate locator column. The tenant binding is the `tenant_id` column: a request that asserts another tenant never reaches this row (`REQ-014`); the denial is audited under the **asserted** tenant, because a lookup across tenants is forbidden and the credential's own tenant cannot be named (`X-09`, `ALG-09`). No network address is stored, so "use from a new network" (`PRQ-13`) has no stored set of known sources to compare with; the open item `X-10` / `SO-12` of the step 7 specification is **answered** (decided: option 1, [ADR-0017](../adr/0017-revisions-after-steps-5-to-7.md); no networks stored): machine-credential alerts use the request rate only, and use from outside `allowed_cidrs` is refused where that restriction is set.
 
 **Shape of the committed `access/machine-credentials` path (`F8-04`; schemas `MachineCredential` and `IssueMachineCredentialRequest`).** The ERD binds a credential to no end user and none is added: the contract returns `created_by_principal_id` in `tenantUserId` (as it does in `createdByTenantUserId`), and ignores `tenantUserId` on issue; the property is kept only for shape compatibility. `allowedPermissionKeys` is the set of `TBL-013.permission_key`; `allowedIpCidrs` is `allowed_cidrs` rendered as text; `credentialClass` is derived from the scope set (`broker` when the only scope is `session.broker`, `write` when any scope needs `credential.issue-write`, otherwise `read`); `status` is derived from `revoked_at` and `expires_at`; `clientLabel`, `purposeCode`, `prefix`, `approvedAt`, `expiresAt`, `lastUsedAt` and `revokedAt` are the columns of the same names. `token` and `tokenStatus` exist only in the issue response (`ALG-12`). **Shape of a write scope:** a scope is a catalogue key (`TBL-013`) of the write class, and `allowed_write_actions` narrows which of `create` and `update` the credential may perform with it; a machine credential can never delete.
+
+**Rotation of `MC-B` and its sessions (`RR-03`).** `[O]` A session is valid only with the credential that issued it ([`TBL-011`](#tbl-011-sessions)), so the rotation of `ALG-09` (issue a successor, then revoke the predecessor after an overlap window) ends the live sessions of the predecessor at its revocation unless they are re-bound. The ADR does not say whether a re-bind is offered; this document writes the literal rule and leaves the re-bind as an open item ([section 10.6](#106-questions-carried-to-step-7-and-deferred-corrections) item 13).
 
 **Broker class `MC-B`** (`X-08`, [ADR-0016](../adr/0016-step-7-algorithm-decisions.md) group A, `ALG-08`): a machine credential whose only scope is `session.broker`, a key of the permission catalogue ([matrix §5.1](../security/AWBMS-AUTHORIZATION-MATRIX.md#51-permission-catalogue-proposed)). The consumer's server holds the end user's AWBMS session token and the browser holds only the consumer's own cookie, so AWBMS sets no browser cookie. Only a request that authenticates as `MC-B` inside its `allowed_cidrs` may assert the end user's address, which AWBMS then uses as an additional source bucket besides a bucket keyed by the broker credential itself. No column marks the class: it is derived from the scope set, and a constraint trigger on `TBL-013` rejects a credential that holds `session.broker` together with any other scope, or without `allowed_cidrs`.
 
@@ -884,8 +894,8 @@ Std (S0-ro) with `occurred_at` added to the key if the table is time-partitioned
 | Column | Type | Null / default | Key / reference | Cl |
 |---|---|---|---|---|
 | `occurred_at` | `timestamptz` | `NOT NULL DEFAULT clock_timestamp()` (not `now()`, which is the transaction start; `X-03`, `ALG-05`) | | I |
-| `actor_kind` | `text` | `NOT NULL`, `CHECK` in (`principal`, `machine_credential`, `operator`, `system`, `anonymous`) | | I |
-| `actor_ref` | `uuid` | `NULL`; opaque identifier, **no foreign key** (`PPRQ-11`) | | I |
+| `actor_kind` | `text` | `NOT NULL`, `CHECK` in (`principal`, `machine_credential`, `operator`, `importer`, `system`, `anonymous`); `importer` is the per-wave importer login of `ALG-22`, which is not an operator (`RR-22`) | | I |
+| `actor_ref` | `uuid` | `NULL`; opaque identifier, **no foreign key** (`PPRQ-11`); for `operator` and `importer` the opaque `operator_ref` of the grant row that authorised the login (`TBL-076`), never the login name (`RR-22`) | | I |
 | `operation` | `text` | `NOT NULL`; a declared permission key or operation identifier | | I |
 | `target_type` | `text` | `NULL` | | I |
 | `target_ref` | `text` | `NULL`; opaque identifier of the target, never a name or address | | I |
@@ -962,6 +972,8 @@ Std (S0-ro plus delivery state). Written in the business transaction (`REQ-033`)
 | `next_attempt_at` | `timestamptz` | `NULL` | | I |
 | `dispatched_at`, `dead_lettered_at` | `timestamptz` | `NULL` | | I |
 | `purge_after` | `timestamptz` | `NULL` (`RC-17`, `RC-18`) | partial index | I |
+
+**Sealed secret in the payload (`RR-01`, [ADR-0021](../adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md) point 2).** An event of privacy class `C` that carries a one-time secret (`identity.reset.requested`, `identity.invitation.issued`, `newsletter.confirmation.requested`) holds it only as the ciphertext `tokenCiphertext`. The mail consumer copies that ciphertext into `TBL-047.variables` and removes the key from the stored `payload` in the same transaction as its delivery effect (`ALG-13`, `ALG-18`); "cleared after dispatch" means after that committed effect, because `dispatched` marks only the end of the fan-out and the consumer reads the payload later. `[R]` `awbms_worker` holds an `UPDATE` of `payload` only through a reviewed trigger (not a definer function) that accepts a change if and only if the new value equals the old value without the key `tokenCiphertext`. A payload whose consumer never ran (a dead letter) keeps its ciphertext until its `RC-18` period ends.
 
 Index `(tenant_id, status, next_attempt_at)` serves the per-tenant claim ([section 3.9](#39-two-cross-tenant-read-needs)). Replay of a dead-lettered event is an operator function that resets `status` and writes an audit row (`REQ-035`); no separate replay table is modelled.
 
@@ -1079,6 +1091,7 @@ One statement charges and decides: `INSERT … ON CONFLICT (bucket_kind, bucket_
 | `TBL-043` | `lifecycle_runs` | `T` | `data_lifecycle` | `RC-19` | Run records and purge cursors (period is a gap, [section 9](#9-assumptions)) |
 | `TBL-044` | `erasure_ledger` | `T` | `data_lifecycle` | `RC-20` | What was erased, keyed hash, date |
 | `TBL-045` | `revocation_ledger` | `T` | `data_lifecycle` | `RC-20` | Revocations re-applied after a restore |
+| `TBL-078` | `subject_verification_tokens` | `T` | `data_lifecycle` | `RC-13` | Proof-of-control token hashes of data-subject requests; credential table (v0.5.0, `RR-09`) |
 
 #### `TBL-039` retention_classes
 
@@ -1183,6 +1196,19 @@ Std (S0-ro). Proposed by `PRQ-35` (Must, proposal): what a restore must not resu
 | `revoked_at` | `timestamptz` | `NOT NULL` | | I |
 | `purge_after` | `timestamptz` | `NOT NULL` (`RC-20`) | partial index | I |
 
+#### `TBL-078` subject_verification_tokens
+
+Std (S0). Added in v0.5.0 (`RR-09`, `X-17`). Credential table ([section 3.5](#35-credential-columns)) owned by `data_lifecycle`, the only writer (`AD-09`): the one-time proof of control that a data-subject requester receives **only if the address exists**, with the same neutral response either way (`ALG-17`, method `M2`). It replaces the kind `subject_verify` of `TBL-070`, so `newsletter` no longer shares a writer with `data_lifecycle` and `M2` works for any address-only subject, not only a newsletter subscriber.
+
+| Column | Type | Null / default | Key / reference | Cl |
+|---|---|---|---|---|
+| `request_id` | `uuid` | `NOT NULL` | → subject_requests | I |
+| `token_hash` | `bytea` | `NOT NULL`, keyed hash, kind-separated (`kp.token-hash`, `ALG-17`) | `UNIQUE (tenant_id, token_hash)` | S |
+| `hash_format` | `text` | `NOT NULL`, `CHECK` in (`awbms-keyed`) | | I |
+| `expires_at` | `timestamptz` | `NOT NULL`; at most the request's own `due_at` | | I |
+| `used_at` | `timestamptz` | `NULL` | | I |
+| `purge_after` | `timestamptz` | `NULL`; `expires_at` plus the `RC-13` period (not `RC-07`, which belongs to unconfirmed subscribers) | partial index | I |
+
 ### 5.7 Runtime — email (`CAP-08`)
 
 | TBL | Table | Scope | Owner | RC | Note |
@@ -1195,7 +1221,7 @@ Std (S0-ro). Proposed by `PRQ-35` (Must, proposal): what a restore must not resu
 
 #### `TBL-046` email_templates
 
-Std (S0). Owner `email`.
+Std (S0). Owner `email`. **A template never receives a token or a security link (`RR-02`, [ADR-0021](../adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md) point 3):** for a security purpose the system composes the link on the tenant's primary verified domain (`TBL-075`) and inserts it as a fixed block, and a render check refuses any URL whose host is not a verified domain of the tenant. A template of a security purpose is a row whose `template_key` equals its purpose code (`password_reset`, `invitation`, `newsletter_confirmation`); editing it needs `email:template.manage-security`, a privileged key, besides `template.manage` ([matrix §5.1](../security/AWBMS-AUTHORIZATION-MATRIX.md#51-permission-catalogue-proposed), `RB-61`).
 
 | Column | Type | Null / default | Key / reference | Cl |
 |---|---|---|---|---|
@@ -1206,19 +1232,20 @@ Std (S0). Owner `email`.
 
 #### `TBL-047` email_messages
 
-Std (S0). Created by the worker from an outbox event, never inside the request transaction that wanted the mail (`REQ-070`, `AD-15`).
+Std (S0). Created by the worker from an outbox event, never inside the request transaction that wanted the mail (`REQ-070`, `AD-15`). The worker copies the sealed ciphertext of a one-time secret from the event payload into `variables` and clears it from the payload in the same transaction (`TBL-032`).
 
 | Column | Type | Null / default | Key / reference | Cl |
 |---|---|---|---|---|
 | `template_id` | `uuid` | `NOT NULL` | → email_templates | I |
 | `recipient_email` | `text` | `NOT NULL` | | R |
-| `purpose_code` | `text` | `NOT NULL`, `CHECK` in (`newsletter_confirmation`, `password_reset`, `invitation`, `newsletter`, `system`) | | I |
-| `variables` | `jsonb` | `NULL`; cleared after send (bodies are not retained beyond send, `RC-10`) | | R |
+| `purpose_code` | `text` | `NOT NULL`, `CHECK` in (`newsletter_confirmation`, `password_reset`, `invitation`, `newsletter`, `system`); the first three are the **security purposes** whose message carries a one-time token or security link (`RR-02`) | | I |
+| `variables` | `jsonb` | `NULL`; **sealed** (`RR-01`): holds only ciphertext of one-time secrets under `kp.token-seal` plus non-secret merge values, never a token in clear; unsealed in memory at send; set to `NULL` at every terminal status, `CHECK (status = 'queued' OR variables IS NULL)` (bodies are not retained beyond send, `RC-10`); readable only by `WK-MAIL` ([section 3.5](#35-credential-columns)) | | S |
 | `status` | `text` | `NOT NULL`, `CHECK` in (`queued`, `sent`, `failed`, `suppressed`) | | I |
 | `provider_message_id` | `text` | `NULL` | | I |
 | `source_event_id` | `uuid` | `NULL` | → outbox_events | I |
-| `sent_at` | `timestamptz` | `NULL`, trigger of `RC-10` | | I |
-| `purge_after` | `timestamptz` | `NULL` | partial index | I |
+| `sent_at` | `timestamptz` | `NULL`; the time of the successful hand-off | | I |
+| `terminal_at` | `timestamptz` | `NULL`; set in the statement that gives the message the status `sent`, `failed` or `suppressed`, so a row that never sends still purges (`RR-07`); trigger of `RC-10`. A message whose job is dead-lettered or cancelled becomes `failed`, so no row stays `queued` for ever | | I |
+| `purge_after` | `timestamptz` | `NULL`; `terminal_at` plus the `RC-10` period | partial index | I |
 
 A message to a suppressed address is not sent and is recorded as `suppressed` (`REQ-071`).
 
@@ -1365,7 +1392,7 @@ Std (S0). Only `published` rows are returned to a consumer read of the credentia
 | `body` | `text` | `NOT NULL`; may name third parties | | P* |
 | `body_format` | `text` | `NOT NULL`, `CHECK` in (`markdown`, `html`, `structured`); where sanitisation belongs is `OQ-02`. `structured` names `content_json` or `body_portable_text` as the authoring form and `body` is then the empty string (`F8-03`) | | I |
 | `seo_title` | `text` | `NULL`; `[C]` an optional `seoTitle` appears in the newer consumer test (delta §9.4); presence in the frozen API is Unknown `[O]` | | P* |
-| `content_json` | `jsonb` | `NULL`; the legacy block form, an object with a `blocks` array (`F8-03`; contract `BlogPost.contentJson`, `BlogContentJson`) | | P* |
+| `content_json` | `jsonb` | `NULL`; the legacy block form, an object with a `blocks` array. **Every other top-level key is stored and returned unchanged** (a consumer's sidecar, `U1`, [ADR-0021](../adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md) point 1): bounded by the request body limit, class `P*` like the rest of the column, untrusted on output (`THR-047`, `CO-09`), and not modelled by AWBMS. `content_text` is derived from `blocks` only (`F8-03`; contract `BlogPost.contentJson`, `BlogContentJson`) | | P* |
 | `body_portable_text` | `jsonb` | `NULL`; the Portable Text array (`F8-03`; contract `BlogPost.bodyPortableText`, `PortableTextBody`) | | P* |
 | `content_text` | `text` | `NOT NULL DEFAULT ''`; plain text derived from the authoring form on every write, the source of the search `body_text` (`F8-03`; contract `BlogPost.contentText`) | | P* |
 | `status` | `text` | `NOT NULL`, `CHECK` in (`draft`, `review`, `scheduled`, `published`, `archived`) (`F8-03`; contract `BlogPost.status`) | | I |
@@ -1598,8 +1625,7 @@ Std (S0). Credential table: **no grant to `awbms_worker`**.
 | Column | Type | Null / default | Key / reference | Cl |
 |---|---|---|---|---|
 | `subscriber_id` | `uuid` | `NOT NULL` | → newsletter_subscribers | I |
-| `kind` | `text` | `NOT NULL`, `CHECK` in (`confirm`, `unsubscribe`, `subject_verify`); `subject_verify` is the one-time proof of control that a data-subject requester receives only if the address exists, with the same neutral response either way (`X-17`, `ALG-17`) | | I |
-| `subject_request_id` | `uuid` | `NULL`; set exactly when `kind = 'subject_verify'` (`CHECK ((kind = 'subject_verify') = (subject_request_id IS NOT NULL))`) | → subject_requests | I |
+| `kind` | `text` | `NOT NULL`, `CHECK` in (`confirm`, `unsubscribe`). Until v0.4.1 the kind `subject_verify` also lived here with a `subject_request_id`; it moved to `TBL-078`, which `data_lifecycle` owns, because this table has one writer module and a subscriber is not always the subject (`RR-09`) | | I |
 | `token_hash` | `bytea` | `NOT NULL`, **keyed** hash (`[C]` the legacy token is an unsalted SHA-256 digest, `THR-043`) | `UNIQUE (tenant_id, token_hash)` | S |
 | `hash_format` | `text` | `NOT NULL`, `CHECK` in (`awbms-keyed`, `awcms-legacy-sha256`) | | I |
 | `expires_at` | `timestamptz` | `NOT NULL`; a pre-cutover link is honoured for its remaining validity (`REQ-069`) | | I |
@@ -1779,6 +1805,7 @@ Only identifiers that exist in the cited documents are used (checked by search a
 | `TBL-075` | `CAP-09` | `REQ-045`, `REQ-046` | `PDI-13` | `THR-022`, `THR-023` | `PRQ-15` |
 | `TBL-076` | `CAP-01` | `REQ-003`, `REQ-004`, `REQ-083` | n/a | `THR-034`, `THR-063` | `PRQ-21`, `PPRQ-16` |
 | `TBL-077` | `CAP-01` to `CAP-16` | `REQ-009`, `REQ-063`, `REQ-064`, `REQ-066` | `PDI-21` | `THR-005`, `THR-007`, `THR-008`, `THR-027`, `THR-044` | `PRQ-07`, `PRQ-18`, `PRQ-27`, `PPRQ-08` |
+| `TBL-078` | `CAP-07` | `REQ-043`, `REQ-085` | `PDI-11` | `THR-048` | `PRQ-29`, `PPRQ-03` |
 
 Requirements with **no table** because they are behaviour, not data: `REQ-016` (chokepoint, partly `TBL-018`), `REQ-027` (redaction), `REQ-028` to `REQ-032`, `REQ-048` to `REQ-050` (contract) and `REQ-047`, `REQ-051` for the behaviour of the consumed paths (their stored fields are traced in the rows above since v0.4.0), `REQ-072` to `REQ-077` (service levels), `REQ-080` to `REQ-083` (migration and operator tooling; `REQ-083` is partly served by `TBL-076`). Per [PRD §12](../product/AWBMS-PRD.md#12-traceability) the `TBL-` column of the matrix there is filled from this section; this draft does not edit the PRD.
 
@@ -1934,6 +1961,8 @@ Points of [matrix §12](../security/AWBMS-AUTHORIZATION-MATRIX.md#12-points-wher
 | 10 | Menu items of `link_type = 'page'` carry `target_page_id` with no foreign key, because pages (`blog_pages`) are not modelled `[O]` | `F8-05` | Owner, group D |
 | 11 | The job that moves a `scheduled` post to `published` and a post past `unpublish_at` to `archived` is not specified by step 7; it must emit the publication events of the AsyncAPI file (`blog.post.published`, `blog.post.unpublished`, `F8-12`) and honour `REQ-057` `[O]` | `F8-03` | Step 9, with the content slice |
 | 12 | Whether a `published` post of `visibility` `private` or `unlisted` is returned to a consumer read: the `PUB` predicate of the matrix tests status and liveness only, and `visibility` is returned as data `[O]` | `F8-03` | Owner, with the consumer inventory (`SC-2`) |
+| 13 | Whether the rotation of a broker credential `MC-B` may re-bind the live sessions it issued to its successor, or ends them at the revocation of the predecessor (the literal reading of the same `MC-B`, `RR-03`) `[O]` | `RR-03` | Owner, before the first consumer rotates a broker credential |
+| 14 | Whether the purposes `newsletter` and `system` (the unsubscribe link of a newsletter, the export link) also need `template.manage-security`; the three security purposes are those whose message carries a one-time token or a bearer link of the sign-in, invitation or consent flow (`RR-02`) `[O]` | `RR-02` | Owner, with the wave 2 detailing of `CAP-08` |
 
 ## 11. Changes in v0.2.0
 
@@ -2047,3 +2076,57 @@ Points of [matrix §12](../security/AWBMS-AUTHORIZATION-MATRIX.md#12-points-wher
 | `search_documents.source_type` (widened), `search_documents.url_path` | `SiteSearchResultItem.resourceType`, `SiteSearchResultItem.url`, `SiteSearchSuggestionItem.resourceType`, `SiteSearchSuggestionItem.url` |
 
 Properties with no column, and why: `BlogPost.institutionIds` (fixed `[]`, institutions not modelled); `BlogPost.termIds` (from `TBL-058`); `BlogPost.authorTenantUserId` and `MachineCredential.tenantUserId`, `MachineCredential.createdByTenantUserId` (the principal references already stored); `BlogMenu.deletedAt` (always `null`); `BlogWidget.isActive` (from `status`); `ResolvedMediaReference.publicUrl` and `MediaPublicOrigin.baseUrl` (derived from `public_origin` and `object_key`); `SiteSearchResultItem.snippet` and `rank` (computed by the query); `SessionIntrospection.assuranceLevel` (from `assurance_level`); `MachineCredential.credentialClass`, `status` and `IssuedMachineCredential.tokenStatus` (derived or response-only); `CollectVisitBeaconRequest.tenantCode` (ignored; the tenant comes from the verified origin).
+
+## 14. Changes in v0.5.0
+
+`[R]` The owner decided on 2026-12-10 ([ADR-0021](../adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md)) to apply its points 1 to 8 and the findings of the [security and privacy re-review](../security/AWBMS-SECURITY-PRIVACY-REREVIEW.md) that need no further decision in one alignment change (`#134`). `[D]` marks a change that an ADR point decides; `[R]` marks a change that applies a proposed disposition of the re-review. `TBL-078` is added at the end of the numbering and no identifier was renumbered. The contract files, the authorization matrix and the algorithm specification carry the matching changes.
+
+| Item | Status | What changed | Where |
+|---|---|---|---|
+| `U1` | Applied `[D]` (point 1) | `blog_posts.content_json` keeps every top-level key other than `blocks` unchanged; `content_text` is derived from `blocks` only | `TBL-055` |
+| `RR-01` | Applied `[D]` (point 2) | `email_messages.variables` is class `S`, sealed, read only by `WK-MAIL`, `NULL` at every terminal status with a `CHECK`; the sealed ciphertext leaves the outbox payload in the transaction in which the mail consumer copies it, through a reviewed trigger | `TBL-047`, `TBL-032`, [3.2](#32-database-roles-and-grants), [3.5](#35-credential-columns) |
+| `RR-02` | Applied `[D]` (point 3) | The three security purposes are named; a template never receives a token or a link; the system composes the link on the primary verified domain; the template of a security purpose is edited under a privileged key (mechanism in the matrix, `RB-61`) | `TBL-046`, `TBL-047` |
+| `RR-03` | Applied `[D]` (point 4) | `sessions.issuing_credential_id`, written at insert only; the rotation consequence is open | `TBL-011`, `TBL-012`, [10.6](#106-questions-carried-to-step-7-and-deferred-corrections) items 13 and 14 |
+| `RR-06` | Applied `[D]` (point 6) | Retention class `RC-30` and rule 6 of section 3.7: an export archive is deleted after its first retrieval and at most 7 days after creation | [2.3](#23-retention-classes), [3.7](#37-retention-and-legal-hold) |
+| `RR-07` | Applied `[R]` | `email_messages.terminal_at` is the trigger of `RC-10`, so `failed` and `suppressed` rows purge too | `TBL-047`, [2.3](#23-retention-classes) |
+| `RR-08` | Applied `[R]` | One row per personal-data table with erasure, export, correction, restriction and hold values | [15](#15-subject-rights-values-of-the-personal-data-tables) |
+| `RR-09` | Applied `[R]` | `TBL-078` `subject_verification_tokens` owned by `data_lifecycle`; `TBL-070` loses the kind `subject_verify` and `subject_request_id`; the token joins `RC-13`, not `RC-07` | `TBL-078`, `TBL-070`, [4.4](#44-runtime-data-lifecycle-and-email) |
+| `RR-19` | Applied `[R]` | The platform tenant is fenced from domains, machine credentials and the content modules, by constraint triggers and the check `CK-13` | `TBL-001` |
+| `RR-22` | Applied `[R]` | `audit_events.actor_kind` gains `importer`, with the opaque `operator_ref` of the grant as `actor_ref` | `TBL-029` |
+| `RR-04`, `RR-05`, `RR-10`, `RR-11`, `RR-12`, `RR-13`, `RR-15`, `RR-18` | No ERD change | Concern the algorithm specification, the contract or the contracts document | specification, contracts |
+| (consequence) | Applied | Counts: 77 to 78 tables, 67 to 68 tenant-scoped, 20 to 21 runtime, 10 global unchanged; tables with a column of class `R` or `S`: 25 to 26 (`TBL-047` was already counted; `TBL-078` is new); open items 13 and 14 added to section 10.6; retention classes 29 to 30 | Header, [1](#1-purpose-scope-and-limits), [2.3](#23-retention-classes), [10.6](#106-questions-carried-to-step-7-and-deferred-corrections) |
+
+## 15. Subject-rights values of the personal-data tables
+
+`[R]` Answers `RR-08`: the re-review found no per-table value of `data_category_registry` (`TBL-040`: `erasure_behaviour`, `export_behaviour`, `legal_hold_behaviour`) in any document, so gate 9 and `VG-14` had no target to check against. The rows below are the **proposed values** of the module descriptors (`REQ-040`) for each table that holds a column of class `R` or `S` (26 tables: the 25 of the re-review and `TBL-078`). They are proposals until a descriptor carries them; they decide nothing.
+
+Vocabulary: **Erasure** is the `erasure_behaviour` value (`delete`, `anonymise`, `retain_by_law`, `n/a`). `retain_by_law` is used for no table, because no legal retention duty has been decided (`OQP-02`, counsel). **Export** says in which export the table's data appears: `subject` (access, copy, portability, `ALG-17`) and `tenant` (offboarding, `ALG-21`); `none` means never exported; no export ever contains an `S` column. **Correction** is how the subject's data is corrected through the owning module's port. **Restriction** is the effect of the marker of `TBL-041` (`PPRQ-05`): data stays, and the table is excluded from processing other than storage; enforcement per module is open (`RR-21`, counsel). **Hold** is the code of [matrix §8.4](../security/AWBMS-AUTHORIZATION-MATRIX.md#84-per-table-registry): `Y` held by row, `Yp` held through the parent row, `Nr` reference or expiry data, `Nl` ledger or hold record.
+
+| TBL | Table | Erasure | Export | Correction | Restriction | Hold | Note |
+|---|---|---|---|---|---|---|---|
+| `TBL-004` | `principals` | `anonymise` | subject, tenant | none (system-written) | stored only; no new sign-in or mail | `Y` | The row stays as the opaque principal id that audit rows name; counters and `last_login_at` are dropped |
+| `TBL-005` | `principal_logins` | `delete` | subject, tenant | by the subject (`RB-05`, step-up) | stored only | `Y` | |
+| `TBL-006` | `profiles` | `delete` | subject, tenant | by the subject or `profile.write-others` | stored only | `Yp` | |
+| `TBL-007` | `password_credentials` | `delete` | none | none (a password change is not a correction) | n/a | `Yp` | Erased with the principal |
+| `TBL-008` | `mfa_factors` | `delete` | none | none | n/a | `Y` | Erased with the principal |
+| `TBL-009` | `mfa_recovery_codes` | `delete` | none | none | n/a | `Y` | Erased with the principal |
+| `TBL-010` | `mfa_challenges` | `delete` | none | none | n/a | `Y` | Expires in minutes |
+| `TBL-011` | `sessions` | `delete` | subject | none | n/a | `Y` | Revoked first, then purged; only times are exported, never the hash |
+| `TBL-012` | `machine_credentials` | `n/a` | none | none | n/a | `Y` | No data subject: the creator is an opaque principal id |
+| `TBL-014` | `password_reset_tokens` | `delete` | none | none | n/a | `Y` | Expires in minutes |
+| `TBL-015` | `invitations` | `delete` | subject, tenant | revoke and re-issue | stored only | `Y` | The invitee's login and name; the token hash is never exported |
+| `TBL-016` | `external_identities` | `delete` | subject, tenant | unlink and link again | stored only | `Y` | Provisional (`OQ-01`) |
+| `TBL-017` | `auth_providers` | `n/a` | none | none | n/a | `Y` | Provider configuration, no data subject |
+| `TBL-038` | `idempotency_keys` | `n/a` | none | none | n/a | `Nr` | Expires after 24 hours (`RC-16`) |
+| `TBL-041` | `subject_requests` | `anonymise` | subject | none | none (the record of the request itself) | `Y` | Keeping the processing record against an erasure request is for counsel (`OQP-02`) |
+| `TBL-042` | `legal_holds` | `n/a` | none | none | none | `Nl` | A hold is released before erasure; the row follows `RC-21` |
+| `TBL-044` | `erasure_ledger` | `n/a` | none | none | none | `Nl` | A keyed hash that proves an erasure; period `RC-20` |
+| `TBL-047` | `email_messages` | `delete` | subject, tenant | none (a log) | no new message to the address; queued rows cancelled | `Y` | `variables` is never exported and is already `NULL` after a terminal status |
+| `TBL-049` | `email_suppressions` | `anonymise` | none | none | unchanged (the suppression applies) | `Y` | Already a keyed hash; the entry stops mail to the address |
+| `TBL-052` | `media_objects` | `anonymise` | subject, tenant | by the editor (`media.edit-*`) | stored only | `Y` | The file name is replaced; persons depicted need an editor's decision and are not found by key |
+| `TBL-068` | `search_query_log` | `n/a` | none | none | n/a | `Y` | No subject key; the raw text is nulled after `RC-22` |
+| `TBL-069` | `newsletter_subscribers` | `delete` | subject, tenant | by `subscriber.manage` or a new subscription | excluded from mailing | `Y` | The suppression entry keeps the address from being mailed again; whether consent proof outlives an erasure is for counsel (`OQP-02`) |
+| `TBL-070` | `newsletter_tokens` | `delete` | none | none | n/a | `Y` | Erased with the subscriber |
+| `TBL-071` | `recipient_send_guard` | `n/a` | none | none | n/a | `Nr` | A keyed hash that expires within its window (`RR-17` concerns its class) |
+| `TBL-077` | `rate_counters` | `n/a` | none | none | n/a | `Nr` | A keyed hash that expires within its window plus a grace (`RC-29`) |
+| `TBL-078` | `subject_verification_tokens` | `delete` | none | none | n/a | `Y` | Erased with the request; expires by `expires_at` |

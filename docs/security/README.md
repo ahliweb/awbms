@@ -15,9 +15,9 @@ work has happened somewhere. It has not.
 |---|---|
 | [Initial threat model](AWBMS-THREAT-MODEL.md) — DFD, trust boundaries, STRIDE `THR-001`…`THR-063`, proposed requirements `PRQ-` | Draft — awaiting human security review |
 | [Privacy analysis](AWBMS-PRIVACY-ANALYSIS.md) — personal-data inventory, classification, retention, DPIA risks `DPR-`, proposed requirements `PPRQ-` | Draft — awaiting privacy/legal review; not legal advice |
-| [Security and privacy re-review](AWBMS-SECURITY-PRIVACY-REREVIEW.md) — second pass of step 3 over the surface of steps 4–8: surface delta, coverage queries, STRIDE on new elements, privacy pass, findings `RR-01`…`RR-23` | Draft — AI-prepared, not a human review; confirmation pending (`#127`, `#63`) |
+| [Security and privacy re-review](AWBMS-SECURITY-PRIVACY-REREVIEW.md) — second pass of step 3 over the surface of steps 4–8: surface delta, coverage queries, STRIDE on new elements, privacy pass, findings `RR-01`…`RR-23` | Draft — AI-prepared, not a human review; confirmation pending (`#127`, `#63`); v0.2.0 records a disposition for each finding after `#134` |
 | [RBAC + ABAC + FORCE RLS spike](authorization-rls-spike-2026-12-08.md) | Isolated verification; no product control or approval |
-| [Step 6 authorization matrix](AWBMS-AUTHORIZATION-MATRIX.md) — roles, RBAC matrix, ABAC attributes, separation of duties, row-level security for all 77 tables of ERD v0.4.0, grants, proposed negative vectors `AZV-` | Accepted as the step 6 output by [ADR-0020](../adr/0020-accept-step-5-to-8-artifacts.md) (2026-12-09); revisable by ADR after `#63`; no policy is implemented |
+| [Step 6 authorization matrix](AWBMS-AUTHORIZATION-MATRIX.md) — roles, RBAC matrix, ABAC attributes, separation of duties, row-level security for all 78 tables of ERD v0.5.0, grants, proposed negative vectors `AZV-` | Accepted as the step 6 output by [ADR-0020](../adr/0020-accept-step-5-to-8-artifacts.md) (2026-12-09), revised under [ADR-0021](../adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md) (v0.3.0, 2026-12-10); revisable by ADR after `#63`; no policy is implemented |
 | [Supply-chain policy](supply-chain.md), including the secret and SAST leg (gitleaks, OpenGrep) | Current |
 
 

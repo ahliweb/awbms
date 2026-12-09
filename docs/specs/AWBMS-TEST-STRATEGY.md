@@ -2,12 +2,12 @@
 
 | Field | Value |
 |---|---|
-| Document version | v0.1.0 |
-| Date | 2026-12-09 |
-| Status | **DRAFT / PROPOSED — input to gate 9; awaits owner approval; subject to revision after #63 review.** This document decides nothing. Where it relies on an accepted decision it cites the ADR; every other statement is a proposal `[R]`, an assumption `[A]`, an open item `[O]` or a fact `[F]` checked at `63c018a` (`main`). The `TST-` register is a plan, not evidence: no test in it has been run as written |
+| Document version | v0.2.0 |
+| Date | 2026-12-10 |
+| Status | **DRAFT / PROPOSED — input to gate 9; awaits owner approval of the document; subject to revision after #63 review.** v0.2.0 records [ADR-0021](../adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md) (owner, 2026-12-10): owner decisions B1, C1, D1 and E1 of [section 9](#9-owner-decisions-required) are accepted and decision A is deferred until the `#63` review ends; the register gains `TST-123`…`TST-135` for the changes of the alignment change `#134` ([section 12](#12-changes-in-v020)). This document decides nothing beyond those ADR points. Where it relies on an accepted decision it cites the ADR; every other statement is a proposal `[R]`, an assumption `[A]`, an open item `[O]` or a fact `[F]` checked at `63c018a` (`main`). The `TST-` register is a plan, not evidence: no test in it has been run as written |
 | Tracker | [#126](https://github.com/ahliweb/awbms/issues/126) |
 | Lifecycle stage | Input to gate 9, Cross-Spec Review / Definition of Ready ([ADR-0004](../adr/0004-adopt-product-development-flow-v2.md), [validation §50](../architecture/AWBMS-RUST-ARCHITECTURE-VALIDATION.md#50-mandatory-engineering-lifecycle) step 9); answers the rule of [PRD §12](../product/AWBMS-PRD.md#12-traceability) that every `Must` requirement reaches at least one `TST-` before gate 9 |
-| Inputs | [AWBMS PRD](../product/AWBMS-PRD.md) (`REQ-001`…`REQ-086`, `CAP-`, `MET-`, `PD-`); [step 7 algorithm specification](AWBMS-ALGORITHM-SPECIFICATION.md) v0.2.0 (`ALG-nn.Vk`, `SA-nn`); [step 6 authorization matrix](../security/AWBMS-AUTHORIZATION-MATRIX.md) v0.2.1 (`AZV-01`…`AZV-47`); [step 8 contracts](AWBMS-CONTRACTS-STEP-8.md) v0.1.2 and `contracts/awbms/`; [step 5 ERD](../data/AWBMS-ERD-DATA-DICTIONARY.md) v0.4.0; [architecture validation](../architecture/AWBMS-RUST-ARCHITECTURE-VALIDATION.md) §23.1, §28, §46, §47, Appendix E (`VG-01`…`VG-16`); [Stage 1 gate register](../architecture/AWBMS-STAGE-1-GATES.md) and `gates.json`; [pre-production evidence specification](../architecture/AWBMS-PRE-PRODUCTION-EVIDENCE.md); [privacy analysis](../security/AWBMS-PRIVACY-ANALYSIS.md) and [threat model](../security/AWBMS-THREAT-MODEL.md) (both drafts awaiting review `#63`); the workflows under `.github/workflows/`; `crates/verification/`; ADR-0004 and ADR-0009 to ADR-0019 |
+| Inputs | [AWBMS PRD](../product/AWBMS-PRD.md) (`REQ-001`…`REQ-086`, `CAP-`, `MET-`, `PD-`); [step 7 algorithm specification](AWBMS-ALGORITHM-SPECIFICATION.md) v0.3.0 (`ALG-nn.Vk`, `SA-nn`); [step 6 authorization matrix](../security/AWBMS-AUTHORIZATION-MATRIX.md) v0.3.0 (`AZV-01`…`AZV-53`); [step 8 contracts](AWBMS-CONTRACTS-STEP-8.md) v0.2.0 and `contracts/awbms/` (`0.2.0-draft`); [step 5 ERD](../data/AWBMS-ERD-DATA-DICTIONARY.md) v0.5.0; [architecture validation](../architecture/AWBMS-RUST-ARCHITECTURE-VALIDATION.md) §23.1, §28, §46, §47, Appendix E (`VG-01`…`VG-16`); [Stage 1 gate register](../architecture/AWBMS-STAGE-1-GATES.md) and `gates.json`; [pre-production evidence specification](../architecture/AWBMS-PRE-PRODUCTION-EVIDENCE.md); [privacy analysis](../security/AWBMS-PRIVACY-ANALYSIS.md) and [threat model](../security/AWBMS-THREAT-MODEL.md) (both drafts awaiting review `#63`); the workflows under `.github/workflows/`; `crates/verification/`; ADR-0004, ADR-0009 to ADR-0019 and [ADR-0021](../adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md) |
 | Decides | **Nothing.** No ADR, requirement, gate, register row, ERD table, matrix cell or contract is changed. Points where another document needs correction are in [section 10](#10-findings-on-other-documents); this document does not edit them |
 | Implementation | **Blocked until gate 9.** This document contains no test code, no workflow change and no tool selection. Gate 9 remains a human decision |
 
@@ -24,6 +24,7 @@
 9. [Owner decisions required](#9-owner-decisions-required)
 10. [Findings on other documents](#10-findings-on-other-documents)
 11. [Hand-off to gate 9](#11-hand-off-to-gate-9)
+12. [Changes in v0.2.0](#12-changes-in-v020)
 
 ## 1. Purpose, scope and limits
 
@@ -105,7 +106,7 @@ The register of [section 4](#4-register-of-tests) is an interface to the traceab
 
 ## 4. Register of tests
 
-`[R]` One row is one verification family: the smallest set of obligations that one owner can implement and one run can report. `122` rows cover `86` of the `86` requirements of the PRD. The notation is in [section 2.2](#22-grammar-of-the-register). Operation identifiers are those of `contracts/awbms/openapi/awbms-api.openapi.yaml`; most operations of waves 2 and 3 are still `outline` in the contract, so a row that cites one inherits that status.
+`[R]` One row is one verification family: the smallest set of obligations that one owner can implement and one run can report. `135` rows cover `86` of the `86` requirements of the PRD. The notation is in [section 2.2](#22-grammar-of-the-register). Operation identifiers are those of `contracts/awbms/openapi/awbms-api.openapi.yaml`; most operations of waves 2 and 3 are still `outline` in the contract, so a row that cites one inherits that status.
 
 | TST | REQ | Level | What is verified | Source | Owner | Data class |
 |---|---|---|---|---|---|---|
@@ -231,6 +232,19 @@ The register of [section 4](#4-register-of-tests) is an interface to the traceab
 | `TST-120` | `REQ-083` | integration-db | A dead-letter item replayed by the operator command writes one audit record that names the operator | PRD scenario, `listDeadLetters` | `VG-07`, #13, #22 | `S` |
 | `TST-121` | `REQ-083` | unit | With a fake clock an operator grant authorises a statement if and only if every term of the grant predicate holds at that instant | `ALG-11.V2` | `VG-07`, #13, #22 | `S` |
 | `TST-122` | `REQ-084` | migration | An AWCMS-format encrypted secret migrates so that the AWBMS store holds only re-encrypted data and a runtime read of the legacy format fails | PRD scenario | `VG-10` | `F` |
+| `TST-123` | `REQ-070` | integration-db | A reset, invitation or newsletter message never holds a token in clear: the message row keeps the sealed ciphertext until send, the outbox payload loses its sealed key in the copying transaction and accepts no other change, the column reads as NULL at every terminal status and for a dead-lettered job, and no role but the mail workload can select it | `ALG-18.V8`, `AZV-48`, `AZV-52` | `VG-06`, `VG-11`, #22 | `S` |
+| `TST-124` | `REQ-008`, `REQ-070` | security-negative | An editor holding only the ordinary template permission cannot edit a template of a security purpose, a holder of both keys needs a fresh step-up, a template that names a foreign host or tries to receive a token is refused at render, and the security link always carries the tenant's primary verified domain | `ALG-18.V9`, `AZV-49`, `updateEmailTemplate` | `VG-07`, #13, #22 | `S` |
+| `TST-125` | `REQ-005`, `REQ-006` | security-negative | A session is accepted only together with the broker credential that issued it: with no credential, with another one, from outside its ranges or after its revocation the answer is the one stable denial, sign-in and second factor without a broker credential issue no session, and the issuing column cannot be updated | `ALG-08.V4`, `ALG-08.V5`, `AZV-50`, `signIn`, `verifySecondFactor` | `VG-05`, `VG-07`, #13, #14 | `S` |
+| `TST-126` | `REQ-028` | security-negative | A body of 17 KiB to a route that can be called with no credential is refused before parsing, a request with no credential to a credentialed route is cut at 16 KiB and denied, and sign-in with its broker credential accepts a body above 16 KiB up to the standard limit | `ALG-01.V6`, `acceptInvitation`, `requestPasswordReset`, `completePasswordReset`, `signIn` | `VG-05`, #18 | `S` |
+| `TST-127` | `REQ-043`, `REQ-085` | integration-db | A subject export archive is deleted after its first successful retrieval and at 7 days at the latest, retrieval for a subject with a session needs that session, the retention run records counts only, and a proof of control works for an address that is not a newsletter subscriber and writes only its own token row | `ALG-17.V6`, `ALG-17.V7` | `VG-14` | `S` |
+| `TST-128` | `REQ-041` | integration-db | An offboarding export archive is deleted after its first successful retrieval and at 7 days at the latest, and the retention run records counts only | `ALG-21.V5` | `VG-14` | `S` |
+| `TST-129` | `REQ-005`, `REQ-014`, `REQ-022` | security-negative | A well-formed unknown token with a tenant header writes no audit row and moves a counter, a verified credential with a mismatching header writes exactly one row under the asserted tenant, and a reset request audits a known login only while answering every login identically | `ALG-01.V7`, `ALG-06.V8` | `VG-06`, #13, #19 | `S` |
+| `TST-130` | `REQ-071` | security-negative | A flood of callbacks with a tampered path MAC moves no counter of the database and a genuine callback of the same tenant is still processed | `ALG-20.V5` | `VG-05`, `VG-06` | `S` |
+| `TST-131` | `REQ-078` | integration-db | The audit row of an import batch carries the importer kind and the opaque reference of its grant, and the operator kind is refused | `ALG-22.V5`, `AZV-53` | `VG-10` | `S` |
+| `TST-132` | `REQ-001`, `REQ-003` | integration-db | The platform tenant can hold no verified domain, machine credential or content module, by constraint trigger and by the catalogue check, which fails when a trigger is missing | `AZV-51` | `VG-06`, #12, #22 | `S` |
+| `TST-133` | `REQ-083` | operational | An operator login without a certificate or a short-lived credential is refused at the bastion, a short-lived credential expires on time, and one tenant suspension raises exactly one alert that names the operator reference | `ALG-11.V4` | `VG-07`, #13, #22 | `S` |
+| `TST-134` | `REQ-041` | integration-db | A message that ends failed or suppressed gets a terminal time and a purge time, and its address is purged with the sent ones | `ALG-18.V10` | `VG-14` | `S` |
+| `TST-135` | `REQ-047`, `REQ-055` | integration-db | A post written with a top-level key of its content envelope other than the blocks returns that key unchanged on read, within the body limit and with no interpretation of it, and the blocks keep their schema | `blogListPosts`, `createPost`, `updatePost` | `VG-05`, #20, #23 | `S` |
 
 ## 5. Anonymised test data plan
 
@@ -270,15 +284,15 @@ The table is derived from the register; the register is the source.
 | Level | `S` | `F` | `M` | `P` | `N` | Total |
 |---|---|---|---|---|---|---|
 | unit | 7 | - | - | - | 1 | 8 |
-| integration-db | 55 | 2 | - | - | - | 57 |
+| integration-db | 62 | 2 | - | - | - | 64 |
 | contract | 5 | 1 | - | - | 3 | 9 |
-| security-negative | 17 | 2 | - | - | - | 19 |
+| security-negative | 22 | 2 | - | - | - | 24 |
 | parity | - | 2 | - | - | - | 2 |
 | performance | 6 | - | - | - | - | 6 |
 | resilience | 9 | - | - | - | - | 9 |
 | migration | 3 | 1 | 1 | - | - | 5 |
-| operational | 1 | - | 2 | 2 | 2 | 7 |
-| Total | 103 | 8 | 3 | 2 | 6 | 122 |
+| operational | 2 | - | 2 | 2 | 2 | 8 |
+| Total | 116 | 8 | 3 | 2 | 6 | 135 |
 
 `[F]` Every row of class `M` or `P` is a `migration` or `operational` row, that is, a late-wave test.
 
@@ -288,7 +302,7 @@ The table is derived from the register; the register is the source.
 
 ## 6. Proposed Definition of Done for issues 11 to 24
 
-`[R]` To be agreed at gate 9 and applied to every atomic issue that implements part of the backlog `#11`…`#24` or its successors. An issue is done only when all of the following hold. Each item names its evidence.
+`[D]` [ADR-0021](../adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md) point 8 (E1) adopts this list as the checklist of every atomic issue created from step 10, with the reserved-name scan of rule 9 of [section 5.2](#52-rules) as a CI leg whose tool is subject to the tool record of decision C1. `[R]` Recording it on each of `#11`…`#24` and building the scan leg are follow-on work, not done here. An issue is done only when all of the following hold. Each item names its evidence.
 
 | # | Item | Evidence at review |
 |---|---|---|
@@ -303,38 +317,38 @@ The table is derived from the register; the register is the source.
 | 9 | A change that adds a log line, trace or metric keeps the redaction canary green; a change that adds a database object keeps the role, grant and row-security catalogue checks green | The canary row and the catalogue rows pass |
 | 10 | A person other than the author reviews and merges after all required checks pass; no baseline entry or exception is added to make the change pass | Review and merge record |
 
-`[F]` As observed with `gh issue list` on 2026-12-09, the open backlog issues below carry the label `status:terblokir`, and issue `#21` is closed (2026-11-23). The count is the number of register rows whose owner cell names the issue; it is derived from the register at v0.1.0 and is not a work estimate. An issue with count 0 has no row of its own: `#15` defines ports whose behaviour is verified through the slices that use them.
+`[F]` As observed with `gh issue list` on 2026-12-09, the open backlog issues below carry the label `status:terblokir`, and issue `#21` is closed (2026-11-23). The count is the number of register rows whose owner cell names the issue; it is derived from the register at v0.2.0 and is not a work estimate. An issue with count 0 has no row of its own: `#15` defines ports whose behaviour is verified through the slices that use them.
 
 | Issue | Title | Tests that name it |
 |---|---|---|
 | #11 | [P0] Define the AWBMS module-local vertical-slice template | 1 |
-| #12 | [P0] Implement tenant-aware request context and transaction wrapper | 11 |
-| #13 | [P0] Add session, authentication, and authorization context boundaries | 28 |
-| #14 | [P0] Establish password and secret handling baseline for the identity module | 14 |
+| #12 | [P0] Implement tenant-aware request context and transaction wrapper | 12 |
+| #13 | [P0] Add session, authentication, and authorization context boundaries | 32 |
+| #14 | [P0] Establish password and secret handling baseline for the identity module | 15 |
 | #15 | [P1] Introduce repository ports and PostgreSQL adapters per AWBMS module | 0 |
 | #16 | [P1] Add typed domain/application/infrastructure error taxonomy | 1 |
 | #17 | [P1] Add bounded object-storage port and Cloudflare R2 adapter | 4 |
-| #18 | [P1] Add request identity, timeout, body-limit, and tracing middleware | 10 |
-| #19 | [P1] Implement security and domain audit events with transactional durability | 12 |
-| #20 | [P1] Create a first vertical-slice module using the new AWBMS patterns | 5 |
-| #22 | [P1] Add security, RLS, transaction, and rollback test matrix | 33 |
-| #23 | [P2] Add contract-first OpenAPI and AsyncAPI boundaries for AWBMS modules | 8 |
+| #18 | [P1] Add request identity, timeout, body-limit, and tracing middleware | 11 |
+| #19 | [P1] Implement security and domain audit events with transactional durability | 13 |
+| #20 | [P1] Create a first vertical-slice module using the new AWBMS patterns | 6 |
+| #22 | [P1] Add security, RLS, transaction, and rollback test matrix | 37 |
+| #23 | [P2] Add contract-first OpenAPI and AsyncAPI boundaries for AWBMS modules | 9 |
 | #24 | [P2] Document and enforce module ownership and dependency direction | 4 |
 
 ## 7. Coverage summary
 
-`[F]` The figures in this section were computed once, at the commit of this draft, by a one-off script that parses this document and its source documents (nothing was added to the repository). They will drift when the register or a source changes; the generated traceability matrix of `#125` is the maintained form.
+`[F]` The figures in this section were computed by a one-off script that parses this document and its source documents (nothing was added to the repository): first at the commit of the draft (`63c018a`), and again for v0.2.0 on the documents of the alignment change `#134`. They will drift when the register or a source changes; the generated traceability matrix of `#125` is the maintained form.
 
 ### 7.1 Requirements and obligations
 
 | Measure | Result |
 |---|---|
-| Tests in the register | 122 |
+| Tests in the register | 135 |
 | `Must` requirements with at least one test | 76 of 76 |
 | Other requirements (`Should`, `Could`) with at least one test | 10 of 10 |
 | Requirements without a test | none |
-| `ALG-nn.Vk` obligations of step 7 named in a source cell | 110 of 110 |
-| `AZV-nn` vectors of step 6 named in a source cell | 47 of 47 |
+| `ALG-nn.Vk` obligations of step 7 named in a source cell | 124 of 124 |
+| `AZV-nn` vectors of step 6 named in a source cell | 53 of 53 |
 | `SA-nn` assumptions with a validation obligation that are named | 4 of 4 (`SA-01`, `SA-06`, `SA-09`, `SA-10`, the `VG-09` obligations of algorithm specification §11) |
 
 Every requirement has a test, so no requirement is listed as uncovered. That is a statement about the plan: it does not say the test can run yet.
@@ -344,16 +358,16 @@ Every requirement has a test, so no requirement is listed as uncovered. That is 
 | Level | Tests |
 |---|---|
 | unit | 8 |
-| integration-db | 57 |
+| integration-db | 64 |
 | contract | 9 |
-| security-negative | 19 |
+| security-negative | 24 |
 | parity | 2 |
 | performance | 6 |
 | resilience | 9 |
 | migration | 5 |
-| operational | 7 |
+| operational | 8 |
 
-18 tests sit at the `performance`, `migration` and `operational` levels, which cannot run in per-pull-request CI ([section 3.1](#31-placement-and-run-time)). The following 14 requirements have **no** test at any other level, so their only evidence arrives late: `REQ-002`, `REQ-024`, `REQ-031`, `REQ-058`, `REQ-059`, `REQ-072`, `REQ-073`, `REQ-074`, `REQ-075`, `REQ-077`, `REQ-080`, `REQ-081`, `REQ-082`, `REQ-084`.
+19 tests sit at the `performance`, `migration` and `operational` levels, which cannot run in per-pull-request CI ([section 3.1](#31-placement-and-run-time)). The following 14 requirements have **no** test at any other level, so their only evidence arrives late: `REQ-002`, `REQ-024`, `REQ-031`, `REQ-058`, `REQ-059`, `REQ-072`, `REQ-073`, `REQ-074`, `REQ-075`, `REQ-077`, `REQ-080`, `REQ-081`, `REQ-082`, `REQ-084`.
 
 ### 7.3 Tests per capability
 
@@ -361,23 +375,23 @@ A test that names requirements of several capabilities counts once for each capa
 
 | CAP | Requirements | of which Must | Requirements with a TST | Tests that name the CAP |
 |---|---|---|---|---|
-| `CAP-01` | 4 | 4 | 4 | 9 |
+| `CAP-01` | 4 | 4 | 4 | 10 |
 | `CAP-02` | 1 | 0 | 1 | 1 |
-| `CAP-03` | 15 | 14 | 15 | 25 |
+| `CAP-03` | 15 | 14 | 15 | 28 |
 | `CAP-04` | 3 | 2 | 3 | 3 |
-| `CAP-05` | 5 | 4 | 5 | 9 |
+| `CAP-05` | 5 | 4 | 5 | 10 |
 | `CAP-06` | 8 | 8 | 8 | 12 |
-| `CAP-07` | 6 | 5 | 6 | 10 |
-| `CAP-08` | 2 | 1 | 2 | 3 |
+| `CAP-07` | 6 | 5 | 6 | 13 |
+| `CAP-08` | 2 | 1 | 2 | 6 |
 | `CAP-09` | 2 | 1 | 2 | 5 |
 | `CAP-10` | 3 | 3 | 3 | 3 |
-| `CAP-11` | 4 | 3 | 4 | 4 |
+| `CAP-11` | 4 | 3 | 4 | 5 |
 | `CAP-12` | 1 | 1 | 1 | 1 |
 | `CAP-13` | 2 | 2 | 2 | 2 |
 | `CAP-14` | 5 | 5 | 5 | 8 |
 | `CAP-15` | 1 | 1 | 1 | 1 |
 | `CAP-16` | 3 | 3 | 3 | 6 |
-| `PLT` | 21 | 19 | 21 | 31 |
+| `PLT` | 21 | 19 | 21 | 35 |
 
 ### 7.4 Tests per data class
 
@@ -385,7 +399,7 @@ See [section 5.3](#53-data-class-by-level).
 
 ### 7.5 Threat coverage (informational)
 
-`[R]` This is an approximation and not a mapping. A threat counts as reached when a test's `ALG-nn` (through the per-algorithm threat list of algorithm specification §7.2) or its `AZV-nn` (through the vector's own trace) names it. On that basis 48 of the 63 threats `THR-001`…`THR-063` are reached. Not reached (15): `THR-006`, `THR-019`, `THR-031`, `THR-032`, `THR-041`, `THR-045`, `THR-047`, `THR-049`, `THR-050`, `THR-051`, `THR-052`, `THR-054`, `THR-055`, `THR-056`, `THR-060`. Many of these have status `needs-requirement` in the threat model and gain a test only once their `PRQ-` proposal becomes a `REQ-`; the threat model says so itself. The authoritative threat-to-test view belongs to `#125` and `#127`.
+`[R]` This is an approximation and not a mapping. A threat counts as reached when a test's `ALG-nn` (through the per-algorithm threat list of algorithm specification §7.2) or its `AZV-nn` (through the vector's own trace) names it. On that basis 48 of the 63 threats `THR-001`…`THR-063` are reached (the figure and the list are unchanged at v0.2.0: the new rows trace to threats that were already reached). Not reached (15): `THR-006`, `THR-019`, `THR-031`, `THR-032`, `THR-041`, `THR-045`, `THR-047`, `THR-049`, `THR-050`, `THR-051`, `THR-052`, `THR-054`, `THR-055`, `THR-056`, `THR-060`. Many of these have status `needs-requirement` in the threat model and gain a test only once their `PRQ-` proposal becomes a `REQ-`; the threat model says so itself. The authoritative threat-to-test view belongs to `#125` and `#127`.
 
 ## 8. Assumptions and open items
 
@@ -398,22 +412,22 @@ Local identifiers `TA-nn` (assumption) and `TO-nn` (open item) belong to this do
 | `TA-03` | The PRD scenarios, `ALG-nn.Vk` and `AZV-nn` are accurate and complete enough to be sources; a row whose only source is a thin scenario is only as strong as it | `[A]` | Gate 9 cross-spec review |
 | `TA-04` | The service container `postgres:18.7` of `verification.yml` represents the production database version for these tests | `[A]` | First production-like rehearsal, `VG-12` |
 | `TA-05` | The integration and negative rows fit the 20-minute timeout of the Rust job (`[F]` `timeout-minutes: 20`) or can move to a second job | `[A]` | First slice, `#22` |
-| `TO-01` | Test tools: property, model-check, fuzz, runner, load generator, OpenAPI and AsyncAPI validator, fault injection, per-test database isolation | `[O]` | Owner decision C |
-| `TO-02` | Where `performance`, `migration` and heavy `resilience` tests run, and who provides the environment. No workflow of this repository runs them | `[O]` | Owner decision B |
-| `TO-03` | Whether class `M` is allowed, and whether any rehearsal needs unmasked production-like data under production controls (`REQ-075` asks for a production-like snapshot; `PPRQ-12` asks for production controls and destruction) | `[O]` | Owner decision A, after review `#63` |
+| `TO-01` | Test tools: property, model-check, fuzz, runner, load generator, OpenAPI and AsyncAPI validator, fault injection, per-test database isolation | `[O]` | Owner decision C: C1 accepted ([ADR-0021](../adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md)); the tool record is written before the first slice |
+| `TO-02` | Where `performance`, `migration` and heavy `resilience` tests run, and who provides the environment. No workflow of this repository runs them | `[O]` | Owner decision B: B1 accepted ([ADR-0021](../adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md)); the CI environment itself does not exist yet |
+| `TO-03` | Whether class `M` is allowed, and whether any rehearsal needs unmasked production-like data under production controls (`REQ-075` asks for a production-like snapshot; `PPRQ-12` asks for production controls and destruction) | `[O]` | Owner decision A: deferred by [ADR-0021](../adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md) until review `#63` ends |
 | `TO-04` | `OD-07` (search store) is open. The search rows (`REQ-057`, `REQ-058`, `REQ-059`) state behaviour and thresholds, not a store; a store outside PostgreSQL changes the integration and performance rows | `[O]` | `OD-07`, first search slice |
 | `TO-05` | Parity rows derive from the corpus at `v10.1.0`; upstream behaviour may have moved since (the pin stays until `#98`, [ADR-0012](../adr/0012-keep-vg-01-pin-and-refresh-to-release-tag-before-vg-05.md)) `[C]` | `[O]` | `#98`, `VG-05` |
 | `TO-06` | Several scenario figures are PRD assumptions (1,000,000 audit rows, 5,000 posts, 25 concurrent users, the 60-minute recovery time); the rows repeat them and inherit their status | `[A]` | `VG-09`, `PD-05` |
 | `TO-07` | Rows with owner `unassigned`: `TST-006`, `TST-105`. No gate and no issue title fits them. Step 10 assigns an owner | `[O]` | Step 10 |
 | `TO-08` | Several areas have no issue among `#11`…`#24` by title: data lifecycle, parity harness, performance, recovery, migration, search, newsletter and email. Their rows name the gate only; step 10 creates the issues | `[O]` | Step 10 |
 | `TO-09` | The operator command line has obligations beyond `REQ-083` in [step 8 §9](AWBMS-CONTRACTS-STEP-8.md#9-operator-command-line-req-083) (exit codes, dry run, one audit row per command). They trace to no `ALG-nn.Vk` or `AZV-nn`, so no row is derived from them here | `[O]` | Gate 9 cross-spec review |
-| `TO-10` | The data-hygiene scan of rule 9 of [section 5.2](#52-rules) has no requirement and so is not a test | `[O]` | Owner decision E |
+| `TO-10` | The data-hygiene scan of rule 9 of [section 5.2](#52-rules) has no requirement and so is not a test | `[O]` | Owner decision E: E1 accepted ([ADR-0021](../adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md)); the scan tool is subject to decision C1 |
 
 ## 9. Owner decisions required
 
-`[O]` The following are the owner's to make. This document does not decide them, does not record any as decided, and the options are for the orchestrator to present. The recommended option is listed first in each group.
+`[D]` [ADR-0021](../adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md) (owner, 2026-12-10, recorded in the standard decision dialog) accepted the recommended option of groups B, C, D and E, and deferred group A until the `#63` review ends. The options and consequences below are kept as written at v0.1.0 for the record; the status of each group is its first line. This document decides nothing beyond those ADR points. The recommended option is listed first in each group.
 
-**A. Masked production-derived data (class `M`).**
+**A. Masked production-derived data (class `M`).** Status: **deferred** by ADR-0021 until the review `#63` ends, because it rests on privacy items still under review; `TO-03` stays open and class `M` is not authorised.
 
 | Option | Consequence |
 |---|---|
@@ -421,7 +435,7 @@ Local identifiers `TA-nn` (assumption) and `TO-nn` (open item) belong to this do
 | A2. Synthetic and frozen data only; no class `M` | Strongest privacy posture and no masking tool. The restore and migration rehearsals then prove behaviour on a synthetic dataset of production size, not on production-like data; `AS-03` (confirmed access to snapshots) and `REQ-075` are not exercised as written, so a PRD revision may follow |
 | A3. Unmasked production-like snapshot under production controls for rehearsals | Closest to `REQ-075`. Highest privacy and security risk (`THR-058`) and the heaviest controls; needs legal review under `#63` first |
 
-**B. Cadence and placement of the heavy levels.**
+**B. Cadence and placement of the heavy levels.** Status: **B1 accepted** (ADR-0021 point 8).
 
 | Option | Consequence |
 |---|---|
@@ -429,7 +443,7 @@ Local identifiers `TA-nn` (assumption) and `TO-nn` (open item) belong to this do
 | B2. Everything per pull request | Simplest to reason about; breaks the 20-minute job limit and the local-CI rule for the heavy rows, so it is not workable as stated |
 | B3. Heavy levels only at release | Cheapest; defects found late, after a wave is built on them, and `AD-28` wants rollback rehearsed before the wave deploys |
 
-**C. When to decide test tools (`TO-01`).**
+**C. When to decide test tools (`TO-01`).** Status: **C1 accepted** (ADR-0021 point 8): one decision record before the first slice, with versions and supply-chain checks.
 
 | Option | Consequence |
 |---|---|
@@ -437,15 +451,15 @@ Local identifiers `TA-nn` (assumption) and `TO-nn` (open item) belong to this do
 | C2. Decide per slice, as each needs a tool | No up-front cost; the same decision is reopened per slice and tools may diverge |
 | C3. Standard library only for v1 | No new dependency; property, model-check and fuzz obligations (`ALG-13.V6`, `ALG-04.V2`, `ALG-12.V6`) are then hand-written and weaker |
 
-**D. Strictness of the coverage rule at gate 9.**
+**D. Strictness of the coverage rule at gate 9.** Status: **D1 accepted** (ADR-0021 point 8): gate 9 requires every `REQ-`, every `ALG-nn.Vk` and every `AZV-nn` to have a `TST-`.
 
 | Option | Consequence |
 |---|---|
-| D1. The PRD rule (every `Must` has a test) plus: every `ALG-nn.Vk` and `AZV-nn` has a test. **Recommended** | This draft meets it (76 of 76, 110 of 110, 47 of 47). A new obligation in a later revision then needs a row, which keeps the specs and the plan together |
+| D1. The PRD rule (every `Must` has a test) plus: every `ALG-nn.Vk` and `AZV-nn` has a test. **Recommended** | This draft meets it (76 of 76, 124 of 124, 53 of 53 at v0.2.0; 110 of 110 and 47 of 47 at v0.1.0). A new obligation in a later revision then needs a row, which keeps the specs and the plan together |
 | D2. The PRD rule only | Lighter; obligations in steps 6 and 7 may drift from the plan with no check |
 | D3. A numeric code-coverage threshold | Not recommended: [validation §47](../architecture/AWBMS-RUST-ARCHITECTURE-VALIDATION.md#47-property-testing-concurrency-modelling-and-fuzzing) advises against chasing coverage figures for ordinary create, read, update and delete code |
 
-**E. Scope of the Definition of Done in section 6.**
+**E. Scope of the Definition of Done in section 6.** Status: **E1 accepted** (ADR-0021 point 8).
 
 | Option | Consequence |
 |---|---|
@@ -462,7 +476,7 @@ Local identifiers `TA-nn` (assumption) and `TO-nn` (open item) belong to this do
 | `TF-01` | [Architecture validation](../architecture/AWBMS-RUST-ARCHITECTURE-VALIDATION.md#appendix-e--verification-gate-register), Appendix E, row `VG-02` | The status cell says "Open. No workspace exists". A Cargo workspace exists (`Cargo.toml` has `[workspace]`) and `verification.yml` runs format, check, `clippy`, documentation build and tests. The gate stays open because the module-DAG and ownership checks of its pass rule do not exist, but the stated reason is stale | Reword the status cell with the next change to Appendix E |
 | `TF-02` | [Pre-production evidence](../architecture/AWBMS-PRE-PRODUCTION-EVIDENCE.md#3-ci-invariant-gates) §3.3, §3.8, §3.9 | The owner mapping names issue `#21`, which was closed on 2026-11-23; the owners of the `sqlx prepare` check and the unsafe-code policy are therefore no longer an open issue | Record a new owner at step 10 |
 | `TF-03` | [Authorization matrix](../security/AWBMS-AUTHORIZATION-MATRIX.md#10-proposed-negative-test-vectors) §10; [threat model](../security/AWBMS-THREAT-MODEL.md) §8; [PRD §12](../product/AWBMS-PRD.md#12-traceability) | They say `TST-` identifiers are not allocated and that the vectors carry the local identifier `AZV-nn`. After approval of this register that statement is stale | Update with the approval change; the matrix of `#125` is generated |
-| `TF-04` | [Algorithm specification](AWBMS-ALGORITHM-SPECIFICATION.md#11-hand-off-to-steps-8-and-9) §11 | The obligations of `VG-06` and `VG-07` are stated as `AZV-01` to `AZV-44`; the matrix has `AZV-01`…`AZV-47` (the last three came with the alignment change). Its own §12 keeps §11 as written, so the staleness is known | None required; the register covers all 47 |
+| `TF-04` | [Algorithm specification](AWBMS-ALGORITHM-SPECIFICATION.md#11-hand-off-to-steps-8-and-9) §11 | The obligations of `VG-06` and `VG-07` are stated as `AZV-01` to `AZV-44`; the matrix has `AZV-01`…`AZV-53` (`AZV-45`…`AZV-47` came with the first alignment change and `AZV-48`…`AZV-53` with `#134`). Its own §12 keeps §11 as written, so the staleness is known | None required; the register covers all 53 |
 | `TF-05` | `scripts/check-docs.sh` | The header comment lists checks 1 to 10; the script also runs a check group 11 (contract mock fixture, [ADR-0018](../adr/0018-step-8-contract-decisions.md) group A) | Add check 11 to the header comment |
 | `TF-06` | [Privacy analysis](../security/AWBMS-PRIVACY-ANALYSIS.md) and [PRD §7](../product/AWBMS-PRD.md#7-recovery-objectives-per-tier) | `REQ-075` requires a restore rehearsal on a production-like snapshot and `AS-03` is confirmed; `PPRQ-12` (a proposal) requires production controls and destruction for such a snapshot, and `OQ-03` leaves the handling standard to the owner. The three do not yet agree on how a snapshot is handled | Settle under review `#63` (owner decision A) |
 
@@ -471,11 +485,27 @@ Local identifiers `TA-nn` (assumption) and `TO-nn` (open item) belong to this do
 `[R]` What gate 9 can check against this draft:
 
 - Every `Must` requirement has a test (76 of 76) and every requirement has one (86 of 86). The generated matrix of `#125` is the maintained check.
-- Every `ALG-nn.Vk` has a test (110 of 110), which is what the step 7 hand-off asks, and every `AZV-nn` has a test (47 of 47).
+- Every `ALG-nn.Vk` has a test (124 of 124), which is what the step 7 hand-off asks, and every `AZV-nn` has a test (53 of 53).
 - Every row names a gate or an issue as owner; the rows listed at `TO-07` have none yet, and "a test owner in the vertical slice that implements it" (step 7 hand-off) is assigned at step 10, not here.
 - The data plan of [section 5](#5-anonymised-test-data-plan) rests on proposals of the privacy analysis and threat model that review `#63` has not accepted; owner decision A should follow that review.
-- The owner decisions A to E of [section 9](#9-owner-decisions-required) are answered, or recorded as deferred.
+- The owner decisions A to E of [section 9](#9-owner-decisions-required) are answered, or recorded as deferred: B1, C1, D1 and E1 are accepted and A is deferred ([ADR-0021](../adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md)), so the open part is the `#63` review and the tool record of C1.
 - An environment for the heavy levels is decided ([section 3.1](#31-placement-and-run-time), `TO-02`), or the affected rows are recorded as not runnable until one exists.
 - The test tools of `TO-01` are decided before the first slice that needs them.
 
 Gate 9 remains a human decision. Nothing in this document starts an implementation issue or changes a gate.
+
+## 12. Changes in v0.2.0
+
+`[R]` The owner decided on 2026-12-10 ([ADR-0021](../adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md)) the owner decisions of [section 9](#9-owner-decisions-required) and the changes of the alignment change `#134` that add behaviour to verify. The grammar of the register ([section 2.2](#22-grammar-of-the-register)) did not change: cell 1 is `TST-nnn`, cell 2 holds `REQ-` identifiers only, and the new numbers continue from `TST-123` with no gap. No existing row was renumbered or removed.
+
+| Item | Status | What changed | Where |
+|---|---|---|---|
+| Decision A (masked production-derived data) | Deferred by ADR-0021 | Not decided; `TO-03` stays open until review `#63` ends | [8](#8-assumptions-and-open-items), [9](#9-owner-decisions-required) |
+| Decisions B, C, D, E | Accepted (B1, C1, D1, E1) | Status lines in section 9; `TO-01`, `TO-02` and `TO-10` name the accepted options; the Definition of Done of section 6 is adopted as the step 10 checklist, its scan leg subject to C1 | [6](#6-proposed-definition-of-done-for-issues-11-to-24), [8](#8-assumptions-and-open-items), [9](#9-owner-decisions-required) |
+| `U1` (content envelope keeps unknown keys) | New row | `TST-135` | [4](#4-register-of-tests) |
+| `RR-01` (sealed token), `RR-02` (security templates) | New rows | `TST-123`, `TST-124`, `TST-134` | [4](#4-register-of-tests) |
+| `RR-03` (broker-bound session), `RR-10` (anonymous body limit) | New rows | `TST-125`, `TST-126` | [4](#4-register-of-tests) |
+| `RR-04`, `RR-05`, `RR-11` | New rows | `TST-129`, `TST-130` | [4](#4-register-of-tests) |
+| `RR-06` (export archives), `RR-09` (verification token) | New rows | `TST-127`, `TST-128` | [4](#4-register-of-tests) |
+| `RR-15` (operator authentication), `RR-19` (platform tenant), `RR-22` (importer audit) | New rows | `TST-133`, `TST-132`, `TST-131` | [4](#4-register-of-tests) |
+| (consequence) | Applied | 135 rows; 124 `ALG-nn.Vk` and 53 `AZV-nn` all named in a source cell; the derived figures of sections 5.3, 6, 7.1, 7.2 and 7.3 recomputed; the threat approximation of 7.5 is unchanged | [5.3](#53-data-class-by-level), [6](#6-proposed-definition-of-done-for-issues-11-to-24), [7](#7-coverage-summary) |

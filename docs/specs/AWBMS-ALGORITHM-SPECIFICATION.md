@@ -2,12 +2,12 @@
 
 | Field | Value |
 |---|---|
-| Document version | v0.2.1 |
-| Date | 2026-12-09 |
-| Status | **ACCEPTED as the step 7 output at v0.2.0 by [ADR-0020](../adr/0020-accept-step-5-to-8-artifacts.md) (owner, 2026-12-09); revisable only by ADR, including after the #63 review; not a gate 9 decision and no authorisation of code.** This document decides nothing. Where it relies on an accepted decision it cites the ADR; every other statement is a proposal `[R]`, an assumption `[A]` or an open item `[O]`. v0.1.1: the owner chose A1, B1, C-1a, C-2a, C-3a and D1 of §9 on 2026-12-08, recorded in [ADR-0016](../adr/0016-step-7-algorithm-decisions.md); this document still decides nothing by itself. v0.1.2: the findings `X-01`…`X-22` of [section 10](#10-findings-on-other-documents) were applied, in the one alignment change that the owner chose on 2026-12-08 (recorded in [ADR-0016](../adr/0016-step-7-algorithm-decisions.md)), to the [ERD v0.3.0](../data/AWBMS-ERD-DATA-DICTIONARY.md) and the [authorization matrix v0.2.0](../security/AWBMS-AUTHORIZATION-MATRIX.md) (each has a change map; `X-10` was not applied); the findings that concern the PRD, the Master Blueprint, the architecture validation and the threat model are collected in the [revision proposals](../product/AWBMS-REVISION-PROPOSALS-2026-12-08.md), which await an owner decision. Only this row and the version changed; the text of the specification, including section 10, is kept as written at v0.1.1 v0.1.3: `SO-12` / `X-10` answered by the owner in [ADR-0017](../adr/0017-revisions-after-steps-5-to-7.md) (option 1: rate alerts and `allowed_cidrs`, no networks stored); the body below is unchanged v0.2.0: applies the findings `F8-02`, `F8-10`, `F8-11`, `F8-12` and `F8-13` of [§13 of the step 8 contracts document](AWBMS-CONTRACTS-STEP-8.md#13-findings-on-other-documents), which the owner chose to apply in one alignment change on 2026-12-08 ([ADR-0018](../adr/0018-step-8-contract-decisions.md)): the legacy machine credential carries a tenant locator (§4.3 note A, `ALG-09`, `SO-02`), a reject step in `ALG-10`, the anonymous subject-request routes in `ALG-17` and `ALG-02`, the event catalogue (new §4.7, `ALG-19`), and the delivery of the export link (`ALG-17`, `ALG-21`, new `SO-14`); this document still decides nothing by itself. The change map is in [§12](#12-changes-in-v020) v0.2.1: status line only, recording the acceptance by ADR-0020; the content accepted is v0.2.0 and is unchanged |
+| Document version | v0.3.0 |
+| Date | 2026-12-10 |
+| Status | **ACCEPTED as the step 7 output at v0.2.0 by [ADR-0020](../adr/0020-accept-step-5-to-8-artifacts.md) (owner, 2026-12-09) and revised from v0.3.0 under [ADR-0021](../adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md) (owner, 2026-12-10); revisable only by ADR, including after the #63 review; not a gate 9 decision and no authorisation of code.** This document decides nothing. Where it relies on an accepted decision it cites the ADR; every other statement is a proposal `[R]`, an assumption `[A]` or an open item `[O]`. v0.1.1: the owner chose A1, B1, C-1a, C-2a, C-3a and D1 of §9 on 2026-12-08, recorded in [ADR-0016](../adr/0016-step-7-algorithm-decisions.md); this document still decides nothing by itself. v0.1.2: the findings `X-01`…`X-22` of [section 10](#10-findings-on-other-documents) were applied, in the one alignment change that the owner chose on 2026-12-08 (recorded in [ADR-0016](../adr/0016-step-7-algorithm-decisions.md)), to the [ERD v0.3.0](../data/AWBMS-ERD-DATA-DICTIONARY.md) and the [authorization matrix v0.2.0](../security/AWBMS-AUTHORIZATION-MATRIX.md) (each has a change map; `X-10` was not applied); the findings that concern the PRD, the Master Blueprint, the architecture validation and the threat model are collected in the [revision proposals](../product/AWBMS-REVISION-PROPOSALS-2026-12-08.md), which await an owner decision. Only this row and the version changed; the text of the specification, including section 10, is kept as written at v0.1.1 v0.1.3: `SO-12` / `X-10` answered by the owner in [ADR-0017](../adr/0017-revisions-after-steps-5-to-7.md) (option 1: rate alerts and `allowed_cidrs`, no networks stored); the body below is unchanged v0.2.0: applies the findings `F8-02`, `F8-10`, `F8-11`, `F8-12` and `F8-13` of [§13 of the step 8 contracts document](AWBMS-CONTRACTS-STEP-8.md#13-findings-on-other-documents), which the owner chose to apply in one alignment change on 2026-12-08 ([ADR-0018](../adr/0018-step-8-contract-decisions.md)): the legacy machine credential carries a tenant locator (§4.3 note A, `ALG-09`, `SO-02`), a reject step in `ALG-10`, the anonymous subject-request routes in `ALG-17` and `ALG-02`, the event catalogue (new §4.7, `ALG-19`), and the delivery of the export link (`ALG-17`, `ALG-21`, new `SO-14`); this document still decides nothing by itself. The change map is in [§12](#12-changes-in-v020) v0.2.1: status line only, recording the acceptance by ADR-0020; the content accepted is v0.2.0 and is unchanged. v0.3.0: applies, in the alignment change of `#134`, the points of [ADR-0021](../adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md) that change an algorithm (`RR-01` the token stays sealed from the outbox to the send, `RR-02` the system composes the security link, `RR-03` the broker-bound session, `RR-06` the life of an export archive, `RR-10` the anonymous body limit, `RR-15` operator authentication and the suspension alert) and the findings of the [security and privacy re-review](../security/AWBMS-SECURITY-PRIVACY-REREVIEW.md) with no decision pending (`RR-04`, `RR-05`, `RR-07`, `RR-09`, `RR-11`, `RR-12`, `RR-22`); adds the verification obligations `ALG-01.V6`, `ALG-01.V7`, `ALG-06.V8`, `ALG-08.V4`, `ALG-08.V5`, `ALG-11.V4`, `ALG-17.V6`, `ALG-17.V7`, `ALG-18.V8`…`ALG-18.V10`, `ALG-20.V5`, `ALG-21.V5` and `ALG-22.V5`; this document still decides nothing beyond those ADR points. The change map is in [§13](#13-changes-in-v030) |
 | Tracker | [#106](https://github.com/ahliweb/awbms/issues/106) |
 | Lifecycle stage | Step 7 — Domain / Verification Algorithm Specification ([ADR-0004](../adr/0004-adopt-product-development-flow-v2.md), [validation §50](../architecture/AWBMS-RUST-ARCHITECTURE-VALIDATION.md#50-mandatory-engineering-lifecycle)) |
-| Inputs | [AWBMS PRD](../product/AWBMS-PRD.md) (`REQ-`, `PD-`, `CAP-`, `MET-`); [Master Blueprint](../architecture/AWBMS-MASTER-BLUEPRINT.md) §12, §13, §15; [architecture validation](../architecture/AWBMS-RUST-ARCHITECTURE-VALIDATION.md) §11.3, §12, §15, §16, §30–§33 and the `AD-`, `OD-`, `VG-` registers; [step 5 ERD and data dictionary](../data/AWBMS-ERD-DATA-DICTIONARY.md) v0.2.0 (76 tables, §10.6); [step 6 authorization matrix](../security/AWBMS-AUTHORIZATION-MATRIX.md) v0.1.2; [threat model](../security/AWBMS-THREAT-MODEL.md) (`THR-`, `PRQ-`, `OQ-`); [privacy analysis](../security/AWBMS-PRIVACY-ANALYSIS.md) (`PPRQ-`, `OQP-`); [native rate limit research](../research/native-rate-limit-parity-2026-11-29.md) §4–§9, §12; [RLS spike](../security/authorization-rls-spike-2026-12-08.md); [step 4 draft](../product/AWBMS-STEP-4-CONSUMER-INTERFACE-VALIDATION.md); [ADR-0009](../adr/0009-accept-stage-2-prd-owner-decisions-pd-01-22.md), [ADR-0010](../adr/0010-data-subject-request-deadlines-follow-uu-pdp.md), [ADR-0011](../adr/0011-rate-limit-failure-posture-per-endpoint-class.md), [ADR-0012](../adr/0012-keep-vg-01-pin-and-refresh-to-release-tag-before-vg-05.md), [ADR-0013](../adr/0013-pd-03-v1-slices-are-contract-only.md), [ADR-0014](../adr/0014-step-5-data-model-decisions.md), [ADR-0015](../adr/0015-step-6-authorization-decisions.md). Repository state read: `main` at `9aa97c8` |
+| Inputs | [AWBMS PRD](../product/AWBMS-PRD.md) (`REQ-`, `PD-`, `CAP-`, `MET-`); [Master Blueprint](../architecture/AWBMS-MASTER-BLUEPRINT.md) §12, §13, §15; [architecture validation](../architecture/AWBMS-RUST-ARCHITECTURE-VALIDATION.md) §11.3, §12, §15, §16, §30–§33 and the `AD-`, `OD-`, `VG-` registers; [step 5 ERD and data dictionary](../data/AWBMS-ERD-DATA-DICTIONARY.md) v0.2.0 (76 tables, §10.6); [step 6 authorization matrix](../security/AWBMS-AUTHORIZATION-MATRIX.md) v0.1.2; [threat model](../security/AWBMS-THREAT-MODEL.md) (`THR-`, `PRQ-`, `OQ-`); [privacy analysis](../security/AWBMS-PRIVACY-ANALYSIS.md) (`PPRQ-`, `OQP-`); [native rate limit research](../research/native-rate-limit-parity-2026-11-29.md) §4–§9, §12; [RLS spike](../security/authorization-rls-spike-2026-12-08.md); [step 4 draft](../product/AWBMS-STEP-4-CONSUMER-INTERFACE-VALIDATION.md); [ADR-0009](../adr/0009-accept-stage-2-prd-owner-decisions-pd-01-22.md), [ADR-0010](../adr/0010-data-subject-request-deadlines-follow-uu-pdp.md), [ADR-0011](../adr/0011-rate-limit-failure-posture-per-endpoint-class.md), [ADR-0012](../adr/0012-keep-vg-01-pin-and-refresh-to-release-tag-before-vg-05.md), [ADR-0013](../adr/0013-pd-03-v1-slices-are-contract-only.md), [ADR-0014](../adr/0014-step-5-data-model-decisions.md), [ADR-0015](../adr/0015-step-6-authorization-decisions.md); [ADR-0021](../adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md). Repository state read: `main` at `9aa97c8` |
 | Decides | **Nothing.** No ADR, requirement, gate, register, ERD table, matrix cell or contract is changed. Points where an earlier draft needs correction are listed in [section 10](#10-findings-on-other-documents) and not edited |
 | Implementation | **Blocked until gate 9.** This document contains no product code. Pseudocode is *non-normative in syntax* and *normative in the behaviour it names* only if the owner approves it; SQL fragments are illustrations, not migrations |
 
@@ -25,6 +25,7 @@
 10. [Findings on other documents](#10-findings-on-other-documents)
 11. [Hand-off to steps 8 and 9](#11-hand-off-to-steps-8-and-9)
 12. [Changes in v0.2.0](#12-changes-in-v020)
+13. [Changes in v0.3.0](#13-changes-in-v030)
 
 ## 1. Purpose, scope and limits
 
@@ -115,7 +116,7 @@ Every number an algorithm uses is a parameter, so that no constant hides in pros
 | `PRM-04` | Lockout | 5 consecutive failures, 15 minutes, independent of client address | `REQ-009`, `PD-08` (owner) |
 | `PRM-05` | Revocation bound | sessions and machine credentials 5 seconds; tenant suspension 60 seconds | `REQ-006`, `REQ-012`, `REQ-004`, `PD-07` (owner) |
 | `PRM-06` | `last_seen_at` write interval | 30 seconds | `[A]` bounds write amplification (ERD `TBL-011`) |
-| `PRM-07` | Request body limit | anonymous 16 KiB; authenticated and webhook limits decided at step 8 | `REQ-028`, `PD-19` (owner); the rest `[O]` |
+| `PRM-07` | Request body limit | anonymous 16 KiB; a request that presents no credential reads at most 16 KiB whatever the route class (`RR-10`); the standard 128 KiB, content and webhook limits are those of step 8 | `REQ-028`, `PD-19` (owner), [ADR-0021](../adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md) point 5 |
 | `PRM-08` | Machine credential maximum lifetime | 365 days | `REQ-012`, `PD-09` (owner) |
 | `PRM-09` | Idempotency | key retained 24 hours; key length 1 to 128 characters; stored response at most 64 KiB | `REQ-039` (owner); length and size `[A]` |
 | `PRM-10` | Retry limit and backoff | 8 attempts; delay `min(900 s, 5 s · 2^(n−1))` with full jitter | `REQ-035`, `PD-18` (owner); delays `[A]` |
@@ -134,7 +135,7 @@ Every number an algorithm uses is a parameter, so that no constant hides in pros
 | `PRM-23` | Password verification | stored cost parameters bounded (Argon2id memory at most 256 MiB, time at most 6, lanes at most 4) and concurrent verifications at most the number of cores | `[A]` bounds; `PRQ-12` requires bounds to exist |
 | `PRM-24` | Request deadline | anonymous 5 s; authenticated read 10 s; write 15 s; statement timeout one third of the deadline | `[A]` (`REQ-029`, `REQ-073`; authenticated limits are a step 8 `[O]`, `PD-19`) |
 | `PRM-25` | Provider callback | body at most 64 KiB; timestamp skew at most 5 minutes | `[A]` (`PRQ-25`) |
-| `PRM-26` | Export link | valid 7 days, single download counter | `[A]` |
+| `PRM-26` | Export archive and link | the archive is deleted after its first successful retrieval and at most 7 days after creation; the link is valid at most as long | [ADR-0021](../adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md) point 6 (the period); how the object store realises the first-retrieval deletion is `[A]` (`SO-14`) |
 | `PRM-27` | Role-assignment single-holder grace | onboarding task for a second approver raised at once; no deadline | `[R]` (ADR-0015 group C) |
 
 ## 4. Shared building blocks
@@ -178,7 +179,7 @@ The settings are context carriers, not credentials. A caller able to run arbitra
 | `kp.token-hash` | Hash of session tokens, machine-credential secrets, reset, invitation, newsletter and subject-verification tokens | `keyed_hash` (HMAC-SHA-256 over the raw token, domain-separated by token kind) |
 | `kp.address-hash` | `address_key_hash` of suppression and send-guard rows, source-address counter keys | `keyed_hash` over the normalised value |
 | `kp.subject-hash` | `erasure_ledger.subject_key_hash` | `keyed_hash`; the key is held with the ledger policy, not with the data (`TBL-044`) |
-| `kp.token-seal` | One-time secrets carried to the email worker | authenticated encryption, associated data `tenant_id ‖ event_id ‖ purpose` |
+| `kp.token-seal` | One-time secrets carried to the email worker: sealed in the outbox payload, copied still sealed into `TBL-047.variables`, unsealed in memory only at send (`RR-01`) | authenticated encryption, associated data `tenant_id ‖ event_id ‖ purpose` |
 | `kp.callback-mac` | Per-tenant provider callback path segment ([ALG-20](#alg-20-provider-callback-intake)) | MAC |
 | `kp.mfa-seed` | `mfa_factors.secret_ciphertext`, `auth_providers.client_secret_ciphertext` | authenticated encryption, named by `key_id` (`REQ-084`) |
 
@@ -264,7 +265,8 @@ fn handle(req) -> Response
   # S02  framing and size, before routing                                    # PRQ-04, REQ-028
   if ambiguous_framing(req) or header_bytes(req) > H_MAX -> return respond(INVALID, "framing")
   # S03  body, streamed with a hard limit while reading, not only by Content-Length
-  body = read_body(req, limit = PRM-07[route.body_class], deadline)         # TOO_LARGE on excess, nothing parsed
+  body = read_body(req, limit = body_limit(route, req), deadline)           # TOO_LARGE on excess, nothing parsed
+         # body_limit = PRM-07[B-ANON] if the request presents no credential, else PRM-07[route.body_class]   # RR-10
   # S04  client address only from the trusted hop                            # PRQ-03
   src = client_address(req)                    # configured hop count, verified at startup; header ignored elsewhere
   # S05  admission, stage A: source and global                               # ALG-02
@@ -273,10 +275,13 @@ fn handle(req) -> Response
   cred = parse_credential(req)                 # None | Session(t) | Machine(t) | Legacy(t)
   # S07  tenant: from the credential locator, or from host/origin             # ALG-03
   asserted = carrier_tenant_assertion(req)     # step 8 defines the carrier; never trusted alone
-  tenant = resolve_tenant(req, cred, asserted) # ALG-03; NOT_FOUND_NEUTRAL when none
-  if cred.locator and asserted and cred.locator != asserted -> audit_denial(tenant = asserted, "tenant_mismatch"); deny DENY_AUTHN
-  # S08  phase A: identify the actor in a short transaction, mode Authenticating
-  actor = identify(tenant, cred, deadline)     # ALG-07 (session), ALG-09 (machine) or Anonymous; commit; DENY_AUTHN otherwise
+  tenant = resolve_tenant(req, cred, asserted) # ALG-03: the credential locator wins, the assertion is only a cross-check; NOT_FOUND_NEUTRAL when none
+  # S08  phase A: identify the actor under the CREDENTIAL'S OWN locator, in a short transaction, mode Authenticating
+  actor = identify(tenant, cred, deadline)     # ALG-07 (session, with its broker credential), ALG-09 (machine) or Anonymous; commit; DENY_AUTHN otherwise
+  # S08b tenant mismatch: only after the credential is known                  # RR-04
+  if asserted and cred.locator and asserted != cred.locator:
+       if actor is verified -> audit_denial(tenant = asserted, "tenant_mismatch"); deny DENY_AUTHN        # REQ-014: one row, under the asserted tenant
+       else                 -> metric tenant_mismatch_unverified ; deny DENY_AUTHN                         # counted, not audited (REQ-022, ADR-0017)
   # S09  admission, stage B: verified actor and verified tenant              # ALG-02
   admit_post(route.class, tenant, actor)       # outside any business transaction
   # S10  phase C: the business transaction
@@ -326,7 +331,7 @@ fn handle(req) -> Response
 
 **Audit and outbox.** None of its own; it calls `ALG-05`.
 
-**Traceability.** `REQ-001`, `REQ-014`, `REQ-016`, `REQ-020`, `REQ-022`, `REQ-027`, `REQ-028`, `REQ-029`, `REQ-030`, `REQ-033`, `REQ-037`, `REQ-045`, `REQ-049`, `REQ-076`; `THR-001`, `THR-003`, `THR-004`, `THR-005`, `THR-021`, `THR-022`, `THR-028`, `THR-035`; `PRQ-01`, `PRQ-03`, `PRQ-04`, `PRQ-05`, `PRQ-12`; `TBL-029`, `TBL-032`, `TBL-038`.
+**Traceability.** `REQ-001`, `REQ-014`, `REQ-016`, `REQ-020`, `REQ-022`, `REQ-027`, `REQ-028`, `REQ-029`, `REQ-030`, `REQ-033`, `REQ-037`, `REQ-045`, `REQ-049`, `REQ-076`; `THR-001`, `THR-003`, `THR-004`, `THR-005`, `THR-021`, `THR-022`, `THR-028`, `THR-033`, `THR-034`, `THR-035`; `PRQ-01`, `PRQ-03`, `PRQ-04`, `PRQ-05`, `PRQ-12`; `TBL-029`, `TBL-032`, `TBL-038`.
 
 **Verification.**
 
@@ -334,7 +339,7 @@ fn handle(req) -> Response
 - `ALG-01.V2` A request with a body one byte over the limit is refused before parsing; a streamed body without `Content-Length` is cut at the limit (`REQ-028`).
 - `ALG-01.V3` A static check lists every route and fails if one reaches a repository without `authorize` (`VG-07`, `MET-05` target 0).
 - `ALG-01.V4` With a fake clock past the deadline, S10 never begins and the response is `OVERLOADED`.
-- `ALG-01.V5` A credential for tenant A with a host of tenant B yields `DENY_AUTHN`, one audit row under B, and no data (`REQ-014`, `AZV-28`).
+- `ALG-01.V5` A credential for tenant A with a host of tenant B yields `DENY_AUTHN`, one audit row under B, and no data (`REQ-014`, `AZV-28`). `ALG-01.V6` A body of 17 KiB to `acceptInvitation`, `requestPasswordReset` or `completePasswordReset` is refused before parsing, a request with no credential to a route of class `B-STD` is cut at 16 KiB and answers `DENY_AUTHN`, and `signIn` with its broker credential accepts a body above 16 KiB up to the standard limit (`REQ-028`, `RR-10`). `ALG-01.V7` A well-formed but unknown token together with a tenant header naming any tenant writes no audit row and moves a counter; a verified credential with a mismatching header writes exactly one row, under the asserted tenant (`REQ-014`, `REQ-022`, `RR-04`).
 
 ### ALG-02 Admission control and rate limit
 
@@ -342,15 +347,15 @@ fn handle(req) -> Response
 
 **Inputs.** The endpoint class, the verified or claimed bucket keys, the cost (default 1).
 
-**Endpoint classes.** `[D]` [ADR-0011](../adr/0011-rate-limit-failure-posture-per-endpoint-class.md) fixes four classes and their posture when counter state is unavailable. `EC-A` is a **proposal** because the ADR names no class for authenticated traffic and says that an endpoint with no class is fail closed; its revisit clause covers exactly this (group B of [section 9](#9-open-items-and-owner-decisions)).
+**Endpoint classes.** `[D]` [ADR-0011](../adr/0011-rate-limit-failure-posture-per-endpoint-class.md) fixes four classes and their posture when counter state is unavailable. `EC-A` is a **proposal of this specification** because ADR-0011 names no class for authenticated traffic; its posture was decided by [ADR-0016](../adr/0016-step-7-algorithm-decisions.md) group B (fail open per actor, below), and the ADR-0011 rule that an endpoint with no class is fail closed stays for every other endpoint.
 
 | Class | Members `[R]` | Counter dimensions (widest first) | Posture when counter state is unavailable |
 |---|---|---|---|
 | `EC-S` sensitive | sign-in, MFA verify, password-reset request and completion, step-up, invitation accept, newsletter subscribe, newsletter confirm and unsubscribe, anonymous data-subject request intake and proof-of-control verification (`ALG-17`, `F8-11`), any route that triggers mail | `glob` (endpoint) → `src` → `claim` (claimed login, token hash or address, only after `src` accepted) → `acct` (verified account, post-auth routes) | **Fail closed** (`[D]`): `RATE_LIMITED` or `UNAVAILABLE` with `Retry-After`. Mitigations `[R]` below |
 | `EC-R` public read | published-content search, suggest | `glob` → `src` → `tenant` (verified origin) | **Fail open with a degraded per-process limit** and a metric (`[D]`) |
 | `EC-T` telemetry | anonymous visitor telemetry | `src` → `tenant` | **Drop** the event, answer `ACCEPTED_NEUTRAL` (`[D]`, `REQ-062`, `REQ-064`) |
-| `EC-W` provider webhooks | provider callbacks ([ALG-20](#alg-20-provider-callback-intake)) | `glob` → `src` → `tenant` | Decided per endpoint; **fail closed by default** while the callback is unauthenticated at admission (`[D]`) |
-| `EC-A` authenticated `[R]` | every route with a session or machine credential | `tenant` (verified) → `actor` → resource and quota (below) | `[O]` group B. Until decided the ADR default applies: fail closed |
+| `EC-W` provider webhooks | provider callbacks ([ALG-20](#alg-20-provider-callback-intake)) | `tenant` (the verified locator of a valid path MAC; nothing is charged before the MAC, `RR-05`) | Decided per endpoint; **fail closed by default** while the callback is unauthenticated at admission (`[D]`) |
+| `EC-A` authenticated `[R]` | every route with a session or machine credential | `tenant` (verified) → `actor` → resource and quota (below) | **Fail open with a per-actor, per-process limit** and a metric (`[D]` ADR-0016 group B, B1) |
 
 The membership of the classes is a proposal: `[D]` ADR-0011 names sign-in, password reset, step-up, mail-triggering endpoints and invitation accept; second-factor verification and newsletter confirm and unsubscribe are not named and are placed in `EC-S` under the ADR rule that an unclassified endpoint fails closed.
 
@@ -369,7 +374,7 @@ RETURNING count;
 -- a row returned: admitted.  No row: refused.  The key is a keyed hash for source and recipient buckets (PPRQ-08).
 ```
 
-- `[A]` The conflicting `INSERT … ON CONFLICT DO UPDATE … WHERE` returns no row when the `WHERE` is false and serialises concurrent increments on the row lock; `ALG-02.V2` tests this. The table `rate_counters` does **not exist** in the ERD (`RLP-G04`, `X-02`).
+- `[A]` The conflicting `INSERT … ON CONFLICT DO UPDATE … WHERE` returns no row when the `WHERE` is false and serialises concurrent increments on the row lock; `ALG-02.V2` tests this. The table is `rate_counters`, `TBL-077` of the ERD (global, unlogged; `RLP-G04`, `X-02`, [ADR-0016](../adr/0016-step-7-algorithm-decisions.md) group B).
 - Fixed window is the parity baseline (`RLP-P01`). `[R]` For the sign-in `claim` and `acct` buckets an effective count `prev · (1 − elapsed/W) + cur` over two adjacent windows is an extension that must be recorded as a deliberate parity difference.
 - A counter row never survives its window plus a grace and is removed by the expiry purge ([ALG-15](#alg-15-retention-purge-and-legal-hold)); the test is `RLP-T07`.
 - Source-bucket keys are `keyed_hash(kp.address-hash, address)`: a database dump does not list client addresses, and the address is not logged or exported (`PPRQ-08`, `REQ-063`; `OQP-13` asks whether even this counts as storage).
@@ -394,7 +399,7 @@ fn on_counter_failure(class, b, req, e) -> Admission
     EC-R : degraded_local_limit(src, tenant) or Refuse(OVERLOADED)      # fail open, bounded per process
     EC-T : Drop(ACCEPTED_NEUTRAL)
     EC-W : Refuse(UNAVAILABLE)                                          # default; per-endpoint override recorded in the contract
-    EC-A : per group B (default Refuse(UNAVAILABLE))
+    EC-A : Allow(per-actor per-process limit) + metric                  # ADR-0016 group B
 ```
 
 **Mitigation of the availability lever** (`[D]` follow-on of ADR-0011, `[R]` design):
@@ -551,7 +556,7 @@ fn write_audit_and_outbox(tx, a: AuditRecord, evs: [DomainEvent])
 
 - **Same transaction.** The audit row, the outbox rows and the mutation commit or roll back together (`REQ-020`, `REQ-033`). The audit row is written first, so a failing audit insert aborts the request before any event row is produced; all of them still commit together.
 - **Detail allow-list.** `detail` keys come from a per-operation allow-list; values are bounded and encoded; no secret, no free text, no address (`REQ-027`, `PPRQ-11`, `PRQ-22`). A person appears only as an opaque `actor_ref`.
-- **Event payloads.** Reviewed per event name for personal data (validation §15). A payload never carries a value of class `S`. A one-time secret that a worker must put in an email travels as **authenticated ciphertext** under `kp.token-seal` with associated data `tenant ‖ event_id ‖ purpose`; the worker decrypts it only while building the message, the message `variables` are cleared after send (`TBL-047`), and the outbox row is purged with its `RC-17` period. `[A]` The alternative of deriving the token deterministically in the worker is rejected because anyone with the key could then recompute every outstanding token.
+- **Event payloads.** Reviewed per event name for personal data (validation §15). A payload never carries a value of class `S`. A one-time secret that a worker must put in an email travels as **authenticated ciphertext** under `kp.token-seal` with associated data `tenant ‖ event_id ‖ purpose`; the worker decrypts it only in memory while building the message; the ciphertext is copied, still sealed, into `TBL-047.variables`, removed from the outbox payload in the same transaction, and `variables` is set to `NULL` at every terminal status ([ALG-18](#alg-18-newsletter-double-opt-in-and-recipient-send-guard), `RR-01`); the outbox row is purged with its `RC-17` period. `[A]` The alternative of deriving the token deterministically in the worker is rejected because anyone with the key could then recompute every outstanding token.
 - **Ordering.** Event `occurred_at` is `clock_timestamp()` and not `now()` (`now()` is the transaction start and would invert the order of two transactions serialised by an aggregate lock; `X-03`). Ordering holds only for an aggregate whose row lock was taken before the event was inserted (`I3`).
 - **Operator and platform actions** are written to the reserved platform tenant (`tenants.kind = 'platform'`) with `actor_kind = 'operator'` ([ALG-11](#alg-11-operator-access-grants-and-import-grants)).
 - **Authentication failures.** `[R]` A failed sign-in increments the per-principal counter and a metric; an audit row is written for the account **lock** and the unlock, for successful sign-in, sign-out, step-up result and every credential and role change. A flood of unknown-token requests is a metric, not a row each (`X-04` records the tension with the wording of `REQ-022`, which concerns authorisation denials of identified actors).
@@ -566,7 +571,7 @@ fn write_audit_and_outbox(tx, a: AuditRecord, evs: [DomainEvent])
 
 ### ALG-06 Sign-in, lockout, second factor, reset and invitation
 
-**Trigger.** Sign-in, second-factor verification, password-reset request and completion, invitation accept, password change. **Capabilities.** `CAP-03`. All are `EC-S`.
+**Trigger.** Sign-in, second-factor verification, password-reset request and completion, invitation accept, password change. **Capabilities.** `CAP-03`. All are `EC-S`. Sign-in and second-factor verification are reachable only through a broker credential `MC-B` (`RR-03`, [ALG-08](#alg-08-consumer-session-handoff)); there is no credential-free sign-in, and the identifier of that credential is passed to `ALG-07` create. Reset request, reset completion and invitation accept are callable with no credential and use the anonymous body limit (`RR-10`).
 
 **Split.** `[R]` The database transaction and the password hash are separated: no transaction is open while Argon2id runs (`ALG-01.I4`, `PRQ-12`, `THR-014`).
 
@@ -630,20 +635,20 @@ A recovery code is accepted by `UPDATE mfa_recovery_codes SET used_at = now() WH
 
 **Password reset and invitation.**
 
-- *Reset request:* always `ACCEPTED_NEUTRAL` with equal work for known and unknown login (`PRQ-11`). When the principal exists and is `active`: insert a `password_reset_tokens` row (keyed hash, short expiry `[A]` 30 minutes, `link_domain_id` = the tenant's primary verified domain of `TBL-075`, **never the request `Host`**, `PRQ-10`), and write an outbox event whose payload carries the sealed token (`ALG-05`). Mail is sent by the worker after commit (`REQ-070`).
+- *Reset request:* always `ACCEPTED_NEUTRAL` with equal work for known and unknown login (`PRQ-11`). When the principal exists and is `active`: insert a `password_reset_tokens` row (keyed hash, short expiry `[A]` 30 minutes, `link_domain_id` = the tenant's primary verified domain of `TBL-075`, **never the request `Host`**, `PRQ-10`), write the audit row `identity.password.reset-requested` (`RR-11`: server-side, so the neutral response of the caller is unchanged; an unknown login writes no row and no state), and write an outbox event whose payload carries the sealed token (`ALG-05`). Mail is sent by the worker after commit (`REQ-070`); the worker copies the ciphertext into the message row still sealed and the **system** composes the link, so the token and the link never pass through an editable template (`ALG-18`, `RR-01`, `RR-02`).
 - *Reset completion:* look up the token under `LK`; `UPDATE … SET used_at = now() WHERE used_at IS NULL AND expires_at > now() RETURNING` (single use); set the new hash computed outside the transaction; revoke **all** sessions of the principal with reason `password_reset`; clear lockout; a principal with a second factor still needs it at the next sign-in. Audit and `identity.password.reset`.
-- *Invitation accept:* the same token discipline; activates an `invited` principal and creates the credential. A `proposed_role_id` is applied only through [ALG-10](#alg-10-role-grant-grantor-rule-and-separation-of-duties) with the inviter as grantor and evaluated **at accept time**; if the inviter no longer qualifies the assignment stays a pending request.
+- *Invitation issue and accept:* the invitation token travels the same sealed path as a reset token (sealed in the outbox, sealed in the message row, link composed by the system, `ALG-18`); accept has the same token discipline; activates an `invited` principal and creates the credential. A `proposed_role_id` is applied only through [ALG-10](#alg-10-role-grant-grantor-rule-and-separation-of-duties) with the inviter as grantor and evaluated **at accept time**; if the inviter no longer qualifies the assignment stays a pending request.
 - *Password change* (authenticated): requires the current password and a fresh step-up; revokes the principal's other sessions; rotates the current one (`ALG-07`).
 
 **Invariants.** `ALG-06.I1` No database transaction is open during password hashing or verification. `ALG-06.I2` Every failed sign-in cause (unknown login, wrong password, locked, inactive, hash out of bounds) yields one outcome and equal verification work. `ALG-06.I3` `failed_login_count` changes only in one atomic statement. `ALG-06.I4` A TOTP step is accepted at most once per factor. `ALG-06.I5` A token is single use and bound to its tenant and to a configured tenant domain. `ALG-06.I6` A new session is created at every successful authentication; a pre-authentication token is never promoted (`PRQ-09`, `THR-011`).
 
 **Failure modes.** `ALG-06.F1` All verifier slots busy: `OVERLOADED` with `Retry-After`; this bounds CPU and memory under a sign-in flood. `ALG-06.F2` Key service unavailable during seed decrypt: `UNAVAILABLE`; no lock increment. `ALG-06.F3` Stored hash with parameters beyond `PRM-23`: treated as a failure with the dummy verification, an alert fires, no verification at attacker-chosen cost.
 
-**Events.** Audit: `identity.sign-in.succeeded`, `identity.principal.locked`, `identity.principal.unlocked`, `identity.second-factor.succeeded`, `identity.password.reset`, `identity.password.changed`, `identity.invitation.accepted`. Outbox: `identity.reset.requested` and `identity.invitation.issued` (sealed token, class `C`).
+**Events.** Audit: `identity.sign-in.succeeded`, `identity.principal.locked`, `identity.principal.unlocked`, `identity.second-factor.succeeded`, `identity.password.reset-requested`, `identity.password.reset`, `identity.password.changed`, `identity.invitation.accepted`. Outbox: `identity.reset.requested` and `identity.invitation.issued` (sealed token, class `C`).
 
-**Traceability.** `REQ-005`, `REQ-008`, `REQ-009`, `REQ-010`, `REQ-011`; `THR-007`, `THR-008`, `THR-011`, `THR-012`, `THR-013`, `THR-014`; `PRQ-06`, `PRQ-08`, `PRQ-09`, `PRQ-10`, `PRQ-11`, `PRQ-12`; `OQ-05`; `TBL-004` to `TBL-011`, `TBL-014`, `TBL-015`.
+**Traceability.** `REQ-005`, `REQ-008`, `REQ-009`, `REQ-010`, `REQ-011`; `THR-007`, `THR-008`, `THR-011`, `THR-012`, `THR-013`, `THR-014`; `PRQ-06`, `PRQ-08`, `PRQ-09`, `PRQ-10`, `PRQ-11`, `PRQ-12`; `OQ-05`; `TBL-004` to `TBL-011`, `TBL-014`, `TBL-015`; `AZV-50`.
 
-**Verification.** `ALG-06.V1` 4 failures from address A and 1 from address B lock the account on the fifth; the correct password is then refused for 15 minutes (`REQ-009` scenario) and a sixth failure does not extend the lock. `ALG-06.V2` Unknown login and wrong password: same outcome and the same count of hash operations. `ALG-06.V3` Concurrent 20 failures leave `failed_login_count` consistent with the single-statement rule. `ALG-06.V4` A used TOTP code and a used recovery code are refused. `ALG-06.V5` An AWCMS-format hash verifies and is rewritten once (`REQ-010`); a plaintext or unknown format is refused by the credential check. `ALG-06.V6` A reset link is built from the tenant's configured domain even when the request `Host` is hostile. `ALG-06.V7` With the clock moved, a lock expires exactly at `locked_until` and the counter restarts at 1.
+**Verification.** `ALG-06.V1` 4 failures from address A and 1 from address B lock the account on the fifth; the correct password is then refused for 15 minutes (`REQ-009` scenario) and a sixth failure does not extend the lock. `ALG-06.V2` Unknown login and wrong password: same outcome and the same count of hash operations. `ALG-06.V3` Concurrent 20 failures leave `failed_login_count` consistent with the single-statement rule. `ALG-06.V4` A used TOTP code and a used recovery code are refused. `ALG-06.V5` An AWCMS-format hash verifies and is rewritten once (`REQ-010`); a plaintext or unknown format is refused by the credential check. `ALG-06.V6` A reset link is built from the tenant's configured domain even when the request `Host` is hostile. `ALG-06.V7` With the clock moved, a lock expires exactly at `locked_until` and the counter restarts at 1. `ALG-06.V8` A reset request for a known login writes one `identity.password.reset-requested` row and one for an unknown login writes none, while both answer the same body in the same timing class (`REQ-005`, `REQ-022`, `RR-11`).
 
 ### ALG-07 Session lifecycle: create, validate, rotate, revoke, step-up, epoch
 
@@ -665,9 +670,9 @@ A recovery code is accepted by `UPDATE mfa_recovery_codes SET used_at = now() WH
 **Create.**
 
 ```text
-fn create(tx, principal, assurance) -> RawToken
+fn create(tx, principal, assurance, broker) -> RawToken          # broker = the authenticated MC-B of the sign-in or second-factor request (RR-03)
   secret = csprng(32); token = encode("awbmss", tenant, secret)
-  tx.INSERT sessions(principal_id, token_hash = keyed_hash(kp.token-hash, 'session' ‖ secret), hash_alg,
+  tx.INSERT sessions(principal_id, issuing_credential_id = broker.id, token_hash = keyed_hash(kp.token-hash, 'session' ‖ secret), hash_alg,
         issued_at = now(), last_seen_at = now(), authenticated_at = now(),
         idle_expires_at = now() + PRM-01, absolute_expires_at = now() + PRM-02,
         assurance_level = assurance, step_up_at = (assurance >= 2 ? now() : NULL),
@@ -684,10 +689,13 @@ FROM sessions s JOIN principals p USING (tenant_id) ... LEFT JOIN password_crede
 WHERE s.tenant_id = $t AND s.token_hash = $h;
 valid = row IS NOT NULL AND s.revoked_at IS NULL AND now() < s.idle_expires_at AND now() < s.absolute_expires_at
         AND p.status = 'active' AND s.authenticated_at >= pc.password_changed_at              -- credential epoch
+        AND request.broker IS NOT NULL AND request.broker.id = s.issuing_credential_id        -- sender constraint (RR-03)
+        AND request.broker is unrevoked, unexpired and request.src IN request.broker.allowed_cidrs
 if valid AND now() - s.last_seen_at > PRM-06:
     UPDATE sessions SET last_seen_at = now(), idle_expires_at = now() + PRM-01 WHERE id = $id AND revoked_at IS NULL
 ```
 
+- **Sender constraint (`RR-03`, [ADR-0021](../adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md) point 4).** `[D]` A session is valid only if the same request also authenticates as the broker credential recorded on it, from inside its `allowed_cidrs` (`ALG-08`). No credential, another `MC-B`, an address outside the ranges, or a revoked or expired `MC-B` is the one `DENY_AUTHN`. `issuing_credential_id` is written at create and never updated, so a session cannot be re-bound; the rotation of `MC-B` therefore ends the sessions of its predecessor at its revocation `[O]` (ERD §10.6 item 13).
 - **Credential epoch.** `[R]` A session is valid only if it was authenticated **after** the principal's last password change (`authenticated_at >= password_changed_at`). It is defence in depth behind the explicit revocation of `ALG-06`: a missed revocation statement still cannot keep a pre-reset session alive. It uses existing columns and needs no new one (`X-06` records the alternative of an explicit counter). The cost is one join on the hot path, a `VG-09` question `[A]`.
 - **Idle precision.** `idle_expires_at` is written at most every `PRM-06`, so a session can expire up to `PRM-06` earlier than 30 minutes after the last real activity, never later `[R]`. The boundary tests of `REQ-007` hold for the written time.
 - **Revocation bound.** Every request reads the row (no cross-request session cache in v1), so revocation takes effect on the next request after commit, inside the 5 s of `PRM-05` (`REQ-006`). A request already in flight completes (`REQ-006` boundary). If a cache is ever added its TTL is at most 2 s, a miss or an error reads the database, and an error never allows (`REQ-030`, `AD-18`).
@@ -719,17 +727,17 @@ fn step_up(tx, session, proof) -> RawToken | Outcome         # EC-S; proof = TOT
 
 **Assurance levels** `[R]`: `0` restricted (a forced password change only), `1` password, `2` password and a second factor. A privileged operation needs `step_up_at` within `PRM-03` **and** `assurance_level = 2` `[R]`; a principal with no enrolled factor therefore cannot perform privileged operations until enrolling one (default carried in [section 9.5](#95-defaults-carried-as-r-not-elevated); `REQ-008` requires support for a second factor, not a mandate).
 
-**Invariants.** `ALG-07.I1` Only a keyed hash of the token is stored. `ALG-07.I2` A session is valid iff the five conditions of Validate hold at the moment of the request. `ALG-07.I3` A final state is never left. `ALG-07.I4` At any instant at most one token hash is valid per session row. `ALG-07.I5` Revocation and its trigger commit together.
+**Invariants.** `ALG-07.I1` Only a keyed hash of the token is stored. `ALG-07.I2` A session is valid iff the conditions of Validate, including the sender constraint, hold at the moment of the request. `ALG-07.I3` A final state is never left. `ALG-07.I4` At any instant at most one token hash is valid per session row. `ALG-07.I5` Revocation and its trigger commit together.
 
 **Failure modes.** `ALG-07.F1` Database error on Validate: `DENY_AUTHN`-class refusal as `UNAVAILABLE`, never an allow. `ALG-07.F2` Touch update fails: the request proceeds on the already validated read (the touch is advisory) and a metric fires.
 
-**Traceability.** `REQ-004` to `REQ-008`, `REQ-011`, `REQ-030`; `THR-011`, `THR-030`; `PRQ-09`, `PRQ-35`; `TBL-004`, `TBL-007`, `TBL-008`, `TBL-010`, `TBL-011`, `TBL-045`; `AZV-16`, `AZV-26`.
+**Traceability.** `REQ-004` to `REQ-008`, `REQ-011`, `REQ-030`; `THR-011`, `THR-030`; `PRQ-09`, `PRQ-35`; `TBL-004`, `TBL-007`, `TBL-008`, `TBL-010`, `TBL-011`, `TBL-012`, `TBL-045`; `AZV-16`, `AZV-26`, `AZV-50`.
 
 **Verification.** `ALG-07.V1` Revoke at T0: a request at T0 + 5 s is denied and one issued at T0 − ε that was in flight completes (`REQ-006`). `ALG-07.V2` Idle 31 minutes is denied; age 12 h 1 min is denied regardless of activity (`REQ-007`). `ALG-07.V3` With a full cache eviction, a revoked session is still denied and permissions equal their earlier values (`REQ-030`). `ALG-07.V4` A session authenticated before a password change is denied even when its revocation statement was skipped (epoch). `ALG-07.V5` A session authenticated 11 minutes ago and a privileged operation: `STEP_UP_REQUIRED`, no effect; after step-up it succeeds and the old token is refused (`REQ-008`). `ALG-07.V6` A dump of `sessions` cannot authenticate (`REQ-005`). `ALG-07.V7` Two concurrent rotations: exactly one new token is valid.
 
 ### ALG-08 Consumer session handoff
 
-**Status.** `[O]` The step 4 draft leaves open "how a human session crosses from a consumer to AWBMS" ([step 4 §8](../product/AWBMS-STEP-4-CONSUMER-INTERFACE-VALIDATION.md#8-not-determined-by-this-draft)). [ADR-0013](../adr/0013-pd-03-v1-slices-are-contract-only.md) gives AWBMS no screen of its own, so the browser never talks to an AWBMS sign-in page. `[R]` This entry specifies the recommended option **H-A (broker)** as an algorithm and states what changes under the alternatives; the owner chooses in group A of [section 9](#9-open-items-and-owner-decisions). The ERD models none of `session_handoff_codes`, `bff_clients` or `delegated_access_grants` ([ERD §6](../data/AWBMS-ERD-DATA-DICTIONARY.md#6-legacy-coverage)).
+**Status.** `[D]` The step 4 draft left open "how a human session crosses from a consumer to AWBMS" ([step 4 §8](../product/AWBMS-STEP-4-CONSUMER-INTERFACE-VALIDATION.md#8-not-determined-by-this-draft)). [ADR-0013](../adr/0013-pd-03-v1-slices-are-contract-only.md) gives AWBMS no screen of its own, so the browser never talks to an AWBMS sign-in page. `[D]` The owner chose **H-A (broker)** on 2026-12-08 ([ADR-0016](../adr/0016-step-7-algorithm-decisions.md) group A); this entry specifies it as an algorithm and states what the alternatives would change. [ADR-0021](../adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md) point 4 adds that a session is sender-constrained to the broker credential that issued it (`RR-03`). The ERD models none of `session_handoff_codes`, `bff_clients` or `delegated_access_grants` ([ERD §6](../data/AWBMS-ERD-DATA-DICTIONARY.md#6-legacy-coverage)).
 
 **H-A (recommended): the consumer's server is the session holder.**
 
@@ -738,21 +746,22 @@ browser --(consumer cookie)--> consumer server (broker) --(broker credential + s
  sign-in:  browser posts credentials to the consumer; the broker calls AWBMS sign-in with its broker credential and the end user's
            address as it saw it; AWBMS authenticates (ALG-06), creates the session (ALG-07) and returns the raw token ONCE to the broker;
            the broker keeps it server-side keyed by its own cookie; the token never reaches page script.
- requests: the broker presents the session token; AWBMS validates it as ALG-07 (no address needed: post-auth buckets use actor and tenant).
+ requests: the broker presents the session token **and its own broker credential**; AWBMS validates the session as ALG-07 and accepts it only if the request authenticates as the MC-B recorded on the session, from inside its CIDR (no address needed: post-auth buckets use actor and tenant).
  sign-out: the broker calls sign-out; AWBMS revokes the row; the broker discards its cookie.
 ```
 
 - `[R]` **Broker credential.** A machine credential of a new class `MC-B` with a scope `session.broker`, CIDR-bound (`allowed_cidrs` required) to the consumer's egress. Only a request that authenticates as `MC-B` may assert the end user's address; AWBMS then uses the asserted address as the `src` of its `EC-S` buckets **in addition to** a bucket keyed by the broker credential itself, so a compromised broker cannot spend other parties' budgets without spending its own (the trust rule of `ALG-02`). Without `MC-B` the `src` is the TCP peer, and every consumer user would share the broker's address bucket.
+- `[D]` **Sender constraint (`RR-03`).** `signIn` and `verifySecondFactor` require an `MC-B`; there is no credential-free sign-in. The session records the broker credential that issued it (`sessions.issuing_credential_id`), and a request on that session is accepted only if it also authenticates as that same `MC-B` from inside its `allowed_cidrs`. Every other case (no credential, another `MC-B`, an address outside the ranges, a revoked or expired `MC-B`) is the one stable `DENY_AUTHN`. A session token copied from the broker's store is therefore useless from another network or with another credential. `[O]` Rotating `MC-B` (`ALG-09`: issue a successor, revoke the predecessor after an overlap) ends the sessions of the predecessor at its revocation, because a session is never re-bound; whether a re-bind is offered is open (ERD §10.6 item 13).
 - The key `session.broker` and the class `MC-B` are **new** to the matrix (`X-08`); they must pass the grantor rule, the machine-eligible rule and step-up like any credential issue.
 - **Obligations on the consumer** `[R]` (ADR-0013 group B, to be normative in step 8): keep the token server-side; set its own cookie `HttpOnly`, `Secure`, `SameSite` and require a cross-site request proof on state-changing calls (the intent of `PRQ-09`, moved to the party that holds the browser session); rotate its own cookie at sign-in; show a once-only secret once; forward the neutral outcomes unchanged; never log the token.
 
 **Alternatives.** *H-B direct cookie:* AWBMS sets a `HttpOnly` session cookie on its API hostname; needs credentialed CORS for verified tenant origins, a CSRF proof, and a same-site topology that is `[A]` unknown; `PRQ-09` is then enforced in AWBMS. *H-C legacy-style handoff code:* AWBMS issues a one-time code through a browser redirect that the consumer server exchanges for a session; needs an AWBMS-reachable redirect endpoint and two new tables (`session_handoff_codes`, `bff_clients`), which `[C]` mirrors the legacy corpus.
 
-**Invariants.** `ALG-08.I1` Under H-A no AWBMS response sets a cookie. `ALG-08.I2` A token is returned once, to the broker only. `ALG-08.I3` An asserted address is honoured only from an authenticated `MC-B` inside its CIDR.
+**Invariants.** `ALG-08.I1` Under H-A no AWBMS response sets a cookie. `ALG-08.I2` A token is returned once, to the broker only. `ALG-08.I3` An asserted address is honoured only from an authenticated `MC-B` inside its CIDR. `ALG-08.I4` A session is accepted only on a request that authenticates as the `MC-B` recorded on it. `ALG-08.I5` No session is issued without an authenticated `MC-B`.
 
-**Verification.** `ALG-08.V1` A sign-in with a forged address header and no `MC-B` is bucketed by the TCP peer. `ALG-08.V2` `MC-B` outside its CIDR is refused. `ALG-08.V3` `MC-B` cannot be scoped to any other key and cannot read content.
+**Verification.** `ALG-08.V1` A sign-in with a forged address header and no `MC-B` is bucketed by the TCP peer. `ALG-08.V2` `MC-B` outside its CIDR is refused. `ALG-08.V3` `MC-B` cannot be scoped to any other key and cannot read content. `ALG-08.V4` A session issued under one `MC-B` is refused with no credential, with another `MC-B`, from outside the ranges and after the issuing credential is revoked, each with the one stable `DENY_AUTHN`; the issuing column cannot be updated (`AZV-50`). `ALG-08.V5` `signIn` and `verifySecondFactor` without a broker credential are refused and issue no session (`REQ-005`).
 
-**Traceability.** `REQ-005`, `REQ-012`, `REQ-014`; `THR-003`, `THR-011`, `THR-017`; `PRQ-03`, `PRQ-09`; `PD-03` ([ADR-0013](../adr/0013-pd-03-v1-slices-are-contract-only.md)).
+**Traceability.** `REQ-005`, `REQ-012`, `REQ-014`; `THR-003`, `THR-011`, `THR-017`; `PRQ-03`, `PRQ-09`; `TBL-011`, `TBL-012`; `AZV-47`, `AZV-50`; `PD-03` ([ADR-0013](../adr/0013-pd-03-v1-slices-are-contract-only.md)).
 
 ### ALG-09 Machine credentials
 
@@ -792,7 +801,7 @@ fn identify_machine(tenant, token, src) -> Actor | DENY_AUTHN
 
 - **Tenant binding.** The tenant is the fence under which the row is looked up, taken from the token locator; if the request also asserts a tenant that differs, the request is refused and one denial is audited under the asserted tenant (`REQ-014`, `ALG-01` S07). `[A]` The audit row cannot name the credential's real tenant, because a lookup across tenants is forbidden; "the mismatch is audited" (`REQ-014`) is met by auditing the denial under the asserted tenant (`X-09`).
 - **Legacy credentials** (`OD-03`, closed by [ADR-0008](../adr/0008-close-od-03-05-06-resolve-assumptions-sign-off-stage-1.md)): a `hash_format = 'awcms-legacy'` row is accepted **only** on a route of the build-time read class, **never** on an anonymous browser route or a write route, and never after its `expires_at`, which was set to the per-wave sunset date at migration (`REQ-013`, `THR-015`). `[C]` The legacy token **carries its tenant**: the 32 hexadecimal characters after `awcmsm_` are the tenant UUID (frozen source `machine-credential-token.ts`, `F8-02`), so the tenant is the fence under which the row is looked up, exactly as for an AWBMS token, and no separate carrier is needed (`SO-02` is answered). The request header `X-AWBMS-Tenant-ID`, or for the legacy format only the alias `X-AWCMS-Tenant-ID`, is an **optional cross-check**, never the carrier: a header that differs from the token's tenant is `DENY_AUTHN` and one denial is audited under the asserted tenant ([ADR-0018](../adr/0018-step-8-contract-decisions.md) group D, step 8 §5.3).
-- **Rotation.** `[R]` There is no in-place secret change. Rotation is `issue` of a successor with the same scopes (a write scope repeats approval), then `revoke` of the predecessor by a `jobs` row scheduled at the end of an overlap window `[A]`; both steps are idempotent and audited.
+- **Rotation.** `[R]` There is no in-place secret change. Rotation is `issue` of a successor with the same scopes (a write scope repeats approval), then `revoke` of the predecessor by a `jobs` row scheduled at the end of an overlap window `[A]`; both steps are idempotent and audited. For a broker credential `MC-B` the revocation of the predecessor ends the sessions it issued ([ALG-08](#alg-08-consumer-session-handoff), `[O]`).
 - **Revoke.**
 
 ```text
@@ -803,7 +812,7 @@ fn revoke(tx, actor, cred, reason)
 ```
 
   Because Verify reads the row on every request, denial follows the next request after commit, inside `PRM-05` (`REQ-012`).
-- **Use observation.** `last_used_at` is a throttled write (`PRQ-13`). Alerting on an abnormal request rate is a metric. Alerting on use from a **new network** needs a stored set of known sources, which the ERD does not model (it keeps no network address): `[O]` (`X-10`).
+- **Use observation.** `last_used_at` is a throttled write (`PRQ-13`). Alerting on an abnormal request rate is a metric. Alerting on use from a **new network** would need a stored set of known sources, which the ERD does not model (it keeps no network address); [ADR-0017](../adr/0017-revisions-after-steps-5-to-7.md) point 4 (`RVP-12`, option 1) decided that machine-credential alerts use the request rate only and that `allowed_cidrs` bounds a write credential, so nothing is stored for it (`X-10`, `SO-12`).
 
 **Invariants.** `ALG-09.I1` The raw secret exists only in the issuing response. `ALG-09.I2` A credential never carries a privileged or platform-scope key (`ALG-04.I5`). `ALG-09.I3` A write-scope credential with no approval never authenticates. `ALG-09.I4` An expired or revoked credential never authenticates.
 
@@ -922,6 +931,7 @@ fn op_run(session_user, class, tenant, command)
 - **Expiry mid-command.** The policy compares `now()` per statement, so a command that crosses `valid_until` fails at the next statement and its transaction rolls back.
 - **Revocation.** The requester or any other operator in `awbms_operator` sets `revoked_at`; it takes effect on the next statement.
 - **Platform tenant (ERD §10.6 item 8).** `[R]` The single `tenants` row with `kind = 'platform'` is **seeded by a migration**, not created through an operator command; a partial unique index on `kind = 'platform'` is the backstop, so no runtime path can create a second one. `OA-01` therefore always provisions `customer` tenants.
+- **Login authentication and alert (`RR-15`, [ADR-0021](../adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md) point 7).** `[D]` Every operator login is individual and authenticates by a certificate or a short-lived credential, through a bastion; no operator login uses a shared or password-only credential. Every tenant suspension (`OA-02`) raises an alert that names the opaque `operator_ref` of the grant, because `OA-02` and `OA-03` need no second person. `[A]` The bastion, the certificate authority or credential service and the alert route are operational components that no document of this repository specifies yet.
 - **Login provisioning.** Creation and expiry of individual PostgreSQL logins, and whether `awbms_migrator` may create them without `CREATEROLE` on a runtime role, remain `[O]` (matrix §3.6; ADR-0015 revisit clause).
 
 **Invariants.** `ALG-11.I1` No grant, no access to any tenant table (`AZV-39`). `ALG-11.I2` A grant for tenant `t` never reaches tenant `u`. `ALG-11.I3` An operator cannot approve their own grant, and `SET ROLE` does not change `session_user` (`AZV-40`) `[A]`. `ALG-11.I4` An operator action with no active grant cannot even be audited, so the command line must obtain the grant first. `ALG-11.I5` An operator never approves a tenant's role grant.
@@ -932,7 +942,7 @@ fn op_run(session_user, class, tenant, command)
 
 **Traceability.** `REQ-003`, `REQ-004`, `REQ-035`, `REQ-079`, `REQ-082`, `REQ-083`; `THR-034`, `THR-061`, `THR-063`; `PRQ-17`, `PRQ-21`; `PPRQ-16`, `PPRQ-17`; `TBL-001`, `TBL-003`, `TBL-037`, `TBL-076`; `SOD-06`, `SOD-07`; `OA-01` to `OA-08`; `AZV-39` to `AZV-42`.
 
-**Verification.** `ALG-11.V1` The vectors `AZV-39` to `AZV-42` against the algorithm as written. `ALG-11.V2` Property over a fake clock: a grant authorises a statement iff every term of the `op_run` predicate holds at that instant. `ALG-11.V3` A second `kind = 'platform'` row is refused.
+**Verification.** `ALG-11.V1` The vectors `AZV-39` to `AZV-42` against the algorithm as written. `ALG-11.V2` Property over a fake clock: a grant authorises a statement iff every term of the `op_run` predicate holds at that instant. `ALG-11.V3` A second `kind = 'platform'` row is refused. `ALG-11.V4` With a fake clock a short-lived operator credential is refused after its lifetime, a login without a certificate or short-lived credential is refused at the bastion, and one `OA-02` suspension raises exactly one alert naming the `operator_ref` (`RR-15`).
 
 ### ALG-12 Idempotency
 
@@ -1017,6 +1027,7 @@ fn handle_delivery(tx, job)
 - **At least once, deduplicated.** Delivery is at least once; the composite key of `event_consumer_effects` makes a duplicate a conflict, so the effect happens once (`REQ-034`). A second worker that runs the same job concurrently blocks on the unique entry and then skips.
 - **Ordering.** `[R]` Fan-out preserves insertion order per aggregate (jobs are created in event order), but **execution order is not guaranteed**. A consumer that needs order compares the aggregate **version** carried in the payload and ignores a stale event (state-based, last-writer-wins by version). This avoids per-aggregate head-of-line blocking behind a dead letter; if a consumer is later found to need strict order, a job ordering key is a schema change (`X-14`). Events of one aggregate are inserted in lock order only if the producer locked the aggregate row first (`ALG-05.I3`).
 - **Ordering column.** `[R]` The dispatcher orders by an identity `seq` assigned at insert; the ERD has none and `occurred_at DEFAULT now()` is the transaction start (`X-03`).
+- **Sealed payload (`RR-01`).** `[D]` `dispatched` marks only the end of the fan-out, and the consumer reads the payload later, so a one-time secret leaves the payload when the consuming job has copied it, not at dispatch: the mail consumer removes the key `tokenCiphertext` from the stored payload in the same transaction as its effect (ERD `TBL-032`, [ALG-18](#alg-18-newsletter-double-opt-in-and-recipient-send-guard)). A replay of a dead letter whose consumer never ran finds the ciphertext; a replay after the effect finds the key gone and the effect already applied (`event_consumer_effects`).
 - **Dead letter.** A job that exhausts `PRM-10` is `dead_letter`; the delivery mirror becomes `dead_letter`; the event stays `dispatched`. An event that cannot be fanned out (unknown name or version, schema-invalid payload) is `dead_letter` itself. Both are visible to operators with `dead-letter.read` (`REQ-035`).
 - **Replay (`OA-06`).** Under an approved high-impact grant, the operator command resets `jobs.status` to `queued` (attempts to 0) or `outbox_events.status` to `pending` for dead-lettered rows **of one tenant**, writes one audit row per replay, and relies on `event_consumer_effects` so a replay cannot duplicate an effect that already happened (`THR-039`, `THR-063`).
 - **Lag.** p95 from commit to consumer start is at most 30 s (`REQ-034`, `MET-10`); the oldest `pending` age is an alert.
@@ -1220,12 +1231,12 @@ fn intake(tx, actor_or_anon, type, subject_kind, subject_ref_hash, received_at?)
 | Method | When | Mechanism | `verified_by_principal_id` |
 |---|---|---|---|
 | `M1` session | the subject is a staff principal | an authenticated session of that principal (step-up for erasure) | NULL, `requester_verified_at` set by the system |
-| `M2` proof of control | the subject is a newsletter subscriber or other address-only subject | a one-time token sent **only if** the address exists; the neutral response is the same either way; the token is `kind = 'subject_verify'` | NULL (system) |
+| `M2` proof of control | the subject is a newsletter subscriber or other address-only subject | a one-time token sent **only if** the address exists; the neutral response is the same either way; the token hash is a row of `TBL-078` (`subject_verification_tokens`, owned by `data_lifecycle`; `RR-09`), so `M2` works for any address-only subject and not only a newsletter subscriber | NULL (system) |
 | `M3` staff verification | out-of-band evidence assessed by the privacy officer | `subject-request.verify` by a principal | the officer |
 
 **Anonymous routes (`F8-11`).** `[R]` Intake by an anonymous subject and the proof-of-control step are two routes of the step 8 contract (both `outline`, wave 2): `submitSubjectRequest`, `POST /api/v1/public/subject-requests`, and `verifySubjectRequestControl`, `POST /api/v1/public/subject-requests/verification`. Both are actor class `A` with no credential and no permission key (the anonymous actions `lifecycle.subject-request.submit` and `lifecycle.subject-request.verify-control`), admission class `EC-S` (fail closed, because the first one triggers mail, [ALG-02](#alg-02-admission-control-and-rate-limit)), body class `B-ANON` (16 KiB), no tenant header (the tenant comes from the verified origin or host, [ALG-03](#alg-03-tenant-resolution-from-host-and-origin)), and the neutral outcome `ACCEPTED_NEUTRAL` with the same body and timing class for every hidden cause (`ALG-17.I5`). The path family `/api/v1/public/` and the class are proposals to be confirmed at step 9.
 
-`X-17` records that the ERD has no verification-token kind and no column that distinguishes system verification from an unverified request. Verification that is not completed by `due_at` ends as `refused` with `outcome_code = unverified`; the requester is told through the same channel that proved control, never about the existence of data.
+`X-17` recorded that the ERD had no verification-token kind, no column that distinguishes system verification from an unverified request and no restriction marker; ERD v0.3.0 added `verification_method` and the restriction columns to `TBL-041`, and v0.5.0 moved the token to `TBL-078` (`RR-09`). Verification that is not completed by `due_at` ends as `refused` with `outcome_code = unverified`; the requester is told through the same channel that proved control, never about the existence of data.
 
 **Execution.**
 
@@ -1235,10 +1246,10 @@ fn execute(tx, actor, req)                                                      
   sod: actor != req.verified_by (SOD-04) ; actor not the subject (SOD-05) ; actor holds no released-covering-hold act on this subject (SOD-04)
   match req.request_type
     access_copy | portability: job export(req) -> assemble per registry export_behaviour, ONE tenant only, declared categories only
-                                (JSON + checksum, encrypted), store in the object store (PRM-26), send a single-use link to the verified address
+                                (JSON + checksum, encrypted), store in the object store (PRM-26: deleted after first retrieval, at most 7 days), send a single-use link to the verified address
     correction:   apply through the owning module's port, audit
     stop_after_withdrawal: set subscriber suppressed, upsert email_suppressions(reason 'unsubscribed'), cancel queued newsletter mail (ALG-18)
-    restrict:     mark restricted [O]: the ERD has no restriction marker (PPRQ-05) — X-17
+    restrict:     set restriction_applied_at on the TBL-041 row (the restriction marker, PPRQ-05, X-17); enforcement in each subject-bearing module is [O] (RR-21)
     erasure:      if any hold covers the subject -> status = blocked_by_hold, audit, keep the clock ; else ALG-15 erasure (write-ahead ledger)
     objection:    as decided per right; counsel [OQP-02]
   UPDATE subject_requests SET status = 'completed', outcome_code, closed_at = now(), purge_after = closed_at + RC-19 period
@@ -1247,16 +1258,16 @@ fn execute(tx, actor, req)                                                      
 
 - **Deadline watch.** `[R]` A job `dsr.deadline-watch` runs every 15 minutes `[A]`; it raises an alert for a request still not `completed` at 50 % and at 90 % of its window and a **breach record** at `due_at`. A breach is a metric and an audited event; it does not stop the request.
 - **Blocked by hold.** The clock is not paused by this document; whether the law pauses it is for counsel (`OQP-02`, `[O]`).
-- **Export.** The package contains only the declared categories of the subject **in the tenant** (`REQ-043`), never credentials, never other subjects' data, and the link is single use and expires (`PRM-26`). The link is a pre-signed object-store URL, as in [`ALG-21`](#alg-21-tenant-status-change-and-offboarding-export); the contract has no download route.
+- **Export.** The package contains only the declared categories of the subject **in the tenant** (`REQ-043`), never credentials, never other subjects' data. The link is a pre-signed object-store URL, as in [`ALG-21`](#alg-21-tenant-status-change-and-offboarding-export); the contract has no download route. `[D]` The archive is deleted after its first successful retrieval and in any case at most 7 days after it was created (`PRM-26`, class `RC-30`, [ADR-0021](../adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md) point 6, `RR-06`); where the subject has a session (method `M1`) the retrieval is authenticated by that session, and for `M2` and `M3` the single-use link to the verified address is the only proof. A lost link is answered by a new export, which makes a new archive and a new 7-day window.
 - **Correction timing and restriction** are tenant-staff acts that AWBMS records and timestamps; AWBMS cannot guarantee a human action inside 72 hours, only that the clock, the alerts and the evidence exist.
 
 **Invariants.** `ALG-17.I1` `due_at` equals `received_at` plus the period of the type, or less. `ALG-17.I2` Nothing is exported or erased before verification. `ALG-17.I3` The verifier and the executor are different (`SOD-04`), and staff never process a request about themselves (`SOD-05`). `ALG-17.I4` An export of tenant A never contains tenant B data. `ALG-17.I5` The response to intake and to verification is neutral.
 
 **Failure modes.** `ALG-17.F1` Verification token delivery fails: the request stays `verifying` and the deadline keeps running; an alert fires before 50 %. `ALG-17.F2` Export store unavailable: the job retries (`ALG-14`), the request stays `in_progress`.
 
-**Traceability.** `REQ-042` to `REQ-044`, `REQ-085`; `THR-048`; `PRQ-29`; `PPRQ-03`, `PPRQ-04`, `PPRQ-05`, `PPRQ-11`; `OQP-02`; `TBL-041` to `TBL-044`, `TBL-070`; `SOD-04`, `SOD-05`; `PD-12` (superseded) and [ADR-0010](../adr/0010-data-subject-request-deadlines-follow-uu-pdp.md).
+**Traceability.** `REQ-042` to `REQ-044`, `REQ-085`; `THR-048`; `PRQ-29`; `PPRQ-03`, `PPRQ-04`, `PPRQ-05`, `PPRQ-11`; `OQP-02`; `TBL-041` to `TBL-044`, `TBL-078`; `SOD-04`, `SOD-05`; `PD-12` (superseded) and [ADR-0010](../adr/0010-data-subject-request-deadlines-follow-uu-pdp.md).
 
-**Verification.** `ALG-17.V1` An access request at T0: by T0 + 72 h the verified requester receives only the declared categories and the processing record (`REQ-085`); a boundary case with verification completed at T0 + 71 h 59 m. `ALG-17.V2` An erasure request: within 14 days no identifiable row remains, held data excluded (`REQ-043`). `ALG-17.V3` A request for an address that holds no data and one for an address that does produce the same intake response. `ALG-17.V4` The verifier attempts to execute: refused (`AZV-43`). `ALG-17.V5` A fake clock: the alerts fire at 50 % and 90 % and the breach record at `due_at`.
+**Verification.** `ALG-17.V1` An access request at T0: by T0 + 72 h the verified requester receives only the declared categories and the processing record (`REQ-085`); a boundary case with verification completed at T0 + 71 h 59 m. `ALG-17.V2` An erasure request: within 14 days no identifiable row remains, held data excluded (`REQ-043`). `ALG-17.V3` A request for an address that holds no data and one for an address that does produce the same intake response. `ALG-17.V4` The verifier attempts to execute: refused (`AZV-43`). `ALG-17.V5` A fake clock: the alerts fire at 50 % and 90 % and the breach record at `due_at`. `ALG-17.V6` An export archive is deleted after its first successful retrieval; an unretrieved archive is removed at 7 days; retrieval for a subject with a session is refused without that session; the retention run records counts only (`REQ-043`, `RR-06`). `ALG-17.V7` A proof of control works for an address that is not a newsletter subscriber and writes only a `TBL-078` row (`REQ-085`, `RR-09`).
 
 ### ALG-18 Newsletter double opt-in and recipient send guard
 
@@ -1297,7 +1308,7 @@ The guard slot is spent in a transaction of its own (the lookup key of `TBL-071`
 - **Neutrality.** Status, body and timing class are the same whether or not the address exists, is suppressed, is already pending or confirmed, or was throttled (`REQ-065`, `THR-043`); an invalid address is the only visible refusal and does not depend on stored state. The statement sequence is constant so that timing does not branch on existence `[A]`; the timing equality is a measured property (`ALG-18.V2`).
 - **Cross-tenant cap.** `[R]` Answer to `OQ-04` and `RLP-G09`: the cap is **global across tenants** (`PRQ-27`). `REQ-065` says "per recipient per 15 minutes" and does not state the scope; a global window is a deliberate extension of the per-tenant legacy cooldown `[C]` (research `RLP-P10`). The window is an unaligned 15 minutes from the last send, not a fixed clock window, so a boundary cannot admit two sends in a short span.
 - **Retry and tokens.** A repeat subscription that is refused leaves every issued token valid (`REQ-067`). Each permitted send issues one new token; at most one is issued per 15 minutes per address.
-- **Why the token is sealed.** The request transaction knows the raw token; the worker that builds the email does not, because only a hash is stored. The sealed ciphertext in the outbox payload (`ALG-05`) lets the worker build the link without a second copy of the token in clear.
+- **Why the token is sealed.** The request transaction knows the raw token; the worker that builds the email does not, because only a hash is stored. The sealed ciphertext in the outbox payload (`ALG-05`) lets the worker build the link without a second copy of the token in clear, and it stays sealed in the message row until the worker unseals it in memory at send. A holder of `message.read`, an operator under `OA-08` or an editor of a template can therefore never read or reroute a token (`RR-01`, `RR-02`).
 
 **Confirm.**
 
@@ -1314,17 +1325,37 @@ fn confirm(tenant, raw_token, src) -> ACCEPTED_NEUTRAL | …                    
 
 **Unsubscribe.** Idempotent and available for the whole validity of the token (a link issued before cutover is honoured for its remaining validity, `REQ-069`). One transaction: set the subscriber `unsubscribed` with `unsubscribed_at`; upsert `email_suppressions(address_key_hash, reason 'unsubscribed')`; mark queued newsletter `email_messages` `suppressed`; outbox `newsletter.subscriber.unsubscribed`. Because the worker re-checks the suppression table **at send time** (`TBL-047`, `REQ-071`), mailing stops at commit, inside 60 seconds (`PRM-15`); the 60 s is the bound for in-flight hand-offs.
 
-**Send (worker, `WK-MAIL`).** A job from `newsletter.confirmation.requested`: in a transaction create the `email_messages` row (status `queued`) and put the unsealed token into `variables`; outside any transaction call the provider port with the message id as the provider idempotency token; in a transaction record the attempt, set `sent`, clear `variables` (`RC-10`). A suppressed address is recorded `suppressed` and not sent. A permanent failure or complaint (callback, [ALG-20](#alg-20-provider-callback-intake)) writes a suppression entry (`REQ-071`).
+**Send (worker, `WK-MAIL`).** A job of the consumer of `newsletter.confirmation.requested` (and, with the same steps, of `identity.reset.requested` and `identity.invitation.issued`, `ALG-06`). The token is sealed from the request transaction to the moment of sending (`RR-01`) and the system, not a template, composes the link (`RR-02`) ([ADR-0021](../adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md) points 2 and 3):
 
-**Invariants.** `ALG-18.I1` At most one confirmation message per recipient address per 15 minutes across all tenants. `ALG-18.I2` A suppressed address receives no mail. `ALG-18.I3` A confirm or unsubscribe token is single-use for confirm and idempotent for unsubscribe, and compares in constant time. `ALG-18.I4` No raw token is stored or logged. `ALG-18.I5` The only personal datum in the global table is a keyed hash that expires with its window (`PPRQ-07`, `PPRQ-08`).
+```text
+fn send_message(job)                                                          # one consumer effect per event (ALG-13)
+  tx1:  ev = outbox_events row of job.source_event_id
+        INSERT email_messages(status = 'queued', purpose_code, recipient_email, template_id,
+              variables = {sealed: ev.payload.tokenCiphertext, …non-secret merge values})     # still ciphertext, class S, readable by WK-MAIL only
+        UPDATE outbox_events SET payload = payload - 'tokenCiphertext' WHERE id = ev.id       # same transaction as the effect; trigger-limited (TBL-032)
+        if the address is suppressed: status = 'suppressed', variables = NULL, terminal_at = now(), purge_after = … ; commit ; stop     # REQ-071
+  outside any transaction:                                                    # AD-15, SA-11
+        token = unseal(kp.token-seal, variables.sealed, ad = tenant ‖ event_id ‖ purpose)      # in memory only; never logged, never written back
+        body  = render(template, merge_values)                                # the template receives no token and no link
+        link  = system_link(tenant.primary_verified_domain, purpose, token)   # composed by the system as a fixed block (TBL-075)
+        assert every URL host in body and link is a verified domain of the tenant             # render check; a failure ends the message as 'failed', nothing is sent
+        provider.send(message_id as the provider idempotency token)
+  tx2:  INSERT email_delivery_attempts ; UPDATE email_messages SET status = 'sent', sent_at = now(), terminal_at = now(),
+              variables = NULL, purge_after = terminal_at + RC-10 period
+        # a permanent failure, a refused render, a dead-lettered job: status = 'failed', terminal_at = now(), variables = NULL, purge_after = …   # RR-07
+```
+
+A suppressed address is recorded `suppressed` and not sent. A permanent failure or complaint (callback, [ALG-20](#alg-20-provider-callback-intake)) writes a suppression entry (`REQ-071`). Every terminal status gives the row `terminal_at` and a purge time, so `failed` and `suppressed` rows purge like `sent` ones (`RR-07`).
+
+**Invariants.** `ALG-18.I1` At most one confirmation message per recipient address per 15 minutes across all tenants. `ALG-18.I2` A suppressed address receives no mail. `ALG-18.I3` A confirm or unsubscribe token is single-use for confirm and idempotent for unsubscribe, and compares in constant time. `ALG-18.I4` No raw token is stored or logged. `ALG-18.I5` The only personal datum in the global table is a keyed hash that expires with its window (`PPRQ-07`, `PPRQ-08`). `ALG-18.I6` A template never receives a token or a security link, and every URL host of a security message is a verified domain of the tenant. `ALG-18.I7` `email_messages.variables` is `NULL` at every terminal status.
 
 **Failure modes.** `ALG-18.F1` Counter state unavailable: `EC-S` fails closed and no allowance exists for this route (`ALG-02`). `ALG-18.F2` Guard table unavailable: `UNAVAILABLE`, no send. `ALG-18.F3` Provider outage: jobs retry with backoff; the subscription stays `pending` and expires at `confirmation_expires_at` (`RC-07`).
 
 **Events.** Outbox: `newsletter.confirmation.requested`, `newsletter.subscriber.confirmed`, `newsletter.subscriber.unsubscribed`. Audit: administrator changes (`subscriber.manage`), not anonymous subscribe.
 
-**Traceability.** `REQ-019`, `REQ-028`, `REQ-065` to `REQ-071`; `THR-043`, `THR-044`; `PRQ-26`, `PRQ-27`; `PPRQ-06`, `PPRQ-07`, `PPRQ-08`; `OQ-04`; `TBL-047` to `TBL-049`, `TBL-069` to `TBL-071`; `RLP-P10`, `RLP-G09`; `AZV-30`.
+**Traceability.** `REQ-019`, `REQ-028`, `REQ-065` to `REQ-071`; `THR-043`, `THR-044`; `PRQ-26`, `PRQ-27`; `PPRQ-06`, `PPRQ-07`, `PPRQ-08`; `OQ-04`; `THR-012`; `PRQ-10`; `TBL-032`, `TBL-046` to `TBL-049`, `TBL-069` to `TBL-071`; `RLP-P10`, `RLP-G09`; `AZV-30`, `AZV-48`, `AZV-49`, `AZV-52`.
 
-**Verification.** `ALG-18.V1` Subscribe twice (existing and new address, two tenants within 15 minutes): one confirmation in total, identical responses (`REQ-065`, `RLP-T13`). `ALG-18.V2` Response bytes equal and latency distributions indistinguishable across the branches. `ALG-18.V3` A refused repeat leaves the earlier token valid (`REQ-067`). `ALG-18.V4` After unsubscribe commit, no message is handed to the provider (`REQ-069`). `ALG-18.V5` A pre-cutover legacy token confirms and unsubscribes within its validity, not after. `ALG-18.V6` `SELECT * FROM recipient_send_guard` returns zero rows without the lookup key (`AZV-30`). `ALG-18.V7` Subscribe from an origin not registered to the tenant is refused (`REQ-068`).
+**Verification.** `ALG-18.V1` Subscribe twice (existing and new address, two tenants within 15 minutes): one confirmation in total, identical responses (`REQ-065`, `RLP-T13`). `ALG-18.V2` Response bytes equal and latency distributions indistinguishable across the branches. `ALG-18.V3` A refused repeat leaves the earlier token valid (`REQ-067`). `ALG-18.V4` After unsubscribe commit, no message is handed to the provider (`REQ-069`). `ALG-18.V5` A pre-cutover legacy token confirms and unsubscribes within its validity, not after. `ALG-18.V6` `SELECT * FROM recipient_send_guard` returns zero rows without the lookup key (`AZV-30`). `ALG-18.V7` Subscribe from an origin not registered to the tenant is refused (`REQ-068`). `ALG-18.V8` A reset, an invitation and a newsletter message never hold a token in clear: the message row holds the sealed ciphertext until send, the outbox payload loses `tokenCiphertext` in the copying transaction, the column is `NULL` at `sent`, `failed` and `suppressed` and for a dead-lettered job, and no role but `WK-MAIL` can select it (`REQ-070`, `RR-01`, `AZV-48`, `AZV-52`). `ALG-18.V9` A template that names a foreign host or tries to carry a token is refused at render, a security link always carries the tenant's primary verified domain, and a principal with only `template.manage` cannot edit a security template (`REQ-070`, `RR-02`, `AZV-49`). `ALG-18.V10` A message that ends `failed` or `suppressed` gets `terminal_at` and a purge time, and its address is purged with the sent ones (`REQ-041`, `RR-07`).
 
 ### ALG-19 Custom domain registration and verification
 
@@ -1372,10 +1403,10 @@ job domain.verify(domain_id)                                               # out
 
 ```text
 fn handle_callback(provider, cbseg, headers, raw_body) -> OK | NOT_FOUND_NEUTRAL | UNAVAILABLE
-  admission EC-W: glob, src ; closed when counters fail (default)
   body_limit PRM-25 ; read raw bytes (the signature is over the raw bytes, never the parsed JSON)
-  (locator, kid, mac) = parse(cbseg) ; if not ct_eq(mac, MAC(kp.callback-mac[kid], …)) -> NOT_FOUND_NEUTRAL        # same body as an unknown route
+  (locator, kid, mac) = parse(cbseg) ; if not ct_eq(mac, MAC(kp.callback-mac[kid], …)) -> NOT_FOUND_NEUTRAL        # same body as an unknown route; stateless, no counter is charged (RR-05)
   tenant = locator
+  admission EC-W: tenant (the verified locator) ; closed when counters fail (default)                            # charged after the MAC, so junk cannot spend the budget of genuine bounces
   tx = begin_tenant_tx(tenant, Anonymous, deadline)                                                    # actor A: a signature the application verified
   require tenant.status in (active, offboarding)                                                       # a suspended tenant ignores callbacks, neutrally
   verify provider signature over raw_body with the tenant's provider credential (key service) ; require |now - ts| <= PRM-25.skew      # PRQ-25
@@ -1387,6 +1418,7 @@ fn handle_callback(provider, cbseg, headers, raw_body) -> OK | NOT_FOUND_NEUTRAL
   tx.commit() ; return OK                                                                              # also OK for a duplicate
 ```
 
+- **Admission order (`RR-05`).** `[R]` The path MAC is stateless and cheap, so it runs before any counter is charged. A request with a bad MAC charges no PostgreSQL bucket and answers the neutral `NOT_FOUND`; the budget is then charged to the **verified tenant locator**, not to a global or source bucket, so unauthenticated junk cannot spend the webhook budget of genuine bounces and complaints and delay suppression. `[A]` The pre-MAC path is bounded by the body limit `PRM-25`, the deadline and the edge; a per-source in-process limit that touches no counter store may be added without changing this order.
 - **Message match.** `message_id` is looked up **within the tenant** by `provider_message_id`; a callback whose message belongs to another tenant matches nothing and has no effect (`THR-042`). Where a provider echoes custom metadata, the tenant id in that metadata is a **cross-check** against the path segment, not a second source `[A]` (`AS-07`).
 - **Effect.** The consumer job turns a `bounce` (permanent) or `complaint` into an `email_suppressions` entry by `kp.address-hash` and cancels queued messages to that address (`REQ-071`, `PPRQ-07`).
 - **Retry semantics.** A provider normally retries on a non-2xx response. Failing closed on counter loss therefore delays callbacks rather than losing them `[A]`; the class override for a given provider is a contract decision.
@@ -1399,7 +1431,7 @@ fn handle_callback(provider, cbseg, headers, raw_body) -> OK | NOT_FOUND_NEUTRAL
 
 **Traceability.** `REQ-070`, `REQ-071`; `THR-042`; `PRQ-25`; `PPRQ-07`; `TBL-047` to `TBL-050`, `TBL-049`; `F-13`; `AS-07`.
 
-**Verification.** `ALG-20.V1` Forged signature, stale timestamp, tampered path MAC and unknown provider each produce the same neutral response and no row (`THR-042`). `ALG-20.V2` A valid callback twice yields one `TBL-050` row. `ALG-20.V3` A valid callback for tenant A's path carrying tenant B's message id has no effect. `ALG-20.V4` The allow-list check (`CK-03`) finds no new global table.
+**Verification.** `ALG-20.V1` Forged signature, stale timestamp, tampered path MAC and unknown provider each produce the same neutral response and no row (`THR-042`). `ALG-20.V2` A valid callback twice yields one `TBL-050` row. `ALG-20.V3` A valid callback for tenant A's path carrying tenant B's message id has no effect. `ALG-20.V4` The allow-list check (`CK-03`) finds no new global table. `ALG-20.V5` A flood of callbacks with a tampered path MAC moves no PostgreSQL counter and a genuine callback of the same tenant is still processed (`REQ-071`, `RR-05`).
 
 ### ALG-21 Tenant status change and offboarding export
 
@@ -1432,7 +1464,7 @@ a lost link is answered by re-running the export job under the same grant (`X-19
 at purge_after: WK-RET purges every table of the tenant under DUE and HOLD (ALG-15) ; rows under hold stay ; the tenant row becomes 'deleted' when none remain
 ```
 
-**Delivery of the export link (`F8-13`).** `[R]` The link is a **pre-signed object-store URL** that the worker issues for the encrypted archive. There is no AWBMS route for it: `awbms_app` is denied for an `offboarding` tenant (`ALG-21.I2`), and the step 8 contract defines no download operation, so the object store, not AWBMS, serves the download. The URL is a bearer capability: it is never logged, appears in no audit row or outbox payload except as sealed ciphertext ([ALG-05](#alg-05-atomic-audit-and-outbox-write)), and a lost link gets a new URL by re-running the job. A pre-signed URL carries an expiry but no download counter, so the `PRM-26` "single download counter" must be realised by the object store (a one-time retrieval policy, or removal of the archive after the first retrieval) or it reduces to "expires" (`SO-14`).
+**Delivery of the export link (`F8-13`).** `[R]` The link is a **pre-signed object-store URL** that the worker issues for the encrypted archive. There is no AWBMS route for it: `awbms_app` is denied for an `offboarding` tenant (`ALG-21.I2`), and the step 8 contract defines no download operation, so the object store, not AWBMS, serves the download. The URL is a bearer capability: it is never logged, appears in no audit row or outbox payload except as sealed ciphertext ([ALG-05](#alg-05-atomic-audit-and-outbox-write)), and a lost link gets a new URL by re-running the job. A pre-signed URL carries an expiry but no download counter. `[D]` [ADR-0021](../adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md) point 6 fixes the rule: the archive is deleted after its first successful retrieval and in any case at most 7 days after it was created (`PRM-26`, class `RC-30`, ERD §3.7 item 6, `RR-06`). The object store applies a 7-day expiry rule to the export prefix and realises the first-retrieval deletion (a one-time retrieval policy or a removal by the worker); the retention run lists the prefix, deletes any archive older than 7 days and records counts only. `[A]` Whether the object store can delete on first retrieval is still `SO-14`; without it the 7-day expiry is the bound.
 
 **Invariants.** `ALG-21.I1` Only transitions of the diagram occur, each with exactly one ledger row. `ALG-21.I2` A suspended or offboarding tenant is denied to `awbms_app` at the next statement. `ALG-21.I3` An export contains only the tenant's declared categories and no credential. `ALG-21.I4` The operator reads no tenant content for an export.
 
@@ -1440,7 +1472,7 @@ at purge_after: WK-RET purges every table of the tenant under DUE and HOLD (ALG-
 
 **Traceability.** `REQ-003`, `REQ-004`, `REQ-041`; `THR-063`; `PRQ-21`; `PPRQ-16`, `PPRQ-17`; `TBL-001`, `TBL-003`, `TBL-045`; `OA-01` to `OA-04`; `F-16`; `AZV-06`; `MET-31`.
 
-**Verification.** `ALG-21.V1` Three active sessions and one credential of `acme`: all four denied within 60 s of suspension, and after reactivation the same data is readable and previously revoked sessions stay revoked (`REQ-004`, `AZV-06`). `ALG-21.V2` A duplicate tenant key leaves no partial tenant (`REQ-003`). `ALG-21.V3` During `offboarding`, `awbms_app` is denied and the export job reads. `ALG-21.V4` The export of tenant A contains no row of tenant B and no `S` column.
+**Verification.** `ALG-21.V1` Three active sessions and one credential of `acme`: all four denied within 60 s of suspension, and after reactivation the same data is readable and previously revoked sessions stay revoked (`REQ-004`, `AZV-06`). `ALG-21.V2` A duplicate tenant key leaves no partial tenant (`REQ-003`). `ALG-21.V3` During `offboarding`, `awbms_app` is denied and the export job reads. `ALG-21.V4` The export of tenant A contains no row of tenant B and no `S` column. `ALG-21.V5` An offboarding archive is deleted after its first successful retrieval and at 7 days at the latest, and the retention run records counts only (`REQ-041`, `RR-06`).
 
 ### ALG-22 AWCMS data import discipline
 
@@ -1456,7 +1488,7 @@ at purge_after: WK-RET purges every table of the tenant under DUE and HOLD (ALG-
 ```text
 fn import_batch(login, tenant, table, batch)                                  # one transaction per batch, one tenant per transaction
   BEGIN ; set app.current_tenant_id = tenant ; set app.current_actor_kind = 'importer'
-  INSERT INTO audit_events(actor_kind = 'operator', operation = 'migration.import.batch', detail = {table, run_id, count, checksum})      # FIRST, counts only
+  INSERT INTO audit_events(actor_kind = 'importer', actor_ref = grant.operator_ref, operation = 'migration.import.batch', detail = {table, run_id, count, checksum})      # FIRST, counts only (RR-22)
   INSERT INTO <table>(…) VALUES … ON CONFLICT (tenant_id, id) DO NOTHING                  # ids are derived deterministically (below); a re-run inserts nothing twice
   COMMIT                                                                                  # no outbox row, no job: an import emits no domain event and sends no mail
 fn id_for(legacy_table, legacy_id) = uuid_from(HMAC(wave_key, legacy_table ‖ legacy_id))  # the map is recomputable only while wave_key exists; the key is destroyed after the wave (PPRQ-13)
@@ -1474,7 +1506,7 @@ fn id_for(legacy_table, legacy_id) = uuid_from(HMAC(wave_key, legacy_table ‖ l
 
 **Traceability.** `REQ-011`, `REQ-013`, `REQ-078`, `REQ-079`, `REQ-081`, `REQ-084`; `THR-058`, `THR-059`, `THR-062`; `PRQ-21`, `PRQ-33`; `PPRQ-12`, `PPRQ-13`; `OQ-03`; `OD-01`; `F-14`.
 
-**Verification.** `ALG-22.V1` With no grant, every `INSERT` is refused; with a grant for tenant A, an insert for tenant B is refused (`AZV-39`, `AZV-40` analogues). `ALG-22.V2` The same batch run twice inserts once. `ALG-22.V3` `SELECT password_hash` as the importer is refused on the column (`CK-06`, `CK-07`). `ALG-22.V4` After ownership moves to `awbms`, the importer is refused for that capability.
+**Verification.** `ALG-22.V1` With no grant, every `INSERT` is refused; with a grant for tenant A, an insert for tenant B is refused (`AZV-39`, `AZV-40` analogues). `ALG-22.V2` The same batch run twice inserts once. `ALG-22.V3` `SELECT password_hash` as the importer is refused on the column (`CK-06`, `CK-07`). `ALG-22.V4` After ownership moves to `awbms`, the importer is refused for that capability. `ALG-22.V5` The batch audit row carries `actor_kind = 'importer'` and the opaque `operator_ref` of the grant, never the operator kind (`REQ-078`, `RR-22`, `AZV-53`).
 
 ## 6. Answers to F-13, F-14 and F-16
 
@@ -1537,8 +1569,8 @@ Not covered by a dedicated algorithm: `REQ-002`, `REQ-015`, `REQ-023` (a storage
 | `ALG-04` | `THR-024`, `THR-028` to `THR-030` | `PRQ-19` | `TBL-018` to `TBL-025`, `TBL-027`, `TBL-029`, `TBL-030` |
 | `ALG-05` | `THR-033` to `THR-036`, `THR-039` | `PRQ-22`; `PPRQ-11`, `PPRQ-21` | `TBL-029`, `TBL-032` |
 | `ALG-06` | `THR-007`, `THR-008`, `THR-011` to `THR-014` | `PRQ-06`, `PRQ-08` to `PRQ-12` | `TBL-004` to `TBL-011`, `TBL-014`, `TBL-015` |
-| `ALG-07` | `THR-011`, `THR-030` | `PRQ-09`, `PRQ-35` | `TBL-004`, `TBL-007`, `TBL-008`, `TBL-010`, `TBL-011`, `TBL-045` |
-| `ALG-08` | `THR-003`, `THR-011`, `THR-017` | `PRQ-03`, `PRQ-09` | none in the ERD (`X-08`) |
+| `ALG-07` | `THR-011`, `THR-030` | `PRQ-09`, `PRQ-35` | `TBL-004`, `TBL-007`, `TBL-008`, `TBL-010`, `TBL-011`, `TBL-012`, `TBL-045` |
+| `ALG-08` | `THR-003`, `THR-011`, `THR-017` | `PRQ-03`, `PRQ-09` | `TBL-011`, `TBL-012` (the issuing column, v0.5.0) |
 | `ALG-09` | `THR-015` to `THR-018` | `PRQ-13`, `PRQ-19`, `PRQ-35` | `TBL-012`, `TBL-013`, `TBL-045` |
 | `ALG-10` | `THR-029` | `PRQ-19` | `TBL-018` to `TBL-022`, `TBL-025` |
 | `ALG-11` | `THR-034`, `THR-061`, `THR-063` | `PRQ-17`, `PRQ-21`; `PPRQ-16`, `PPRQ-17` | `TBL-001`, `TBL-003`, `TBL-037`, `TBL-076` |
@@ -1547,8 +1579,8 @@ Not covered by a dedicated algorithm: `REQ-002`, `REQ-015`, `REQ-023` (a storage
 | `ALG-14` | `THR-026`, `THR-038`, `THR-039`, `THR-061` | `PRQ-17`, `PRQ-18` | `TBL-035` to `TBL-037` |
 | `ALG-15` | `THR-025`, `THR-048`, `THR-057` | `PRQ-16`, `PRQ-35`; `PPRQ-02`, `PPRQ-07`, `PPRQ-17` | `TBL-039` to `TBL-045` |
 | `ALG-16` | `THR-057` | `PRQ-34`, `PRQ-35`; `PPRQ-02` | `TBL-044`, `TBL-045` |
-| `ALG-17` | `THR-048` | `PRQ-29`; `PPRQ-03`, `PPRQ-04`, `PPRQ-05`, `PPRQ-11` | `TBL-041` to `TBL-044`, `TBL-070` |
-| `ALG-18` | `THR-043`, `THR-044` | `PRQ-26`, `PRQ-27`; `PPRQ-06`, `PPRQ-07`, `PPRQ-08` | `TBL-047` to `TBL-049`, `TBL-069` to `TBL-071` |
+| `ALG-17` | `THR-048` | `PRQ-29`; `PPRQ-03`, `PPRQ-04`, `PPRQ-05`, `PPRQ-11` | `TBL-041` to `TBL-044`, `TBL-078` |
+| `ALG-18` | `THR-012`, `THR-043`, `THR-044` | `PRQ-10`, `PRQ-26`, `PRQ-27`; `PPRQ-06`, `PPRQ-07`, `PPRQ-08` | `TBL-032`, `TBL-046` to `TBL-049`, `TBL-069` to `TBL-071` |
 | `ALG-19` | `THR-022`, `THR-023`, `THR-040` | `PRQ-02`, `PRQ-10`, `PRQ-15`, `PRQ-23` | `TBL-051`, `TBL-075` |
 | `ALG-20` | `THR-042` | `PRQ-25`; `PPRQ-07` | `TBL-047` to `TBL-050` |
 | `ALG-21` | `THR-063` | `PRQ-21`; `PPRQ-16`, `PPRQ-17` | `TBL-001`, `TBL-003`, `TBL-045` |
@@ -1577,7 +1609,7 @@ Assumptions of this document, labelled `SA-nn` so that they are not confused wit
 
 ## 9. Open items and owner decisions
 
-Four groups. Each states the question, the options, the eleven criteria of [AGENTS.md rule 8](../../AGENTS.md) (strengths and weaknesses, security, performance, maintainability, scalability, accessibility, SEO impact, UI/UX, compatibility, operational complexity, long-term implications) and a recommendation `[R]`. **Nothing here is decided.** A reply in free text is a new instruction, not an approval.
+Four groups, **all decided** (A, B, C-1 to C-3 and D by [ADR-0016](../adr/0016-step-7-algorithm-decisions.md); `SO-12` by [ADR-0017](../adr/0017-revisions-after-steps-5-to-7.md)); the options and criteria below are kept as written at v0.1.1 for the record (v0.3.0, `RR-12`). Each states the question, the options, the eleven criteria of [AGENTS.md rule 8](../../AGENTS.md) (strengths and weaknesses, security, performance, maintainability, scalability, accessibility, SEO impact, UI/UX, compatibility, operational complexity, long-term implications) and a recommendation `[R]`. **Nothing here is decided.** A reply in free text is a new instruction, not an approval.
 
 ### 9.1 Group A — How a browser session crosses between a consumer and AWBMS (`ALG-08`)
 
@@ -1762,9 +1794,9 @@ These shape behaviour and are stated as proposals; the owner may contest any of 
 | `SO-09` | Break-glass override of the restore gate when the external ledger is unreachable (`REQ-044` wording) | Owner | `ALG-16` |
 | `SO-10` | Audit tamper-evidence and export (`PRQ-20`) | Audit export design | Later |
 | `SO-11` | Whether the edge is relied on as a control (`OQ-06`) | Owner | Gate for edge controls |
-| `SO-12` | New-network detection for machine credentials needs stored data the ERD does not have (`PRQ-13`) | Owner | `ALG-09` |
+| `SO-12` | **Answered by [ADR-0017](../adr/0017-revisions-after-steps-5-to-7.md) point 4 (`RVP-12`, option 1).** New-network detection would need stored data the ERD does not have (`PRQ-13`); machine-credential alerts use the request rate only and `allowed_cidrs` bounds a write credential | Closed by ADR-0017 | `ALG-09` |
 | `SO-13` | The deterministic-id and delta strategy for repeated imports (`ALG-22`) | Wave plan | Wave 1 |
-| `SO-14` | How the single download counter of the export link (`PRM-26`) is enforced when the link is a pre-signed object-store URL (`F8-13`, `ALG-17`, `ALG-21`) | Owner, with the object-store choice (`SA-14`) | Gate 9 |
+| `SO-14` | Whether the object store can delete an export archive on its first retrieval when the link is a pre-signed URL (`F8-13`, `ALG-17`, `ALG-21`). The rule itself is decided (ADR-0021 point 6: deleted after the first retrieval and at most 7 days after creation); without the first-retrieval deletion the 7-day expiry is the bound | Owner, with the object-store choice (`SA-14`) | Gate 9 |
 
 ## 10. Findings on other documents
 
@@ -1820,3 +1852,24 @@ Documents that become stale **if** this draft is approved: the ERD (`X-02`, `X-0
 | `F8-12` | Applied | The AsyncAPI file is the event catalogue; `tenant.domain.deactivated`, `blog.post.published` and `blog.post.unpublished` are `proposed` names; module descriptors declare their events | [4.7](#47-event-catalogue), `ALG-19` |
 | `F8-13` | Applied | The export link is a pre-signed object-store URL with no AWBMS route; the single download counter is open (`SO-14`) | `ALG-21`, `ALG-17`, [9.6](#96-other-open-items-o) |
 | `F8-14` | No change here | A statement about the migration plan | none |
+
+## 13. Changes in v0.3.0
+
+`[R]` The owner decided on 2026-12-10 ([ADR-0021](../adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md)) to apply its points 1 to 8, and the findings of the [security and privacy re-review](../security/AWBMS-SECURITY-PRIVACY-REREVIEW.md) with no decision pending, in one alignment change (`#134`). The sections and `ALG-` identifiers of this specification were not renumbered. `[D]` marks a change that an ADR point decides, `[R]` a change that applies a proposed disposition.
+
+| Item | Status | What changed | Where |
+|---|---|---|---|
+| `RR-01` | Applied `[D]` (point 2) | The one-time token stays sealed from the outbox payload to the send: the mail consumer copies the ciphertext into `TBL-047.variables`, removes it from the payload in the same transaction, unseals in memory only, and clears `variables` at every terminal status; verification `ALG-18.V8` | [4.3](#43-secrets-keyed-hashes-and-tokens), `ALG-05`, `ALG-06`, `ALG-13`, `ALG-18` |
+| `RR-02` | Applied `[D]` (point 3) | The system composes the security link on the tenant's primary verified domain and a render check refuses any other host; a template never receives a token; invariant `ALG-18.I6`, verification `ALG-18.V9` | `ALG-06`, `ALG-18` |
+| `RR-03` | Applied `[D]` (point 4) | `signIn` and `verifySecondFactor` require `MC-B`; the session records it and is accepted only with it; invariants `ALG-08.I4`, `ALG-08.I5`; verification `ALG-08.V4`, `ALG-08.V5`; the rotation consequence is open (`[O]`, ERD §10.6 item 13) | `ALG-06`, `ALG-07`, `ALG-08`, `ALG-09` |
+| `RR-06` | Applied `[D]` (point 6) | An export archive is deleted after its first retrieval and at most 7 days after creation; authenticated retrieval where the subject has a session; `PRM-26`, `SO-14` narrowed; verification `ALG-17.V6`, `ALG-21.V5` | `ALG-17`, `ALG-21`, [3](#3-parameters), [9.6](#96-other-open-items-o) |
+| `RR-10` | Applied `[D]` (point 5) | A request with no credential reads at most 16 KiB; `PRM-07`; verification `ALG-01.V6` | `ALG-01`, [3](#3-parameters) |
+| `RR-15` | Applied `[D]` (point 7) | Operator login authentication and the suspension alert; verification `ALG-11.V4` | `ALG-11` |
+| `RR-04` | Applied `[R]` | The credential is identified under its own locator first; a mismatch is audited only for a verified credential and counted otherwise; verification `ALG-01.V7` | `ALG-01` |
+| `RR-05` | Applied `[R]` | The path MAC is verified before any counter is charged; the budget is per verified tenant; verification `ALG-20.V5` | `ALG-02`, `ALG-20` |
+| `RR-07` | Applied `[R]` | Every terminal status gives `terminal_at` and a purge time; verification `ALG-18.V10` | `ALG-18` |
+| `RR-09` | Applied `[R]` | The proof-of-control token is a row of `TBL-078`; verification `ALG-17.V7` | `ALG-17` |
+| `RR-11` | Applied `[R]` | The reset request writes `identity.password.reset-requested` server-side for a known login; the caller's response stays neutral; verification `ALG-06.V8` | `ALG-06` |
+| `RR-12` | Applied `[R]` | Stale text corrected: `rate_counters` exists and `EC-A` fails open (`ALG-02`), the broker is decided (`ALG-08`), the new-network alert is decided (`ALG-09`, `SO-12`), the restriction marker exists (`ALG-17`), the AsyncAPI envelope cites the current ERD; section 9 states that its groups are decided | `ALG-02`, `ALG-08`, `ALG-09`, `ALG-17`, [9](#9-open-items-and-owner-decisions) |
+| `RR-22` | Applied `[R]` | The import batch audit row uses `actor_kind = 'importer'` and the opaque `operator_ref`; verification `ALG-22.V5` | `ALG-22` |
+| `RR-08`, `RR-13`, `RR-18`, `RR-19` | No change here | Concern the ERD, the matrix or the contract | ERD, matrix, contract |
