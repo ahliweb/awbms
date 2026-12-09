@@ -63,6 +63,7 @@ project's own argument against maintaining the same statement in two places.
 | [0018](0018-step-8-contract-decisions.md) | Step 8 contracts: example-replay mock, contracts/awbms/ layout, legacy-superset errors, standard limits | Accepted |
 | [0019](0019-prd-revisions-after-step-8.md) | Revise PRD REQ-045, REQ-047 and REQ-056 after step 8 | Accepted |
 | [0020](0020-accept-step-5-to-8-artifacts.md) | Accept the step 5 to 8 artifacts as the specification inputs to gate 9 | Accepted |
+| [0021](0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md) | Decisions on the SC-2, re-review and test strategy findings | Accepted |
 
 ## Writing one
 
