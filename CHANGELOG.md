@@ -11,6 +11,55 @@ Do not hand-edit a released section; add a changeset instead.
 
 ## [Unreleased]
 
+## [0.6.0] — 2026-12-11
+
+### Added
+
+- **docs** — Add the step 4 consumer interface validation draft (#101): per-slice PD-03 proposals for CAP-01 to CAP-16, consumer interfaces, validation protocol and owner decision groups; no decision and no validation performed
+- **adr** — Record ADR-0013: PD-03 decided at step 4, every v1 slice is contract-only with no AWBMS-owned screen (owner decision for issue 101)
+- **docs** — Add the step 5 ERD and data dictionary draft (#104): 74 proposed tables, ERDs, classification, retention classes, RLS shape and owner decision groups; no decision and no executable DDL
+- **adr** — Record ADR-0014: step 5 data model directions A1 B1 C1 D1 (owner decision for issue 104); correct OD-05 and OQP-13 references in the ERD draft
+- **docs** — Add the step 6 RBAC, ABAC and RLS authorization matrix draft (#105)
+- **adr** — Record ADR-0015: step 6 authorization decisions A1 B1 C1 D1 and supersede the ADR-0014 group C host-resolution mechanism (owner decision for issue 105)
+- **docs** — Add the step 7 domain and verification algorithm specification draft (#106)
+- **adr** — Record ADR-0016: step 7 algorithm decisions A1 B1 C-1a C-2a C-3a D1 (owner decision for issue 106)
+- **adr** — Record ADR-0017 revisions of the PRD, Master Blueprint and architecture validation after steps 5 to 7
+- **contracts** — Add the step 8 OpenAPI and AsyncAPI contract drafts for the AWBMS API and events
+- **docs** — Add the step 8 contracts companion document with the outcome mapping, consumer obligations and operator command line
+- **adr** — Record ADR-0018: step 8 contract decisions A2 B1 C1 D1, example-replay mock from a JSON fixture (owner decision for issue 107)
+- **workspace** — Add the contract example-replay mock (ADR-0018 A2): fixture generator, documentation-gate sync check, and an in-process mock with tests for the 15 consumer paths
+- **adr** — Record ADR-0020: the owner accepts the step 5 to 8 artifacts (ERD v0.4.0, authorization matrix v0.2.1, algorithm specification v0.2.0, contracts and mock) as the inputs to gate 9, revisable by ADR (#104, #105, #106, #107)
+- **scripts** — Add the traceability matrix generator and the gate 9 query document with documentation gate check 12 (#125)
+- **docs** — Add the test strategy and anonymised test data plan draft with the TST- register (#126)
+- **docs** — Add the step 3 security and privacy re-review draft over the surface of steps 4 to 8 (#127)
+- **adr** — Record ADR-0021: owner decisions on SC-2 finding U1, re-review findings RR-01, RR-02, RR-03, RR-06, RR-10, RR-15 and test strategy decisions B to E (A deferred to after #63)
+- **contracts** — Replay declared response headers and body-less responses in the contract mock and state its limits (#135)
+- **adr** — Record ADR-0022: school-domain modules are a post-v1 admission candidate opened after the gate 9 decision (#136), broker sessions end with their credential, three security template purposes and the single CK-07 exception
+
+### Changed
+
+- **docs** — Record SC-6 consumer commitment as performed in the step 4 consumer interface validation (issue 101)
+- **docs** — ERD and data dictionary v0.2.0: apply step 6 corrections F-01 to F-12 and F-15 per ADR-0015 (host lookup split, operator grants table, SoD columns; 76 tables) (#104)
+- **docs** — Align the step 6 authorization matrix with ERD v0.2.0 (TBL-075, TBL-076, 76-table coverage)
+- **docs** — Apply step 7 findings X-01 to X-22 and ADR-0016 objects to the ERD (v0.3.0, TBL-077) and the authorization matrix (v0.2.0); add the PRD, Blueprint and threat-model revision proposals
+- **architecture-validation** — Apply ADR-0017 to the Master Blueprint and architecture validation (two-transaction request flow, six roles, MC-B, event ordering)
+- **docs** — Revise PRD REQ-014, REQ-020, REQ-022, REQ-036, add REQ-086, and record RVP decisions in ERD v0.3.1 and the proposals note
+- **architecture-validation** — Align validation sections 21.1 and 21.2 with the contracts/awbms/ layout of ADR-0018 group B
+- **docs** — Apply step 8 findings F8-02 to F8-05, F8-08, F8-10 to F8-13 to the ERD (v0.4.0), the algorithm specification (v0.2.0) and the authorization matrix (v0.2.1); add RVP-14 to RVP-16 and mark section 13 of the step 8 contracts document applied (v0.1.2)
+- **adr** — Record ADR-0019 and revise PRD REQ-045 REQ-047 REQ-056 after step 8 (RVP-14 to RVP-16)
+- **docs** — Add TST-123 to TST-135 and record the ADR-0021 test strategy decisions B to E in the test strategy v0.2.0 (#134)
+- **docs** — Apply ADR-0021 and the re-review findings without a pending decision to the ERD v0.5.0 with TBL-078, the authorization matrix v0.3.0 with RB-61, the algorithm specification v0.3.0 and the contracts document v0.2.0 (#134)
+- **contracts** — Apply ADR-0021 to the OpenAPI and AsyncAPI contracts at 0.2.0-draft: content envelope keeps unknown keys, broker-bound sessions, security-template key, anonymous body limit and the contract findings RR-11, RR-13 and RR-18 (#134)
+- **docs** — Record a disposition for each finding RR-01 to RR-23 in the security and privacy re-review v0.2.0 (#134)
+
+### Fixed
+
+- **contracts** — Correct the approveMachineCredential example to a consistent write credential and refresh ERD references in the contract (F8-04)
+
+### Security
+
+- **dependencies** — Move the serde pin from the yanked 1.0.229 to 1.0.230 so the cargo-deny advisories check passes again (#129)
+
 ## [0.5.0] — 2026-12-08
 
 ### Added
