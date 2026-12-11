@@ -10348,6 +10348,7 @@ components:
       description: Effective correlation identifier (same as meta.correlationId).
       schema:
         type: string
+      example: 4ca5393c-8fb1-5e7c-ba07-01090cac4d04
     NoStore:
       description: no-store on every credential-bearing or session-bound response, and on every refusal.
       schema:

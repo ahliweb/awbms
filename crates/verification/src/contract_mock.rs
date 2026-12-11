@@ -11,13 +11,31 @@
 //! - the example is chosen by the optional `Prefer: example=<name>` header,
 //!   otherwise the first example of the operation (success statuses come
 //!   first in the fixture);
-//! - the example status and body are returned as `application/json`, with the
-//!   chosen name in the `x-mock-example` response header;
+//! - the example status and body are returned with the example's media type
+//!   (`application/json` by default), the response headers that the contract
+//!   declares for that response (`Cache-Control`, `X-Correlation-ID`,
+//!   `Access-Control-Allow-Origin`, `Vary`, `Retry-After`, ...) with their
+//!   documented example values, and the chosen name in the `x-mock-example`
+//!   response header;
+//! - an example without a body (the `204` of a CORS preflight, or of a delete)
+//!   is answered with the status and the headers only;
 //! - an unknown route, or a known path without that method, answers `404`
 //!   with the contract's `ApiError` envelope (ADR-0018 group C1); an unknown
 //!   example name answers `400` with the same envelope.
+//!
+//! # Limits (`RR-16`)
+//!
+//! The mock replays documented examples; it does not simulate the service. It
+//! is **not an authentication oracle**: it never reads `Authorization` or any
+//! other credential and does not check that a request is well formed, so a
+//! request with no credential still receives the success example. An error
+//! scenario (`401`, `403`, `429`, `503`, ...) is chosen by the caller with
+//! `Prefer: example=<name>`. Header values are the fixed examples of the
+//! contract: `Access-Control-Allow-Origin` is not derived from the request
+//! `Origin`. The router has no listener of its own; when it is served on a
+//! port, bind it to loopback only.
 
-use std::sync::Arc;
+use std::{collections::BTreeMap, sync::Arc};
 
 use axum::{
     Router,
@@ -26,7 +44,7 @@ use axum::{
     http::{HeaderName, HeaderValue, Request, StatusCode, header},
     response::{IntoResponse, Response},
 };
-use serde::Deserialize;
+use serde::{Deserialize, de::Error as _};
 use serde_json::{Value, json};
 
 /// Name of the response header that reports which example was replayed.
@@ -43,6 +61,8 @@ struct Fixture {
 struct Canned {
     status: u16,
     body: Value,
+    #[serde(default)]
+    headers: BTreeMap<String, String>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -56,9 +76,14 @@ struct Operation {
 struct Example {
     name: String,
     status: u16,
-    #[serde(rename = "contentType")]
-    content_type: String,
-    body: Value,
+    /// Absent for a response without a body.
+    #[serde(rename = "contentType", default)]
+    content_type: Option<String>,
+    /// Absent for a response without a body.
+    #[serde(default)]
+    body: Option<Value>,
+    #[serde(default)]
+    headers: BTreeMap<String, String>,
 }
 
 fn is_parameter(segment: &str) -> bool {
@@ -99,30 +124,76 @@ impl Fixture {
         best.map(|(_, operation)| operation)
     }
 
+    /// Checks that every header of the fixture can be sent, so that the replay
+    /// never has to drop one silently.
+    fn validate(&self) -> Result<(), serde_json::Error> {
+        validate_headers(&self.not_found.headers)?;
+        for operation in &self.operations {
+            for example in &operation.examples {
+                validate_headers(&example.headers)?;
+            }
+        }
+        Ok(())
+    }
+
+    fn canned(&self, status: StatusCode, body: &Value) -> Response {
+        let headers = &self.not_found.headers;
+        replay_response(status, Some(body), "application/json", headers, None)
+    }
+
     fn api_error(&self, status: StatusCode, code: &str, message: &str) -> Response {
         let mut body = self.not_found.body.clone();
         body["error"] = json!({ "code": code, "message": message });
-        json_response(status, &body, "application/json", None)
+        self.canned(status, &body)
     }
 
     fn not_found(&self) -> Response {
         let status = StatusCode::from_u16(self.not_found.status).unwrap_or(StatusCode::NOT_FOUND);
-        json_response(status, &self.not_found.body, "application/json", None)
+        self.canned(status, &self.not_found.body)
     }
 }
 
-fn json_response(
+fn parse_header(name: &str, value: &str) -> Option<(HeaderName, HeaderValue)> {
+    let name = HeaderName::from_bytes(name.as_bytes()).ok()?;
+    let value = HeaderValue::from_str(value).ok()?;
+    Some((name, value))
+}
+
+fn validate_headers(headers: &BTreeMap<String, String>) -> Result<(), serde_json::Error> {
+    for (name, value) in headers {
+        if parse_header(name, value).is_none() {
+            let message = format!("fixture header `{name}` cannot be sent as an HTTP header");
+            return Err(serde_json::Error::custom(message));
+        }
+    }
+    Ok(())
+}
+
+/// Build the replayed response: status, optional JSON body with its media
+/// type, the declared headers, and the name of the replayed example.
+fn replay_response(
     status: StatusCode,
-    body: &Value,
+    body: Option<&Value>,
     content_type: &str,
+    headers: &BTreeMap<String, String>,
     example: Option<&str>,
 ) -> Response {
-    let Ok(bytes) = serde_json::to_vec(body) else {
-        return StatusCode::INTERNAL_SERVER_ERROR.into_response();
+    let mut response = match body {
+        Some(body) => {
+            let Ok(bytes) = serde_json::to_vec(body) else {
+                return StatusCode::INTERNAL_SERVER_ERROR.into_response();
+            };
+            let content_type = HeaderValue::from_str(content_type)
+                .unwrap_or_else(|_| HeaderValue::from_static("application/json"));
+            (status, [(header::CONTENT_TYPE, content_type)], bytes).into_response()
+        }
+        None => status.into_response(),
     };
-    let content_type = HeaderValue::from_str(content_type)
-        .unwrap_or_else(|_| HeaderValue::from_static("application/json"));
-    let mut response = (status, [(header::CONTENT_TYPE, content_type)], bytes).into_response();
+    for (name, value) in headers {
+        if let Some((name, value)) = parse_header(name, value) {
+            response.headers_mut().insert(name, value);
+        }
+    }
     if let Some(name) = example.and_then(|name| HeaderValue::from_str(name).ok()) {
         response
             .headers_mut()
@@ -169,10 +240,14 @@ async fn replay(State(fixture): State<Arc<Fixture>>, request: Request<Body>) -> 
         },
     };
     let status = StatusCode::from_u16(example.status).unwrap_or(StatusCode::INTERNAL_SERVER_ERROR);
-    json_response(
+    replay_response(
         status,
-        &example.body,
-        &example.content_type,
+        example.body.as_ref(),
+        example
+            .content_type
+            .as_deref()
+            .unwrap_or("application/json"),
+        &example.headers,
         Some(&example.name),
     )
 }
@@ -185,9 +260,11 @@ async fn replay(State(fixture): State<Arc<Fixture>>, request: Request<Body>) -> 
 ///
 /// # Errors
 ///
-/// Returns the `serde_json` error when the text is not a valid fixture.
+/// Returns the `serde_json` error when the text is not a valid fixture, or when
+/// a header of the fixture cannot be sent as an HTTP header.
 pub fn contract_mock_router(fixture_json: &str) -> Result<Router, serde_json::Error> {
     let fixture: Fixture = serde_json::from_str(fixture_json)?;
+    fixture.validate()?;
     Ok(Router::new().fallback(replay).with_state(Arc::new(fixture)))
 }
 
@@ -200,6 +277,25 @@ mod tests {
         "operations": [
             {"method": "GET", "path": "/a/{id}", "examples": [{"name": "param", "status": 200, "contentType": "application/json", "body": {"which": "param"}}]},
             {"method": "GET", "path": "/a/literal", "examples": [{"name": "literal", "status": 200, "contentType": "application/json", "body": {"which": "literal"}}]}
+        ]
+    }"#;
+
+    const BODY_LESS: &str = r#"{
+        "notFound": {"status": 404, "body": {}},
+        "operations": [
+            {"method": "OPTIONS", "path": "/p", "examples": [{"name": "no_body_204", "status": 204, "headers": {"Vary": "Origin"}}]}
+        ]
+    }"#;
+
+    const BAD_HEADER_NAME: &str = r#"{
+        "notFound": {"status": 404, "body": {}, "headers": {"bad name": "x"}},
+        "operations": []
+    }"#;
+
+    const BAD_HEADER_VALUE: &str = r#"{
+        "notFound": {"status": 404, "body": {}},
+        "operations": [
+            {"method": "GET", "path": "/p", "examples": [{"name": "n", "status": 200, "headers": {"X-A": "line\nbreak"}}]}
         ]
     }"#;
 
@@ -227,5 +323,22 @@ mod tests {
     #[test]
     fn invalid_fixture_is_rejected() {
         assert!(contract_mock_router("{}").is_err());
+    }
+
+    #[test]
+    fn body_headers_and_content_type_are_optional_in_an_example() {
+        let fixture: Fixture = serde_json::from_str(BODY_LESS).expect("parses");
+        let example = &fixture.operations[0].examples[0];
+        assert!(example.body.is_none() && example.content_type.is_none());
+        let vary = example.headers.get("Vary").map(String::as_str);
+        assert_eq!(vary, Some("Origin"));
+        assert!(fixture.not_found.headers.is_empty());
+    }
+
+    #[test]
+    fn a_header_that_cannot_be_sent_is_rejected_when_the_router_is_built() {
+        assert!(contract_mock_router(BAD_HEADER_NAME).is_err());
+        assert!(contract_mock_router(BAD_HEADER_VALUE).is_err());
+        assert!(contract_mock_router(BODY_LESS).is_ok());
     }
 }

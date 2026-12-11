@@ -2,9 +2,9 @@
 
 | Field | Value |
 |---|---|
-| Document version | v0.2.0 |
+| Document version | v0.2.1 |
 | Date | 2026-12-10 |
-| Status | **DRAFT / PROPOSED — AI-prepared second pass of step 3; not a human review.** It does not replace the human review of `#63` and changes nothing that is under review there. Human confirmation of every finding is pending. v0.2.0 records the disposition of each finding after the alignment change `#134` (column "Disposition" of section 7.1): six findings were decided by [ADR-0021](../adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md) (owner, 2026-12-10) and applied, eleven were applied as corrections, one is tracked in `#135`, and five stay open for counsel or for after `#63` |
+| Status | **DRAFT / PROPOSED — AI-prepared second pass of step 3; not a human review.** It does not replace the human review of `#63` and changes nothing that is under review there. Human confirmation of every finding is pending. v0.2.0 records the disposition of each finding after the alignment change `#134` (column "Disposition" of section 7.1): six findings were decided by [ADR-0021](../adr/0021-decisions-on-sc-2-re-review-and-test-strategy-findings.md) (owner, 2026-12-10) and applied, eleven were applied as corrections, one is tracked in `#135`, and five stay open for counsel or for after `#63` v0.2.1: disposition of `RR-16` recorded after `#135` |
 | Tracker | [#127](https://github.com/ahliweb/awbms/issues/127); review package of the first pass: [#63](https://github.com/ahliweb/awbms/issues/63) |
 | Lifecycle stage | Step 3 — Threat model and privacy analysis ([ADR-0004](../adr/0004-adopt-product-development-flow-v2.md)), second pass over the surface that steps 4 to 8 added; input to gate 9 |
 | Inputs | [Threat model](AWBMS-THREAT-MODEL.md) (initial draft, 2026-11-23); [privacy analysis](AWBMS-PRIVACY-ANALYSIS.md) (draft, 2026-11-23); [revision proposals](../product/AWBMS-REVISION-PROPOSALS-2026-12-08.md) v0.2.1; [step 4](../product/AWBMS-STEP-4-CONSUMER-INTERFACE-VALIDATION.md) v0.1.2; [ERD](../data/AWBMS-ERD-DATA-DICTIONARY.md) v0.4.0; [matrix](AWBMS-AUTHORIZATION-MATRIX.md) v0.2.1; [algorithms](../specs/AWBMS-ALGORITHM-SPECIFICATION.md) v0.2.0; [contracts document](../specs/AWBMS-CONTRACTS-STEP-8.md) v0.1.2; OpenAPI and AsyncAPI `0.1.0-draft`; ADR-0010, ADR-0011, ADR-0013 to ADR-0019; the [PRD](../product/AWBMS-PRD.md) |
@@ -435,7 +435,7 @@ All 12 `CAP-07` operations are outline (contracts §3.1). The 72-hour path there
 | `RR-13` | Contract trace and SoD metadata gaps | Low | before gate 9 | none | —  applied (#134) |
 | `RR-14` | Threat model names no post-step-3 element | Medium | after #63 | none | A3, F3  open (after #63) |
 | `RR-15` | Operator login authentication undefined | Medium | before gate 9; after #63 | owner | A1  decided ADR-0021 and applied (#134) |
-| `RR-16` | Mock replays success for any request | Low | before gate 9 | none | —  tracked in #135 |
+| `RR-16` | Mock replays success for any request | Low | before gate 9 | none | —  applied in part (`#135`) |
 | `RR-17` | Send-guard retention class and joint processing | Low | before gate 9; after #63 | counsel | C  open (counsel / after #63) |
 | `RR-18` | Beacon minimisation stated only server-side | Low | before gate 9 | none | B2  applied (#134) |
 | `RR-19` | Platform tenant not fenced from tenant features | Low | before gate 9 | none | —  applied (#134) |
@@ -675,7 +675,7 @@ Totals: High 2, Medium 9, Low 12. By primary route: 21 before gate 9, 2 after #6
   - The `SC-2` harness selects the error examples.
   - Never bind beyond loopback.
 - **Route.** Mock README and contracts §8 before gate 9.
-- **Disposition (v0.2.0).** tracked in #135. Not applied in `#134`: the mock README and contracts §8 belong to `#135`.
+- **Disposition (v0.2.1).** Applied in part in `#135`: the mock README, contracts §8 and the module documentation state that the mock is not an authentication oracle, ignores `Authorization`, checks no request shape and must be served only on loopback; error scenarios are selected with `Prefer: example=<name>` and replay their declared headers. A credential-presence check (opt-in or default) is **not** applied: it would turn the replay mock into a partial simulation outside ADR-0018 A2 and prove presence, not authorisation. It stays an owner option if a later `SC-2` run needs it.
 
 #### `RR-17` Send-guard retention class and joint processing
 
@@ -798,7 +798,7 @@ The package has sections A (security, owner), B (privacy, owner and counsel), C 
 1. Query a finds 0 public operations without a class, a posture or a `THR-` (6 trace exceptions at the baseline; 0 at contract `0.2.0-draft` after `RR-13`).
 2. Query b finds 0 state-changing operations without authorization (0 today), and every SoD rule is declared where it applies.
 3. Query e finds 0 personal tables without a retention class (0 today) and 0 without a declared subject-rights value (ERD §15 proposes a value for each of the 26 personal-data tables; they are proposals until the module descriptors carry them, `RR-08`).
-4. Every finding routed "before gate 9" has a recorded disposition: applied, rejected with a reason, or deferred by the owner (v0.2.0: 17 are applied, `RR-16` is tracked in `#135`, and `RR-17`, `RR-21` and `RR-23` are deferred to counsel or to after `#63`).
+4. Every finding routed "before gate 9" has a recorded disposition: applied, rejected with a reason, or deferred by the owner (v0.2.0: 17 are applied, `RR-16` is applied in part in `#135`, and `RR-17`, `RR-21` and `RR-23` are deferred to counsel or to after `#63`).
 5. Every finding routed "after #63" is on the list the orchestrator applies once the reviewers state that `#63` is done.
 
 **Status.** This re-review is an AI draft. Confirmation of each finding by the human reviewers (the owner for security, counsel for legal points) is pending, and until it is recorded this document stays DRAFT / PROPOSED.
