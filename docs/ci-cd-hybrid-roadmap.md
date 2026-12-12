@@ -2,9 +2,9 @@
 
 ## Metadata
 
-- Version: `v1.1.0`
+- Version: `v1.2.0`
 - Last updated: `2026-12-12`
-- Changeset: `Integrasi DevSecOps dan batas penggunaan Ansible.`
+- Changeset: `Menambah kondisi nyata terverifikasi 2026-12-12 dan menandai item yang belum ada (entrypoint lokal kanonik, SBOM, penandatanganan, rollback).`
 - Tipe: `referensi`
 
 Status: usulan implementasi. Pelacak: https://github.com/ahliweb/awbms/issues/141.
@@ -16,6 +16,25 @@ Audit stack aktual dan ADR; bila Rust berlaku, cargo fmt/clippy/test/build --loc
 ## Kontrak dan acceptance
 
 Review AGENTS/ADR, issue dan pipeline; gunakan entrypoint kanonik yang sama di CI lokal dan hosted. Catat dependency pin, exit status, resource profile, exact SHA, pipeline digest, test report dan artifact digest jika relevan. NOT_RUN bukan verified. Test failure/retry; check wajib SUCCESS, approval manusia sesuai kebijakan, release lock dan rollback. Tidak mengubah workflow/host/secret dalam PR docs ini. Update indeks dan changelog.
+
+## Kondisi nyata (diverifikasi 2026-12-12 terhadap `main`)
+
+Sumber: `.github/workflows/`, `tools/ci/`, `scripts/`, `docs/adr/`. Dokumen ini tidak mengubahnya.
+
+| Pernyataan | Status | Bukti |
+| --- | --- | --- |
+| Stack Rust, toolchain dipin `1.98.0`, `--locked` | Ada | `verification.yml` (job `vg03-vg04`): `cargo fmt --check`, `check`, `clippy -D warnings`, `doc`, `test` (all targets dan doc), `git diff --exit-code -- Cargo.lock` |
+| Integrasi Postgres dengan data sintetis | Ada | service `postgres:18.7` di `verification.yml`; kredensial CI adalah nilai uji, bukan rahasia |
+| `cargo-deny` dan `cargo-audit` terpin | Ada | job `supply-chain` (`cargo-deny@0.22.0`, `cargo-audit@0.23.0`), plus jadwal mingguan RustSec |
+| Leg keamanan: gitleaks terpin dan OpenGrep dengan baseline | Ada | `keamanan.yml`, `tools/ci/sast/`; audit dependensi sengaja tidak diduplikasi di sana |
+| Provenance artefak bukti | Sebagian | hanya `vg01-freeze.yml` (`actions/attest-build-provenance` atas `frozen.sha256`); bukan artefak rilis backend |
+| Runner | GitHub-hosted | semua job `runs-on: ubuntu-latest` atau `ubuntu-24.04`; repo publik memakai runner GitHub-hosted, tidak ada runner lokal |
+| Entrypoint kanonik yang sama di CI lokal dan hosted | Belum ada | langkah CI berupa `run:` inline di `verification.yml`; `tools/ci/` hanya berisi pemindai OpenGrep. Ini target, belum fakta |
+| SBOM, penandatanganan artefak rilis, rollback dan kompatibilitas API | Belum ada | tidak ada workflow rilis backend; hanya disebut sebagai syarat di dokumen arsitektur |
+| Terapan Ansible | Belum ada | tidak ada playbook, role, atau inventory di repo; seluruh bagian Ansible di bawah adalah usulan |
+| Bukti jalan check pada kepala PR | Dicatat per run | lihat tabel check PR; run bukan bukti runtime Ansible atau deployment |
+
+Item acceptance di issue yang belum terpenuhi (entrypoint kanonik, bukti digest rilis, uji kegagalan, runbook) berstatus `NOT_RUN`, bukan terverifikasi.
 
 ## Referensi
 
@@ -32,6 +51,10 @@ DevSecOps end-to-end: threat model/data classification, review, secret/SAST/SCA 
 Referensi: [Ansible check mode](https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_checkmode.html), [SSDF](https://csrc.nist.gov/pubs/sp/800/218/final), [SLSA](https://slsa.dev/).
 
 ## Changelog
+
+### 2026-12-12 - v1.2.0
+
+- Menambah bagian kondisi nyata terverifikasi terhadap workflow dan skrip; menandai entrypoint lokal, SBOM, signing, rollback, dan Ansible sebagai belum ada.
 
 ### 2026-12-12 - v1.1.0
 
