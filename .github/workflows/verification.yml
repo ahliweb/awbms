@@ -103,7 +103,7 @@ jobs:
       # Tool versions are pinned; install-action verifies the downloaded
       # binaries against checksums recorded in its own pinned manifests.
       - name: Install cargo-deny and cargo-audit (pinned versions)
-        uses: taiki-e/install-action@796b71f44efba433c90f3fb578eeb2fc2e0c364c # v2.91.2
+        uses: taiki-e/install-action@fe39cc19c8f6b1bc171c48a13a5da942d7cdecbd # v2.91.13
         with:
           tool: cargo-deny@0.22.0,cargo-audit@0.23.0
 
